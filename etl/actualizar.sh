@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."; P="$HOME/.venvs/dengue-peru/bin/python"
 echo "$(date -u +%FT%TZ) inicio"
+git checkout -q -- site; git clean -fdq site/descargas 2>/dev/null || true
 git pull -q --ff-only
 antes=$(shasum site/data/distritos.json site/data/bitacora.json)
 "$P" etl/sala_diaria.py && "$P" etl/construir.py && "$P" etl/feed.py
