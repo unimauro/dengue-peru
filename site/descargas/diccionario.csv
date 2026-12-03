@@ -1,0 +1,66 @@
+﻿archivo,hoja_xlsx,columna,definicion
+nacional_semanal.csv,Nacional semanal,anio,Año epidemiológico
+nacional_semanal.csv,Nacional semanal,semana,"Semana epidemiológica (SE), domingo a sábado"
+nacional_semanal.csv,Nacional semanal,casos,Confirmados + probables
+nacional_semanal.csv,Nacional semanal,confirmados,Casos confirmados
+nacional_semanal.csv,Nacional semanal,probables,Casos probables
+nacional_semanal.csv,Nacional semanal,fallecidos_incl_investigacion,"Fallecidos confirmados y en investigación; solo 2026, vacío en otros años"
+nacional_semanal.csv,Nacional semanal,incompleta,sí = semana reciente que todavía subirá por retraso de notificación
+regiones.csv,Regiones,region,Departamento; LIMA reúne Lima Metropolitana y Lima Provincias
+regiones.csv,Regiones,casos,"Confirmados + probables, 2026"
+regiones.csv,Regiones,poblacion,Población usada por el CDC
+regiones.csv,Regiones,tasa_100mil,Casos por 100 mil habitantes
+regiones.csv,Regiones,confirmados,Casos confirmados
+regiones.csv,Regiones,probables,Casos probables
+regiones.csv,Regiones,graves,Casos de dengue grave
+regiones.csv,Regiones,con_signos_alarma,Casos con signos de alarma
+regiones.csv,Regiones,fallecidos,Fallecidos confirmados
+regiones.csv,Regiones,fallecidos_en_investigacion,Fallecimientos en investigación
+regiones.csv,Regiones,letalidad_pct,(Fallecidos + en investigación) / casos x 100
+regiones.csv,Regiones,casos_se46,"Casos de la SE 46, base del nivel"
+regiones.csv,Regiones,tasa_se46_100mil,Casos por 100 mil en la SE 46
+regiones.csv,Regiones,p25,Percentil 25 de casos semanales 2015-2025 en la SE 46 y sus vecinas
+regiones.csv,Regiones,p50,Percentil 50 de casos semanales 2015-2025 en la SE 46 y sus vecinas
+regiones.csv,Regiones,p75,Percentil 75 de casos semanales 2015-2025 en la SE 46 y sus vecinas
+regiones.csv,Regiones,p90,Percentil 90 de casos semanales 2015-2025 en la SE 46 y sus vecinas
+regiones.csv,Regiones,nivel_no_oficial,"0 a 4. CÁLCULO PROPIO, no es un nivel oficial del MINSA"
+regiones.csv,Regiones,acumulado_2021,Acumulado de 2021 hasta la SE 47
+regiones.csv,Regiones,acumulado_2022,Acumulado de 2022 hasta la SE 47
+regiones.csv,Regiones,acumulado_2023,Acumulado de 2023 hasta la SE 47
+regiones.csv,Regiones,acumulado_2024,Acumulado de 2024 hasta la SE 47
+regiones.csv,Regiones,acumulado_2025,Acumulado de 2025 hasta la SE 47
+regiones.csv,Regiones,acumulado_2026,"Acumulado de 2026 hasta el corte (incluye la SE 48, en curso)"
+regiones_semana_2026.csv,Regiones por semana 2026,region,Departamento
+regiones_semana_2026.csv,Regiones por semana 2026,semana,Semana epidemiológica de 2026
+regiones_semana_2026.csv,Regiones por semana 2026,casos,Confirmados + probables
+regiones_semana_2026.csv,Regiones por semana 2026,incompleta,sí = semana reciente que todavía subirá
+distritos.csv,Distritos,ubigeo,Código de 6 dígitos (texto: conserva el cero inicial)
+distritos.csv,Distritos,distrito,Distrito
+distritos.csv,Distritos,provincia,Provincia
+distritos.csv,Distritos,region,Departamento
+distritos.csv,Distritos,casos,"Confirmados + probables, 2026"
+distritos.csv,Distritos,tasa_100mil,Casos por 100 mil habitantes
+distritos.csv,Distritos,fallecidos_incl_investigacion,Fallecidos confirmados y en investigación
+distritos.csv,Distritos,tasa_inestable,sí = menos de 20 casos o población estimada (casos/tasa) menor de 5 000: la tasa cambia mucho con pocos casos. Con 0 casos no se evalúa
+anios.csv,Años,anio,Año
+anios.csv,Años,casos,Casos del año
+anios.csv,Años,tasa_100mil,Casos por 100 mil; disponible desde 2021
+anios.csv,Años,defunciones,Defunciones; desde 2021. 2026 incluye en investigación
+anios.csv,Años,letalidad_pct,Defunciones / casos x 100; desde 2021
+anios.csv,Años,parcial,sí = año en curso
+edad_sexo.csv,Edad y sexo,corte,"Edad o Sexo: son dos cortes del mismo total, no se suman entre sí"
+edad_sexo.csv,Edad y sexo,grupo,Grupo
+edad_sexo.csv,Edad y sexo,casos,Confirmados + probables
+edad_sexo.csv,Edad y sexo,porcentaje,% del total nacional
+edad_sexo.csv,Edad y sexo,tasa_100mil,Casos por 100 mil del grupo
+edad_sexo.csv,Edad y sexo,fallecidos_incl_investigacion,Fallecidos confirmados y en investigación
+edad_sexo.csv,Edad y sexo,letalidad_pct,Fallecidos / casos x 100
+regiones_semana_2015_2025.csv,,region,Departamento; solo combinaciones región-año presentes en datos abiertos
+regiones_semana_2015_2025.csv,,anio,Año
+regiones_semana_2015_2025.csv,,semana,Semana epidemiológica (1 a 53)
+regiones_semana_2015_2025.csv,,casos,Casos registrados
+cortes.csv,,fecha,Fecha del corte leído por este sitio
+cortes.csv,,semana,Semana epidemiológica del corte
+cortes.csv,,casos,Total publicado en ese corte
+cortes.csv,,fallecidos,Fallecidos confirmados
+cortes.csv,,en_investigacion,Fallecimientos en investigación

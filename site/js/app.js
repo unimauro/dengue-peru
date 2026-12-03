@@ -94,6 +94,7 @@ $("copiar").onclick=()=>navigator.clipboard?.writeText("940584307").then(()=>$("
 $("compartir").onclick=()=>navigator.share?navigator.share({title:document.title,url:location.href.split("#")[0]}).catch(()=>{}):navigator.clipboard?.writeText(location.href.split("#")[0]);
 fetch("audio/audios.json").then(r=>r.ok?r.json():null).then(a=>{if(!a?.index)return;const b=$("escuchar"),au=new Audio();b.hidden=false;b.textContent=`▶ Escuchar (${esc(a.corte||"")})`;b.onclick=()=>{if(!au.src)au.src="audio/index.mp3";au.paused?au.play():au.pause()};au.onplay=()=>b.textContent="❚❚ Pausa";au.onpause=()=>b.textContent="▶ Seguir"}).catch(()=>{});
 const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".barra nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60%"});document.querySelectorAll("main section").forEach(s=>ob.observe(s));
+addEventListener("dengue:distrito",e=>{if(byU[e.detail])ficha(e.detail,true)});
 pinta();const u0=new URLSearchParams(location.search).get("d")||ls.get("dengue-distrito");if(byU[u0])ficha(u0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();J("geo").then(g=>{geo=g;pinta()})}},{rootMargin:"600px"}).observe($("mapa"));
 // revisión periódica: avisa si hay un corte nuevo
