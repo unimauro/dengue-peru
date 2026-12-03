@@ -1,0 +1,569 @@
+{
+ "actualizado": "2026-12-03",
+ "signos_alarma": [
+  {
+   "texto": "Dolor de barriga intenso y continuo.",
+   "fuente_id": "ops_tema"
+  },
+  {
+   "texto": "Vómitos que no paran (el CDC de EE. UU. dice: 3 o más en 24 horas).",
+   "fuente_id": "cdc_sint"
+  },
+  {
+   "texto": "Sangrado de nariz o encías, o sangre en el vómito o las heces.",
+   "fuente_id": "cdc_sint"
+  },
+  {
+   "texto": "Mucho cansancio, inquietud o irritabilidad.",
+   "fuente_id": "cdc_sint"
+  },
+  {
+   "texto": "Somnolencia.",
+   "fuente_id": "comercio_fen"
+  },
+  {
+   "texto": "Respiración rápida, mucha sed o piel pálida y fría.",
+   "fuente_id": "oms_nota"
+  }
+ ],
+ "que_hacer": [
+  {
+   "momento": "Si tienes fiebre",
+   "pasos": [
+    "Acude a un establecimiento de salud. No te automediques.",
+    "Descansa y toma bastante líquido.",
+    "Para fiebre o dolor, la fuente indica paracetamol (acetaminofén). Pide la dosis al personal de salud.",
+    "Evita que te piquen: en la primera semana el virus puede pasar de ti al zancudo."
+   ],
+   "fuente_id": "cdc_trat"
+  },
+  {
+   "momento": "Signos de alarma",
+   "pasos": [
+    "Con uno solo, acude de inmediato a emergencia.",
+    "Ve aunque la fiebre ya haya bajado."
+   ],
+   "fuente_id": "comercio_fen"
+  },
+  {
+   "momento": "Después de la fiebre",
+   "pasos": [
+    "Vigila sobre todo las 24 a 48 horas después de que baja. Ahí suelen aparecer los signos de alarma.",
+    "Si aparece uno, ve de inmediato."
+   ],
+   "fuente_id": "cdc_trat"
+  },
+  {
+   "momento": "Antes de enfermar",
+   "pasos": [
+    "Usa repelente y ropa que cubra el cuerpo, sobre todo de día.",
+    "Limpia y tapa cada semana los recipientes de agua."
+   ],
+   "fuente_id": "oms_nota"
+  }
+ ],
+ "que_no_hacer": [
+  {
+   "texto": "No tomes aspirina ni ibuprofeno u otros AINE: aumentan el riesgo de sangrado.",
+   "fuente_id": "oms_nota"
+  },
+  {
+   "texto": "No uses antibióticos por tu cuenta: el dengue es un virus.",
+   "fuente_id": "ops_tema"
+  },
+  {
+   "texto": "No te confíes cuando baja la fiebre: es cuando puede empezar la fase crítica.",
+   "fuente_id": "ops_tema"
+  }
+ ],
+ "grupos": [
+  {
+   "id": "familia",
+   "titulo": "Familia",
+   "acciones": [
+    {
+     "texto": "Una vez por semana: vacía, escobilla, voltea, tapa o bota lo que junte agua.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_hogar"
+    },
+    {
+     "texto": "Deja entrar al personal de salud identificado que inspecciona viviendas.",
+     "evidencia": "consenso",
+     "fuente_id": "panam_prev"
+    },
+    {
+     "texto": "Pon mosquiteros en camas y cunas.",
+     "evidencia": "consenso",
+     "fuente_id": "comercio_fen"
+    },
+    {
+     "texto": "El enfermo descansa bajo mosquitero.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "Repelente con DEET, IR3535 o icaridina, según la etiqueta.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "Sin repelente de eucalipto limón (OLE/PMD) en menores de 3 años. En niños, nunca en manos, ojos, boca ni heridas.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_picad"
+    }
+   ]
+  },
+  {
+   "id": "colegio",
+   "titulo": "Colegio",
+   "acciones": [
+    {
+     "texto": "En zonas priorizadas, la vacunación escolar pide consentimiento escrito del padre, madre o apoderado.",
+     "evidencia": "consenso",
+     "fuente_id": "rep_vacuna"
+    },
+    {
+     "texto": "Aplica la ficha «10 minutos contra el dengue» y elimina criaderos.",
+     "evidencia": "consenso",
+     "fuente_id": "minedu"
+    },
+    {
+     "texto": "Tapa y escobilla tanques y baldes. Prioriza mallas en ventanas.",
+     "evidencia": "consenso",
+     "fuente_id": "minedu"
+    },
+    {
+     "texto": "Avisa al establecimiento de salud si hay casos sospechosos.",
+     "evidencia": "consenso",
+     "fuente_id": "minedu"
+    }
+   ]
+  },
+  {
+   "id": "embarazo",
+   "titulo": "Embarazo",
+   "acciones": [
+    {
+     "texto": "Con sospecha de dengue, busca atención: el CDC de EE. UU. considera manejo hospitalario aun sin signos de alarma.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_clin"
+    },
+    {
+     "texto": "La OMS no recomienda TAK-003 durante el embarazo ni la lactancia.",
+     "evidencia": "consenso",
+     "fuente_id": "oms_vacuna"
+    },
+    {
+     "texto": "Los repelentes registrados en la EPA (EE. UU.), usados según etiqueta, son seguros en embarazo y lactancia.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_picad"
+    }
+   ]
+  },
+  {
+   "id": "adulto_mayor",
+   "titulo": "Adulto mayor",
+   "acciones": [
+    {
+     "texto": "Si tiene más de 65 años, consulta temprano: se puede decidir hospitalizar caso por caso.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_clin"
+    }
+   ]
+  },
+  {
+   "id": "municipio",
+   "titulo": "Municipio",
+   "acciones": [
+    {
+     "texto": "Elimina criaderos en parques, cementerios y áreas comunes. Refuerza el recojo de residuos.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "Fumiga solo como medida excepcional, con personal capacitado y junto con eliminar criaderos.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "Prioriza colegios, terminales, hospitales y centros de salud (400 m a la redonda).",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "Evalúa Wolbachia con la autoridad de salud: un ensayo en Indonesia halló 77 % menos probabilidad (odds) de dengue confirmado. Es un solo ensayo; no se sabe si aplica aquí.",
+     "evidencia": "media",
+     "fuente_id": "coch_wolb"
+    },
+    {
+     "texto": "Mide resultados: hay muchos estudios de educación y ambiente, pero pocos evalúan daños y costos.",
+     "evidencia": "consenso",
+     "fuente_id": "coch_mapa"
+    }
+   ]
+  },
+  {
+   "id": "establecimiento_salud",
+   "titulo": "Establecimiento de salud",
+   "acciones": [
+    {
+     "texto": "Refuerza detección temprana, laboratorio, medicamentos, insumos y personal capacitado.",
+     "evidencia": "consenso",
+     "fuente_id": "peruano_fen"
+    },
+    {
+     "texto": "Hospitaliza los casos con signos de alarma o dengue grave.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_clin"
+    },
+    {
+     "texto": "No transfundas plaquetas de forma profiláctica. No uses corticoides de rutina.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_clin"
+    },
+    {
+     "texto": "Organiza tamizaje y flujo de pacientes. Explica los signos de alarma a cada familia.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    },
+    {
+     "texto": "No descartes dengue por una prueba rápida negativa.",
+     "evidencia": "consenso",
+     "fuente_id": "ops_feb26"
+    }
+   ]
+  },
+  {
+   "id": "empresa",
+   "titulo": "Empresa",
+   "acciones": [
+    {
+     "texto": "Revisa local y patio cada semana y elimina el agua estancada (adaptado de la guía para el hogar).",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_hogar"
+    },
+    {
+     "texto": "Pon mallas en puertas y ventanas donde trabaje gente.",
+     "evidencia": "consenso",
+     "fuente_id": "cdc_prev"
+    }
+   ]
+  }
+ ],
+ "vacuna": {
+  "resumen": "Hay vacuna gratuita en zonas priorizadas. Es TAK-003 (Qdenga): dos dosis, con tres meses entre ambas.",
+  "peru_2026": "Corte 2-dic-2026, según prensa que cita al Minsa: personas de 10 a 20 años en zonas priorizadas; 164 establecimientos en 16 regiones (incluye Lima Metropolitana). En Lima se citan San Juan de Miraflores, San Juan de Lurigancho, Carabayllo y Ate. Se reportó falta de vacunas en algunos locales de San Juan de Lurigancho: confirma stock en la Línea 113. Bajar la edad a 6 años estaba en evaluación. DIGEMID dio autorización excepcional a TAK-003 en 2024. Hasta el 31-dic-2025 se aplicaron 404 938 dosis; hubo 1 026 reportes de eventos (77 % leves; 11 graves, 4 aún pendientes de clasificar). Un reporte no prueba que la vacuna sea la causa.",
+  "limites": "No da protección total: sigue eliminando criaderos. La edad varía por fuente: OMS 6 a 16 años (2025), OPS 6 a 59 (2026), Perú 10 a 20; la OPS deja a cada país definir área y población. La OMS no la recomienda en embarazo, lactancia ni inmunodeficiencia. Si tuviste dengue en los últimos seis meses, avísalo antes. Butantan-DV: Brasil la aprobó en nov-2025 (12 a 59 años) y la suspendió temporalmente en jun-2026 por una investigación de seguridad sin causa establecida a esa fecha. No encontramos su autorización en el Perú ni noticias de reanudación.",
+  "fuentes": [
+   "rep_vacuna",
+   "correo_vacuna",
+   "oms_vacuna",
+   "fapesp_but",
+   "ops_vac26",
+   "digemid",
+   "andina_vac",
+   "infobae_lima",
+   "noticiero_6",
+   "br_but"
+  ]
+ },
+ "criaderos": [
+  {
+   "objeto": "Baldes, cilindros y tanques",
+   "accion": "Lavar, escobillar y tapar bien",
+   "frecuencia": "Cada semana",
+   "fuente_id": "cdc_hogar"
+  },
+  {
+   "objeto": "Floreros y plantas acuáticas",
+   "accion": "Cambiar el agua por arena húmeda o esponja floral",
+   "frecuencia": "No indicada por la fuente",
+   "fuente_id": "peruano_viaje"
+  },
+  {
+   "objeto": "Bebederos de mascotas",
+   "accion": "Limpiar; guardar si no se usan",
+   "frecuencia": "Con frecuencia",
+   "fuente_id": "panam_prev"
+  },
+  {
+   "objeto": "Llantas, botellas, latas y chapas",
+   "accion": "Eliminar el agua y desechar lo que no se usa",
+   "frecuencia": "Cada semana",
+   "fuente_id": "cdc_hogar"
+  },
+  {
+   "objeto": "Envases expuestos a lluvia",
+   "accion": "Poner boca abajo",
+   "frecuencia": "No indicada por la fuente",
+   "fuente_id": "comercio_fen"
+  },
+  {
+   "objeto": "Base de agua detrás de la refrigeradora",
+   "accion": "Revisar y eliminar el criadero",
+   "frecuencia": "No indicada por la fuente",
+   "fuente_id": "peruano_casa"
+  }
+ ],
+ "mitos": [
+  {
+   "mito": "Si bajó la fiebre, ya pasó.",
+   "realidad": "Los signos de alarma suelen empezar 24 a 48 horas después.",
+   "fuente_id": "cdc_trat"
+  },
+  {
+   "mito": "El dengue da una sola vez.",
+   "realidad": "Puedes tenerlo varias veces. Hay cuatro tipos de virus.",
+   "fuente_id": "cdc_acerca"
+  },
+  {
+   "mito": "Si el recipiente está seco, no hay huevos.",
+   "realidad": "Los huevos pueden resistir más de un año en seco.",
+   "fuente_id": "ops_tema"
+  },
+  {
+   "mito": "La vacuna evita todos los casos.",
+   "realidad": "No da inmunidad total. Sigue eliminando criaderos.",
+   "fuente_id": "correo_vacuna"
+  }
+ ],
+ "telefonos": [
+  {
+   "nombre": "Línea 113 Salud (gratuita)",
+   "numero": "113",
+   "fuente_id": "peruano_viaje"
+  },
+  {
+   "nombre": "Minsa: WhatsApp o Telegram",
+   "numero": "952 842 623 / 955 557 000",
+   "fuente_id": "peruano_viaje"
+  }
+ ],
+ "fuentes": [
+  {
+   "id": "oms_nota",
+   "titulo": "Dengue y dengue grave",
+   "institucion": "OMS",
+   "fecha": "2024-04-23 (con datos posteriores)",
+   "url": "https://www.who.int/es/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+   "verificado": true
+  },
+  {
+   "id": "oms_vacuna",
+   "titulo": "Dengue vaccines: questions and answers",
+   "institucion": "OMS",
+   "fecha": "2025-04-10",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/dengue-vaccines",
+   "verificado": true
+  },
+  {
+   "id": "ops_tema",
+   "titulo": "Dengue",
+   "institucion": "OPS",
+   "fecha": "sin fecha",
+   "url": "https://www.paho.org/es/temas/dengue",
+   "verificado": true
+  },
+  {
+   "id": "cdc_trat",
+   "titulo": "Caring for dengue (treatment)",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2025-05-15",
+   "url": "https://www.cdc.gov/dengue/treatment/index.html",
+   "verificado": true
+  },
+  {
+   "id": "cdc_sint",
+   "titulo": "Dengue: signs and symptoms",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2026-10-19",
+   "url": "https://www.cdc.gov/dengue/signs-symptoms/index.html",
+   "verificado": true
+  },
+  {
+   "id": "cdc_clin",
+   "titulo": "Clinical Care of Dengue",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2026-04-15",
+   "url": "https://www.cdc.gov/dengue/hcp/clinical-care/index.html",
+   "verificado": true
+  },
+  {
+   "id": "cdc_acerca",
+   "titulo": "About Dengue",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2026-11-24 (revisión)",
+   "url": "https://www.cdc.gov/dengue/about/index.html",
+   "verificado": true
+  },
+  {
+   "id": "cdc_hogar",
+   "titulo": "Mosquito Control at Home",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2024-04-16",
+   "url": "https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html",
+   "verificado": true
+  },
+  {
+   "id": "cdc_prev",
+   "titulo": "Preventing Dengue",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2026-08-31",
+   "url": "https://www.cdc.gov/dengue/prevention/index.html",
+   "verificado": true
+  },
+  {
+   "id": "coch_wolb",
+   "titulo": "Wolbachia y prevención del dengue (CD015636)",
+   "institucion": "Cochrane",
+   "fecha": "2024-04-10",
+   "url": "https://www.cochrane.org/evidence/CD015636_does-releasing-wolbachia-carrying-mosquitoes-prevent-dengue-infection",
+   "verificado": true
+  },
+  {
+   "id": "coch_mapa",
+   "titulo": "Métodos para prevenir el dengue: mapa de evidencia (CD016299)",
+   "institucion": "Cochrane",
+   "fecha": "2026-08-24",
+   "url": "https://cochrane.org/evidence/CD016299_what-do-we-know-about-different-methods-preventing-dengue",
+   "verificado": true
+  },
+  {
+   "id": "peruano_fen",
+   "titulo": "Minsa lanza alerta epidemiológica por riesgo de enfermedades asociadas al FEN (N.° 008-2026)",
+   "institucion": "El Peruano / Minsa",
+   "fecha": "2026-10-20",
+   "url": "https://elperuano.pe/noticia/307223-minsa-lanza-alerta-epidemiologica-por-riesgo-de-enfermedades-asociadas-al-fen",
+   "verificado": true
+  },
+  {
+   "id": "peruano_viaje",
+   "titulo": "Minsa brinda recomendaciones a viajeros para evitar enfermar por dengue",
+   "institucion": "El Peruano / Minsa",
+   "fecha": "2026-04-01",
+   "url": "https://elperuano.pe/noticia/292556-semana-santa-minsa-brinda-recomendaciones-a-viajeros-para-evitar-enfermar-por-dengue",
+   "verificado": true
+  },
+  {
+   "id": "peruano_casa",
+   "titulo": "¿Cómo evitar la reproducción del zancudo en el domicilio?",
+   "institucion": "El Peruano / Minsa",
+   "fecha": "2024-04-15",
+   "url": "https://elperuano.pe/noticia/241375",
+   "verificado": true
+  },
+  {
+   "id": "comercio_fen",
+   "titulo": "Fenómeno El Niño: Minsa exhorta a reforzar la prevención del dengue",
+   "institucion": "El Comercio / Minsa",
+   "fecha": "2026-11-03",
+   "url": "https://elcomercio.pe/lima/fenomeno-el-nino-minsa-exhorta-a-reforzar-las-medidas-de-prevencion-contra-el-dengue-ultimas-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "panam_prev",
+   "titulo": "Dengue: cómo prevenir la enfermedad",
+   "institucion": "Panamericana / Minsa",
+   "fecha": "2026-11 (aprox.)",
+   "url": "https://panamericana.pe/salud/478045-dengue-peru-conoce-prevenir-enfermedad-evitar-reproduccion-zancudo",
+   "verificado": true
+  },
+  {
+   "id": "rep_vacuna",
+   "titulo": "164 centros de salud habilitados en 16 regiones",
+   "institucion": "La República / Minsa",
+   "fecha": "2026-12-02",
+   "url": "https://larepublica.pe/sociedad/2026/12/02/vacuna-gratis-contra-el-dengue-consulta-aqui-los-164-centros-de-salud-del-minsa-habilitados-en-16-regiones-del-peru-132562",
+   "verificado": true
+  },
+  {
+   "id": "correo_vacuna",
+   "titulo": "Vacuna contra el dengue en Perú: cuánto dura y dónde recibirla",
+   "institucion": "Correo / Minsa",
+   "fecha": "2026-11-03",
+   "url": "https://diariocorreo.pe/peru/vacuna-contra-el-dengue-en-peru-cuanto-dura-la-proteccion-y-donde-recibirla-gratis-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "fapesp_but",
+   "titulo": "Anvisa aprueba la vacuna Butantan-DV",
+   "institucion": "Agência FAPESP",
+   "fecha": "2025-11-26 (aprobación)",
+   "url": "https://agencia.fapesp.br/56599",
+   "verificado": true
+  },
+  {
+   "id": "ops_vac26",
+   "titulo": "Recomendaciones para la vacunación contra dengue en la región de las Américas",
+   "institucion": "OPS",
+   "fecha": "2026-11 (según URL)",
+   "url": "https://www.paho.org/sites/default/files/2026/11/recomendaciones-vacunacion-contra-dengue-americas-2026.pdf",
+   "verificado": true
+  },
+  {
+   "id": "ops_feb26",
+   "titulo": "Actualización epidemiológica: dengue en la Región de las Américas",
+   "institucion": "OPS",
+   "fecha": "2026-02-18",
+   "url": "https://www.paho.org/sites/default/files/2026/02/2026-18feb-phe-actualizacion-dengue-es-final.pdf",
+   "verificado": true
+  },
+  {
+   "id": "minedu",
+   "titulo": "Orientaciones para la prevención y acción frente al dengue, zika y chikungunya",
+   "institucion": "Minedu",
+   "fecha": "2024",
+   "url": "https://minedu.gob.pe/educacion-ambiental/pdf/2024/cartilla-dengue.pdf",
+   "verificado": true
+  },
+  {
+   "id": "digemid",
+   "titulo": "Informe de farmacovigilancia ESAVI – QDENGA (nov-2024 a dic-2025)",
+   "institucion": "DIGEMID / Minsa",
+   "fecha": "2026-02-16",
+   "url": "https://api-repositorio-digemid.minsa.gob.pe/server/api/core/bitstreams/d76bb67e-d2d6-4df2-b5c7-ea5d7efa61c1/content",
+   "verificado": true
+  },
+  {
+   "id": "andina_vac",
+   "titulo": "Minsa y EsSalud se unen para vacunar contra dengue y VPH (RM 946-2026)",
+   "institucion": "Andina",
+   "fecha": "2026-10-26",
+   "url": "https://andina.pe/agencia/noticia-minsa-y-essalud-se-unen-para-vacunar-contra-dengue-y-vhp-1097438.aspx",
+   "verificado": true
+  },
+  {
+   "id": "infobae_lima",
+   "titulo": "Casos de dengue en Lima y distritos priorizados",
+   "institucion": "Infobae / Minsa",
+   "fecha": "2026-12-02",
+   "url": "https://www.infobae.com/peru/2026/12/02/los-casos-de-dengue-en-lima-superan-los-12-mil-y-la-zona-norte-concentra-la-mayor-cantidad-de-contagios/",
+   "verificado": true
+  },
+  {
+   "id": "noticiero_6",
+   "titulo": "Minsa evalúa vacunar a niños desde los 6 años",
+   "institucion": "El Noticiero",
+   "fecha": "2026-12-02",
+   "url": "https://diarioelnoticiero.com/minsa-evalua-vacunar-contra-el-dengue-a-ninos-desde-los-6-anos/",
+   "verificado": true
+  },
+  {
+   "id": "br_but",
+   "titulo": "Brasil descontinúa temporalmente la vacunación con Butantan-DV",
+   "institucion": "Agência Gov (Brasil)",
+   "fecha": "2026-06-08",
+   "url": "https://agenciagov.ebc.com.br/noticias/202606/ministerio-da-saude-descontinua-temporariamente-estrategia-atual-de-vacinacao-do-butantan-contra-dengue",
+   "verificado": true
+  },
+  {
+   "id": "cdc_picad",
+   "titulo": "Preventing Mosquito Bites",
+   "institucion": "CDC EE. UU.",
+   "fecha": "2026-11-23 (revisión)",
+   "url": "https://www.cdc.gov/mosquitoes/prevention/index.html",
+   "verificado": true
+  }
+ ],
+ "aviso": "Esta página informa. No reemplaza una consulta médica. Con un signo de alarma, acude de inmediato a emergencia."
+}
