@@ -103,8 +103,8 @@ DW = {lp(r["Departamento"]): r for r in CW}; SEd = max(int(k) for k in CW[0] if 
 ANIO = CORTE.year; assert fin_se(ANIO, SEd) >= CORTE > fin_se(ANIO, SEd-2), "semana y fecha no cuadran"
 NIVSE = SEd-2                                            # última semana razonablemente notificada
 ser = [x["opts"]["series"] for x in W if "opts" in x and "Número de casos de dengue, Perú" in str(x["opts"].get("title"))][0]
-d26 = {q["name"]: {int(a["value"][0]): int(float(a["value"][1] or 0)) for a in q["data"]} for q in ser if q["name"].startswith("2026 ")}
-semanal = [x for x in semanal if not x["s"].startswith(str(ANIO))] + [{"s": f"{ANIO}-{k:02d}", "conf": d26["2026 Conf."][k], "prob": d26["2026 Prob."][k]} for k in range(1, SEd+1)]
+d26 = {q["name"]: {int(a["value"][0]): int(float(a["value"][1] or 0)) for a in q["data"]} for q in ser if q["name"].startswith(f"{ANIO} ")}
+semanal = [x for x in semanal if not x["s"].startswith(str(ANIO))] + [{"s": f"{ANIO}-{k:02d}", "conf": d26[f"{ANIO} Conf."][k], "prob": d26[f"{ANIO} Prob."][k]} for k in range(1, SEd+1)]
 assert TC+TP == tot == DW["Total"]["Total"] == sum(x["conf"]+x["prob"] for x in semanal if x["s"].startswith(str(ANIO))), "diaria: totales no cuadran"
 assert tot >= sum(x["casos"] for x in deps)*.97, "el total diario cayó demasiado"
 dd = defaultdict(lambda: [0]*5)

@@ -34,7 +34,7 @@ for p, (menu, tit, desc, secs, css, js) in P.items():
         if p == "index" and s == "alertas": cuerpo.append(f'<section id="secciones"><h2>Explora el sitio</h2>{EXTRA["index"]}</section>')
     html = f'''<!DOCTYPE html>
 <html lang="es" data-tema="claro"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Generado por etl/paginas.py: editar fuente/secciones.html -->
 <script src="{v("js/medicion.js")}"></script><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W99ZFMTT"></script>
 <title>{tit}</title><meta name="description" content="{desc}"><link rel="canonical" href="{U}{'' if p == 'index' else p + '.html'}">

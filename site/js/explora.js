@@ -90,7 +90,7 @@ function panel(host, o) {
   caja.onkeydown = e => { const n = G?.pts?.length; if (!n) return; const ps = G.paso || 1, d = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: ps, ArrowUp: -ps}[e.key];
     let k; if (d) k = i < 0 ? 0 : i + d < 0 || i + d >= n ? i : i + d; else if (e.key === "Home") k = 0; else if (e.key === "End") k = n - 1; else if ((e.key === "Enter" || e.key === " ") && o.elige && i >= 0) { e.preventDefault(); return o.elige(G.pts[i]); } else return; e.preventDefault(); muestra(k, null, true); };
   fg.querySelector(".x-acc").onclick = async e => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.a === "csv") { const c = v => /[",\n;]/.test(v = String(v ?? "")) ? `"${v.replace(/"/g, '""')}"` : v; return descarga(new Blob(["﻿" + [...o.csv(), [], [p.fuente()], [p.nota()]].map(r => r.map(c).join(",")).join("\n")], {type: "text/csv;charset=utf-8"}), o.id + ".csv"); }
+    if (b.dataset.a === "csv") { const c = w => { let v = String(w ?? ""); if (typeof w !== "number" && /^\s*[=+\-@]/.test(v)) v = "'" + v; return /[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }; return descarga(new Blob(["﻿" + [...o.csv(), [], [p.fuente()], [p.nota()]].map(r => r.map(c).join(",")).join("\n")], {type: "text/csv;charset=utf-8"}), o.id + ".csv"); }
     b.disabled = true; try { descarga(await aPNG(p), o.id + ".png"); } catch { vivo.textContent = "No se pudo crear la imagen."; b.textContent = "PNG no disponible"; } b.disabled = false; };
   let wa = 0; new ResizeObserver(() => { const w = Math.floor(caja.clientWidth); if (w && w !== wa) { wa = w; requestAnimationFrame(() => p.pinta()); } }).observe(caja);
   paneles.add(p); return p;

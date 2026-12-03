@@ -58,7 +58,7 @@ function montar(R,D){
     else if(b.dataset.a==="dir"){E.d*=-1;pinta()}
     else if(b.dataset.a==="limpia"){E.q=E.r=E.t="";for(const c of "qrt")q(`[data-c="${c}"]`).value="";pinta();q('[data-c="q"]').focus()}
     else if(b.dataset.a==="csv"){
-      const cel=s=>{let t=String(s??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return`"${t.replace(/"/g,'""')}"`};
+      const cel=s=>{let t=String(s??"");if(/^\s*[=+\-@]/.test(t))t="'"+t;return`"${t.replace(/"/g,'""')}"`};
       const K=["ambito","nombre","lugar","tipo","total","ocupadas","libres","pct","fecha","certeza","nota"];
       const t=[[...K,"fuente","url"],...ver().map(x=>[...K.map(k=>x[k]),F[x.fid]?.institucion,url(F[x.fid]?.url)??""])].map(l=>l.map(cel).join(",")).join("\r\n");
       const a=document.createElement("a"),h=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv;charset=utf-8"}));
