@@ -1,0 +1,798 @@
+{
+ "actualizado": "2026-12-03",
+ "ultima_cifra": {
+  "casos": 140594,
+  "confirmados": 96032,
+  "probables": 44562,
+  "fallecidos": 164,
+  "en_investigacion": 40,
+  "fecha": "2026-12-03",
+  "hora_corte": "08:00",
+  "se": 48,
+  "fuente_id": "sala_diaria",
+  "verificado": true,
+  "nota": "Leído de la sala diaria oficial. La SE 48 (29-nov al 5-dic, en curso) se deduce del calendario: la página no la rotula. No es comparable con un corte semanal cerrado. 164 + 40 = 204 defunciones notificadas."
+ },
+ "cronologia": [
+  {
+   "fecha": "2026-01-09",
+   "texto": "El CDC emite la alerta AE-CDC 001-2026. El año 2025 cerró, según la alerta, con 39 028 casos, 54 fallecidos y 2 defunciones en investigación. La sala de noviembre muestra 35 853 casos para 2025: la base fue depurada o cambió de criterio; no se explica.",
+   "fuente_id": "ae001",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-03",
+   "texto": "Desde la SE 10 (marzo) la OPS observa una tendencia ascendente de los casos.",
+   "fuente_id": "paho20",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-08-22",
+   "texto": "SE 33: 46 669 casos (53 % más que en el mismo periodo de 2025) y 57 fallecidos.",
+   "fuente_id": "info_ago",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-09-01",
+   "texto": "Se publica el DS 124-2026-PCM: estado de emergencia por peligro de lluvias asociadas a El Niño. No trata del dengue.",
+   "fuente_id": "ds124",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-09",
+   "texto": "SE 38: 63 407 casos (49 650 confirmados) y 71 fallecidos, según la OPS.",
+   "fuente_id": "paho20",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-10",
+   "texto": "SE 40: 71 256 casos, 122 % más que en el mismo periodo de 2025.",
+   "fuente_id": "caretas008",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-10-21",
+   "texto": "Alerta epidemiológica 008-2026 por riesgos sanitarios de El Niño 2026-27.",
+   "fuente_id": "latin",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-10-24",
+   "texto": "SE 42: 82 554 casos y 91 fallecidos. Se publica la RM 946-2026, que modifica la norma de vacunación.",
+   "fuente_id": "lr_sero",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-03",
+   "texto": "Se publica el DS 149-2026-PCM (El Niño, 60 días).",
+   "fuente_id": "ds149",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-09",
+   "texto": "Reporte de la SE 43: 89 353 casos y 101 fallecidos (la nota no separa investigación).",
+   "fuente_id": "info_nov9",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-13",
+   "texto": "105 974 casos; 101 fallecidos confirmados y 37 en investigación.",
+   "fuente_id": "wayka",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-21",
+   "texto": "SE 46: 125 811 casos, 121 fallecidos y 50 en investigación.",
+   "fuente_id": "sala_se46",
+   "verificado": false
+  },
+  {
+   "fecha": "2026-11-23",
+   "texto": "Corte de la sala diaria: 122 418 casos, 117 fallecidos y 53 en investigación. Es menor que el total de la SE 46 (125 811) pese a ser dos días posterior; probablemente la sala semanal incorpora notificaciones tardías, pero no hallamos explicación oficial.",
+   "fuente_id": "defensoria",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-26",
+   "texto": "129 388 casos, 128 fallecidos y 58 en investigación. El 27-nov se reporta la caída de la sala por varias horas.",
+   "fuente_id": "lr_caida",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-11-30",
+   "texto": "132 850 casos (91 256 confirmados y 41 594 probables), 135 fallecidos confirmados y 56 en investigación.",
+   "fuente_id": "folio",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-12-02",
+   "texto": "El CDC informa a RPP más de 135 mil casos (93 050 confirmados) y 143 fallecidos. El ministro anuncia una emergencia sanitaria para el 8-10 de diciembre.",
+   "fuente_id": "rpp_0212",
+   "verificado": true
+  },
+  {
+   "fecha": "2026-12-03",
+   "texto": "140 594 casos (96 032 confirmados y 44 562 probables), 164 fallecidos y 40 en investigación (corte 08:00).",
+   "fuente_id": "sala_diaria",
+   "verificado": true
+  }
+ ],
+ "alertas": [
+  {
+   "tipo": "alerta epidemiológica",
+   "numero": "AE-CDC N.º 001-2026",
+   "fecha": "2026-01-09",
+   "ambito": "Nacional",
+   "resumen": "Incremento de casos en algunas regiones; preparación de establecimientos.",
+   "vigente_hasta": null,
+   "fuente_id": "ae001",
+   "verificado": true
+  },
+  {
+   "tipo": "alerta epidemiológica",
+   "numero": "N.º 008-2026",
+   "fecha": "2026-10-21",
+   "ambito": "Nacional",
+   "resumen": "Riesgo de dengue, leptospirosis y otras enfermedades por El Niño 2026-27. Conocida por prensa; no se abrió el documento oficial.",
+   "vigente_hasta": null,
+   "fuente_id": "caretas008",
+   "verificado": false
+  },
+  {
+   "tipo": "estado de emergencia (lluvias, no sanitaria)",
+   "numero": "DS N.º 149-2026-PCM",
+   "fecha": "2026-11-03",
+   "ambito": "Distritos de 24 departamentos y el Callao",
+   "resumen": "Peligro inminente por lluvias asociadas a El Niño, 60 días calendario. El texto leído no menciona el dengue.",
+   "vigente_hasta": "2027-01-01 aprox.",
+   "fuente_id": "ds149",
+   "verificado": true,
+   "nota": "Fecha final calculada por nosotros desde el 3-nov (60 días); si rige desde el día siguiente a la publicación, vence el 2-ene-2027."
+  },
+  {
+   "tipo": "estado de emergencia (lluvias, no sanitaria)",
+   "numero": "DS N.º 124-2026-PCM",
+   "fecha": "2026-09-01",
+   "ambito": "Distritos de 22 departamentos y el Callao",
+   "resumen": "Antecedente, 60 días calendario. No menciona el dengue.",
+   "vigente_hasta": "2026-10-31 aprox. (plazo original cumplido)",
+   "fuente_id": "ds124",
+   "verificado": true
+  },
+  {
+   "tipo": "emergencia sanitaria por dengue (ANUNCIO)",
+   "numero": null,
+   "fecha": "2026-12-02",
+   "ambito": "25 gobiernos regionales y 4 DIRIS de Lima, según el ministro",
+   "resumen": "Aún no publicada al 3-dic. Prevista para el 8-10 de diciembre. Correo habla de declaratoria; RPP, de ampliación. No hallamos un decreto de emergencia sanitaria por dengue de 2026.",
+   "vigente_hasta": null,
+   "fuente_id": "correo",
+   "verificado": true
+  },
+  {
+   "tipo": "norma de vacunación",
+   "numero": "RM N.º 946-2026/MINSA",
+   "fecha": "2026-10-24",
+   "ambito": "Regiones priorizadas",
+   "resumen": "Modifica la NTS 243-MINSA/DGIESP-2026 de vacunación contra el dengue.",
+   "vigente_hasta": null,
+   "fuente_id": "rm946",
+   "verificado": true
+  }
+ ],
+ "serotipos": [
+  {
+   "texto": "Circulan DENV-1, DENV-2 y DENV-3; predomina DENV-3 (a la SE 38).",
+   "fuente_id": "paho20",
+   "verificado": true
+  },
+  {
+   "texto": "DENV-3: 91,12 % de los serotipos identificados por el INS, según nota del 30-oct. Son solo muestras tipificadas, no todos los casos. En 2024 era 7,94 %.",
+   "fuente_id": "lr_sero",
+   "verificado": true
+  },
+  {
+   "texto": "SE 35, DENV-3: Piura 99,41 %, La Libertad 98,67 %, San Martín 96,18 %, Lambayeque 93,55 %.",
+   "fuente_id": "info_sero",
+   "verificado": true
+  },
+  {
+   "texto": "Áncash: 359 de 359 muestras de 2026 fueron DENV-3, según la autoridad regional. No extrapolable al país.",
+   "fuente_id": "agencia_0112",
+   "verificado": true
+  },
+  {
+   "texto": "Genotipo: la alerta de enero describe un clado II del genotipo III de DENV-3 detectado a fines de 2024. No hallamos un informe genómico oficial de la ola actual; «está mutando» es opinión de un exministro.",
+   "fuente_id": "ae001",
+   "verificado": true
+  }
+ ],
+ "nino": [
+  {
+   "texto": "Enfen 21-2026 (30-nov): El Niño costero extraordinario hasta febrero de 2027 y fuerte entre marzo y mayo; aire muy por encima de lo normal en la costa y más lluvia en el norte.",
+   "certeza": "pronóstico oficial, leído en prensa",
+   "fuente_id": "enfen21",
+   "verificado": true
+  },
+  {
+   "texto": "OPS asocia el aumento de 2026 sobre todo a mayor temperatura y lluvia por El Niño. Es una atribución institucional, no un estudio causal. También llegó DENV-3 a población con poca exposición reciente.",
+   "certeza": "media",
+   "fuente_id": "paho20",
+   "verificado": true
+  },
+  {
+   "texto": "701 distritos, 2000-2018: +1 °C se asocia con 14 % más tasa de brotes (RR 1,14; IC95 % 1,13-1,15) y cada unidad del ICEN con RR 1,17. Sin efecto claro de la lluvia tras ajustar por temperatura. El Niño eleva el riesgo en costa y selva alta y lo reduce en selva baja. No modeló rezagos.",
+   "certeza": "alta como asociación, no causal",
+   "fuente_id": "dostal",
+   "verificado": true
+  },
+  {
+   "texto": "Piura, Tumbes y Lambayeque, 2010-2021: correlaciones clima-dengue más fuertes con 1-3 meses de anticipación; El Niño fuerte pesa sobre todo más allá de 2 meses; lluvia extrema, en los 4 meses previos.",
+   "certeza": "alta como asociación, no causal",
+   "fuente_id": "mills",
+   "verificado": true
+  },
+  {
+   "texto": "1998: la OPS/MINSA registra 410 sospechosos y 61 confirmados de dengue en todo el año, sin fallecidos en zonas afectadas. Un El Niño extraordinario no garantizó una epidemia; la presencia del vector, los serotipos, la vigilancia y la población eran otros.",
+   "certeza": "alta en el dato publicado; la comparación es limitada",
+   "fuente_id": "ops98",
+   "verificado": true
+  },
+  {
+   "texto": "2017 (El Niño costero): 68 290 casos confirmados y probables y 79 fallecidos confirmados; 43 en Piura.",
+   "certeza": "alta en la cifra; no prueba causalidad",
+   "fuente_id": "muertes17",
+   "verificado": true
+  },
+  {
+   "texto": "2023 (Yaku + El Niño costero): un estudio en One Earth atribuye cerca del 60 % de los casos de casi tres meses en las zonas más afectadas (más de 22 000) a esas condiciones extremas; no separa ciclón de El Niño. Leído en prensa, no en el artículo original.",
+   "certeza": "media; mejor evidencia causal disponible, acotada a esas zonas",
+   "fuente_id": "icn",
+   "verificado": true
+  }
+ ],
+ "hospitales": [
+  {
+   "texto": "Nacional al 26-nov: 1 003 de 1 183 camas UCI ocupadas (84,8 %) por cualquier diagnóstico; 1,8 % de las UCI ocupadas por dengue, según el ministro. El Comercio redondea a 86 % en una nota; el cociente da 84,8 %.",
+   "fuente_id": "ec_lima",
+   "verificado": true
+  },
+  {
+   "texto": "Al 1-dic: 49 pacientes con dengue en UCI. Ocupación total: Lambayeque 32/32, La Libertad 98,4 %, Piura 96,3 %; Madre de Dios, sus 9 camas ocupadas. Análisis de J. Carbajal sobre tablero Minsa.",
+   "fuente_id": "ec_uci",
+   "verificado": true
+  },
+  {
+   "texto": "UVICLIN al 1-dic: 64 unidades, 636 camas, 333 ocupadas (52,36 %). El detalle regional de la nota no suma el total nacional.",
+   "fuente_id": "uviclin",
+   "verificado": true
+  },
+  {
+   "texto": "Contraloría halló en tres establecimientos de Tumbes falta de pruebas rápidas o insumos y daños de infraestructura.",
+   "fuente_id": "wayka",
+   "verificado": true
+  }
+ ],
+ "presupuesto": [
+  {
+   "texto": "PP 0017 (metaxénicas y zoonosis; incluye más que dengue), a mayo de 2026: ejecutado S/ 201 315 833. El reporte da PIM de S/ 460 837 557, 494 748 921 y 503 081 596 según la página; el 40,0 % sale con el último. En las conclusiones, 460 837 557 figura como presupuesto inicial. Dato de mayo, no actual.",
+   "fuente_id": "pp0017",
+   "verificado": true
+  },
+  {
+   "texto": "Plan de dengue 2026: presupuesto inicial S/ 86 255 487, según el Minsa en prensa.",
+   "fuente_id": "rcr",
+   "verificado": true
+  },
+  {
+   "texto": "Vacunas: más de S/ 69 millones para 1 157 760 dosis (RM 1034-2026-MINSA) y más de S/ 31 millones para 444 780 dosis (mayo).",
+   "fuente_id": "defensoria",
+   "verificado": true
+  },
+  {
+   "texto": "S/ 6 390 000 a gobiernos regionales para 30 UVICLIN y 120 unidades febriles en 14 regiones. La nota no cita la norma.",
+   "fuente_id": "macro",
+   "verificado": true
+  }
+ ],
+ "region": [
+  {
+   "texto": "Américas, SE 44: 1 998 084 sospechosos; 52 % menos que en 2025 y 60 % menos que el promedio de 5 años. Perú va en sentido contrario.",
+   "fuente_id": "paho44",
+   "verificado": true
+  },
+  {
+   "texto": "Américas, SE 39: 1 813 577 sospechosos, 614 muertes (letalidad 0,034 %). Casos semanales de Perú: +41 % sobre las 4 semanas previas.",
+   "fuente_id": "paho39",
+   "verificado": true
+  },
+  {
+   "texto": "Perú, SE 38 (OPS): 63 407 casos, +100 % frente a 2025; 71 muertes (0,11 %). La letalidad no se compara bien entre países por las distintas definiciones de caso.",
+   "fuente_id": "paho20",
+   "verificado": true
+  },
+  {
+   "texto": "La incidencia regional que publica la OPS cambia de denominador (278 por 100 mil en SE 39 y 199 en SE 44): no usarla como serie.",
+   "fuente_id": "paho44",
+   "verificado": true
+  }
+ ],
+ "proyecciones": [
+  {
+   "quien": "Antonio Quispe, epidemiólogo, y su equipo",
+   "texto": "Pico de más de 83 000 casos por semana en 2027 en el peor de tres escenarios.",
+   "incertidumbre": "Muy alta: no publica método, intervalo ni los otros dos escenarios en la nota; estimación no oficial difundida en medios.",
+   "fuente_id": "info_quispe",
+   "verificado": true
+  },
+  {
+   "quien": "Percy Minaya, exviceministro",
+   "texto": "Los casos «podrían cuadruplicarse durante el 2027».",
+   "incertidumbre": "Muy alta: declaración, sin modelo publicado; la base de comparación no se precisa.",
+   "fuente_id": "ec_uci",
+   "verificado": true
+  },
+  {
+   "quien": "Juan Carlos Celis, infectólogo",
+   "texto": "«La epidemia tiene para dos o tres meses de subir y subir».",
+   "incertidumbre": "Alta: juicio experto, sin cifra.",
+   "fuente_id": "ec_celis",
+   "verificado": true
+  },
+  {
+   "quien": "EsSalud (Edwin Neciosup)",
+   "texto": "Alza en diciembre y enero, con picos hacia el cierre del año.",
+   "incertidumbre": "Alta: lectura de la curva desde la SE 39, sin intervalo.",
+   "fuente_id": "info_essalud",
+   "verificado": true
+  },
+  {
+   "quien": "CDC-MINSA",
+   "texto": "No encontramos un modelo oficial publicado con cifras para el verano de 2027. Precedente: para marzo de 2026 el CDC proyectó unos 34 613 casos.",
+   "incertidumbre": "No cuantificable; ausencia en nuestra búsqueda no prueba que no exista.",
+   "fuente_id": "ae001",
+   "verificado": true
+  }
+ ],
+ "mapa_lima": {
+  "explicacion": "Origen: todas las tasas indicadas del mapa coinciden con las que publicó El Comercio el 2-dic con la sala CDC de la SE 46 (Breña también aparece sin tasa); no vimos la imagen de cuadrículas. Puente Piedra, Carabayllo y S. J. de Miraflores son la misma tasa CDC sin decimales (333,9; 249,3; 154,8) y Santa Rosa es idéntica (80,0). Breña no tiene tasa en el texto, pero sí en la sala: 27 casos, 25,5. Solo Ancón y Pachacámac difieren: los casos son los mismos (829 y 469), así que esas dos tasas no salen de la población que usa la sala. Dos causas posibles, sin confirmar: otra población (implícita 108 979 y 161 168, frente a 98 200 y 156 380 en el CDC) o una tasa que quedó de un corte anterior (con la población CDC equivaldría a unos 747 y 455 casos). No se pudo establecer cuál. Al 3-dic la sala diaria ya da Ancón 1 046,85, Pachacámac 348,51 y Puente Piedra 432,17.",
+  "distritos": [
+   {
+    "distrito": "Ancón",
+    "mapa": 760.7,
+    "sala_se46": 844.2,
+    "casos_se46": 829,
+    "sala_diaria_0312": 1046.85
+   },
+   {
+    "distrito": "Puente Piedra",
+    "mapa": 333,
+    "sala_se46": 333.9,
+    "casos_se46": 1416,
+    "sala_diaria_0312": 432.17
+   },
+   {
+    "distrito": "Pachacámac",
+    "mapa": 291,
+    "sala_se46": 299.9,
+    "casos_se46": 469,
+    "sala_diaria_0312": 348.51
+   },
+   {
+    "distrito": "Breña",
+    "mapa": null,
+    "sala_se46": 25.5,
+    "casos_se46": 27,
+    "sala_diaria_0312": 33.09
+   },
+   {
+    "distrito": "Santa Rosa",
+    "mapa": 80,
+    "sala_se46": 80.0,
+    "casos_se46": 36,
+    "sala_diaria_0312": null
+   },
+   {
+    "distrito": "Carabayllo",
+    "mapa": 249,
+    "sala_se46": 249.3,
+    "casos_se46": 1086,
+    "sala_diaria_0312": 302.79
+   },
+   {
+    "distrito": "San Juan de Miraflores",
+    "mapa": 154,
+    "sala_se46": 154.8,
+    "casos_se46": 682,
+    "sala_diaria_0312": 202
+   }
+  ],
+  "certeza": "origen: alta; causa de la diferencia en Ancón y Pachacámac: no determinada",
+  "fuente_id": "ec_lima",
+  "verificado": true
+ },
+ "fuentes": [
+  {
+   "id": "sala_diaria",
+   "titulo": "Sala Situacional Diaria de Dengue (corte 3-dic-2026, 08:00)",
+   "institucion": "CDC-MINSA",
+   "fecha": "2026-12-03",
+   "url": "https://app7.dge.gob.pe/maps2/sala_diaria_dengue.html",
+   "verificado": true
+  },
+  {
+   "id": "rpp_0212",
+   "titulo": "Dengue en Perú: casos superan los 135 mil y reportan 143 fallecidos",
+   "institucion": "RPP (cita al CDC)",
+   "fecha": "2026-12-02",
+   "url": "https://rpp.pe/peru/actualidad/dengue-en-peru-cual-es-la-situacion-actual-y-que-regiones-registran-mas-casos-noticia-1720984",
+   "verificado": true
+  },
+  {
+   "id": "rpp_vac",
+   "titulo": "Vacunación desde los 6 años se oficializa la próxima semana",
+   "institucion": "RPP",
+   "fecha": "2026-12-02",
+   "url": "https://rpp.pe/politica/gobierno/minsa-anuncia-vacunacion-contra-el-dengue-desde-los-6-anos-desde-la-proxima-semana-noticia-1720999",
+   "verificado": true
+  },
+  {
+   "id": "lr_0212",
+   "titulo": "Niña de 3 años fallece por dengue en hospital de Piura",
+   "institucion": "La República (cita sala diaria)",
+   "fecha": "2026-12-02",
+   "url": "https://larepublica.pe/sociedad/2026/12/01/nina-de-3-anos-fallece-por-dengue-en-hospital-de-piura-ya-son-39-victimas-menores-de-11-anos-en-2026-83238",
+   "verificado": true
+  },
+  {
+   "id": "folio",
+   "titulo": "Perú suma 132.850 casos de dengue y 135 muertes confirmadas",
+   "institucion": "El Folio (cita al CDC)",
+   "fecha": "2026-12-02",
+   "url": "https://elfolio.es/casos-de-dengue-en-peru-2026/",
+   "verificado": true
+  },
+  {
+   "id": "info_3011",
+   "titulo": "Mapa interactivo del Minsa: fallecidos al 30-nov",
+   "institucion": "Infobae (cita al CDC)",
+   "fecha": "2026-11-30",
+   "url": "https://www.infobae.com/peru/2026/11/30/donde-hay-mas-casos-de-dengue-en-peru-el-mapa-interactivo-del-minsa-permite-explorar-la-concentracion-de-contagios-por-distrito/",
+   "verificado": true
+  },
+  {
+   "id": "ec_lima",
+   "titulo": "Dengue en Lima: los distritos con más casos",
+   "institucion": "El Comercio (cita sala metaxénicas CDC)",
+   "fecha": "2026-12-02",
+   "url": "https://elcomercio.pe/lima/sucesos/dengue-en-lima-los-distritos-con-mas-casos-y-la-alerta-de-especialistas-por-una-ola-en-el-2027-que-podria-superar-a-la-del-2024-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "ec_uci",
+   "titulo": "Dengue en el Perú: 171 muertes, vacunación rezagada y hospitales sin camas UCI",
+   "institucion": "El Comercio",
+   "fecha": "2026-12-03",
+   "url": "https://elcomercio.pe/peru/dengue-en-el-peru-171-muertes-vacunacion-rezagada-y-hospitales-sin-camas-uci-a-puertas-del-verano-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "ec_celis",
+   "titulo": "Entrevista a Juan Carlos Celis",
+   "institucion": "El Comercio",
+   "fecha": "2026-11-25",
+   "url": "https://elcomercio.pe/peru/juan-carlos-celis-sobre-el-avance-del-dengue-en-peru-la-epidemia-tiene-para-dos-o-tres-meses-de-subir-y-subir-apuesplan-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "info_quispe",
+   "titulo": "Casos llegarían a 83 mil por semana en 2027, según Antonio Quispe",
+   "institucion": "Infobae",
+   "fecha": "2026-11-30",
+   "url": "https://www.infobae.com/peru/2026/11/30/casos-de-dengue-en-peru-llegarian-a-83-mil-por-semana-en-2027-segun-epidemiologo-antonio-quispe/",
+   "verificado": true
+  },
+  {
+   "id": "info_essalud",
+   "titulo": "EsSalud alerta por un alza de casos en diciembre y enero",
+   "institucion": "Infobae",
+   "fecha": "2026-11-19",
+   "url": "https://www.infobae.com/peru/2026/11/19/dengue-en-peru-essalud-alerta-por-un-alza-de-casos-en-diciembre-y-enero/",
+   "verificado": true
+  },
+  {
+   "id": "ae001",
+   "titulo": "Alerta Epidemiológica AE-CDC N.º 001-2026",
+   "institucion": "CDC-MINSA",
+   "fecha": "2026-01-09",
+   "url": "https://epipublic.dge.gob.pe/uploads/alertas/alertas_20261_09_145341.pdf",
+   "verificado": true
+  },
+  {
+   "id": "caretas008",
+   "titulo": "Alerta epidemiológica por El Niño 2026-2027 (N.º 008-2026)",
+   "institucion": "Caretas (nota de prensa; no es la norma)",
+   "fecha": "2026-10-21",
+   "url": "https://caretas.pe/nacional/minsa-emite-alerta-epidemiologica-por-el-nino-2026-2027-dengue-aumenta-122-y-leptospirosis-855/",
+   "verificado": true
+  },
+  {
+   "id": "latin",
+   "titulo": "Perú: 78.000 casos de dengue y El Niño acaba de llegar",
+   "institucion": "Latin Times",
+   "fecha": "2026-10-26",
+   "url": "https://www.latintimes.com/espanol/dengue-en-peru-122-mas-casos-que-el-ano-pasado-y-el-nino-apenas-esta-comenzando-545519",
+   "verificado": true
+  },
+  {
+   "id": "correo",
+   "titulo": "Ministro Dyer anuncia declaratoria de emergencia",
+   "institucion": "Diario Correo",
+   "fecha": "2026-12-03",
+   "url": "https://diariocorreo.pe/politica/dengue-en-peru-ministro-de-salud-luis-dyer-anuncia-declaratoria-de-emergencia-en-proximos-dias-casos-noticia/",
+   "verificado": true
+  },
+  {
+   "id": "ds149",
+   "titulo": "Decreto Supremo N.º 149-2026-PCM",
+   "institucion": "El Peruano",
+   "fecha": "2026-11-03",
+   "url": "https://busquedas.elperuano.pe/dispositivo/NL/2571017-4",
+   "verificado": true
+  },
+  {
+   "id": "ds124",
+   "titulo": "Decreto Supremo N.º 124-2026-PCM",
+   "institucion": "El Peruano",
+   "fecha": "2026-09-01",
+   "url": "https://busquedas.elperuano.pe/dispositivo/NL/2549507-1",
+   "verificado": true
+  },
+  {
+   "id": "rm946",
+   "titulo": "Resolución Ministerial N.º 946-2026/MINSA",
+   "institucion": "El Peruano",
+   "fecha": "2026-10-24",
+   "url": "https://busquedas.elperuano.pe/dispositivo/NL/2567645-1",
+   "verificado": true
+  },
+  {
+   "id": "defensoria",
+   "titulo": "Defensoría insta a intensificar la vacunación",
+   "institucion": "Defensoría del Pueblo",
+   "fecha": "2026-11-24",
+   "url": "https://www.defensoria.gob.pe/defensoria-del-pueblo-insta-al-minsa-y-a-los-gobiernos-regionales-a-intensificar-la-vacunacion-y-las-acciones-de-prevencion-frente-al-dengue/",
+   "verificado": true
+  },
+  {
+   "id": "lr_sero",
+   "titulo": "Un serotipo concentra el 91 % de los identificados",
+   "institucion": "La República (cita INS)",
+   "fecha": "2026-10-30",
+   "url": "https://larepublica.pe/sociedad/2026/10/30/dengue-en-peru-un-serotipo-concentra-el-91-de-los-identificados-y-vacunacion-pierde-impulso-en-octubre-2013120",
+   "verificado": true
+  },
+  {
+   "id": "info_sero",
+   "titulo": "Alarma por dengue: declaraciones de L. Solari y serotipos SE 35",
+   "institucion": "Infobae (cita CDC)",
+   "fecha": "2026-11-24",
+   "url": "https://www.infobae.com/peru/2026/11/24/alarma-por-dengue-en-peru-el-virus-esta-mutando-y-la-vacuna-podria-no-funcionar-advierte-exministro-de-salud/",
+   "verificado": true
+  },
+  {
+   "id": "agencia_0112",
+   "titulo": "Perú supera los 125.000 casos",
+   "institucion": "Infobae / agencia",
+   "fecha": "2026-12-01",
+   "url": "https://www.infobae.com/america/agencias/2026/12/01/peru-supera-los-125000-casos-de-dengue-un-250-mas-que-2025-y-171-muertes/",
+   "verificado": true
+  },
+  {
+   "id": "paho20",
+   "titulo": "Actualización epidemiológica: dengue y chikunguña, 20-oct-2026",
+   "institucion": "OPS/OMS",
+   "fecha": "2026-10-20",
+   "url": "https://www.paho.org/sites/default/files/2026/10/2026-20-october-phe-dengue-chkvfinalen.pdf",
+   "verificado": true
+  },
+  {
+   "id": "paho39",
+   "titulo": "Situación del dengue en las Américas, SE 39",
+   "institucion": "OPS/OMS",
+   "fecha": "2026-10-23",
+   "url": "https://www.paho.org/sites/default/files/2026/10/2026-cde-dengue-sitrep-americas-epi-week-39-oct.pdf",
+   "verificado": true
+  },
+  {
+   "id": "paho44",
+   "titulo": "Situación del dengue en las Américas, SE 44 (la URL conserva \"42\")",
+   "institucion": "OPS/OMS",
+   "fecha": "2026-11-25",
+   "url": "https://www.paho.org/en/documents/dengue-epidemiological-situation-region-americas-epidemiological-week-42-2026",
+   "verificado": true
+  },
+  {
+   "id": "enfen21",
+   "titulo": "Enfen mantiene alerta por El Niño costero extraordinario (comunicado 21-2026)",
+   "institucion": "Infobae (cita Enfen)",
+   "fecha": "2026-12-01",
+   "url": "https://www.infobae.com/peru/2026/12/01/el-enfen-mantiene-alerta-por-el-nino-costero-extraordinario-hasta-febrero-de-2027-y-preve-mas-lluvias/",
+   "verificado": true
+  },
+  {
+   "id": "dostal",
+   "titulo": "The effect of weather and climate on dengue outbreak risk in Peru, 2000-2018",
+   "institucion": "PLOS NTD",
+   "fecha": "2022-06-30",
+   "url": "https://journals.plos.org/plosntds/article?id=10.1371%2Fjournal.pntd.0010479",
+   "verificado": true
+  },
+  {
+   "id": "mills",
+   "titulo": "Climate-based modelling and forecasting of dengue in three endemic departments of Peru",
+   "institucion": "PLOS NTD",
+   "fecha": "2024-12-04",
+   "url": "https://journals.plos.org/plosntds/article?id=10.1371%2Fjournal.pntd.0012596",
+   "verificado": true
+  },
+  {
+   "id": "icn",
+   "titulo": "Nota sobre el estudio de Harris et al. (One Earth)",
+   "institucion": "Inside Climate News",
+   "fecha": "2026-03-20",
+   "url": "https://insideclimatenews.org/news/20032026/peru-dengue-fever-record-outbreak-climate-driven-weather/",
+   "verificado": true
+  },
+  {
+   "id": "muertes17",
+   "titulo": "Muertes por dengue en el norte del Perú, 2017",
+   "institucion": "PMC",
+   "fecha": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10953633/",
+   "verificado": true
+  },
+  {
+   "id": "ops98",
+   "titulo": "Crónicas de desastres: El Niño 1997-98, capítulo Perú",
+   "institucion": "OPS / MINSA",
+   "fecha": "",
+   "url": "https://eird.org/esp/cdcapra/pdf/spa/doc12863/doc12863-11.pdf",
+   "verificado": true
+  },
+  {
+   "id": "pp0017",
+   "titulo": "Reporte de seguimiento PP 0017, 2026-I (datos a mayo)",
+   "institucion": "MINSA",
+   "fecha": "2026",
+   "url": "https://www.minsa.gob.pe/presupuestales/doc2026/reporte-seguimiento/Reporte_PP_0017_2026_I.pdf",
+   "verificado": true
+  },
+  {
+   "id": "rcr",
+   "titulo": "Minsa lanza Plan de Prevención y Control del Dengue 2026",
+   "institucion": "RCR Perú",
+   "fecha": "2026-01-17",
+   "url": "https://www.rcrperu.com/minsa-emite-alerta-epidemiologica-preventiva-y-lanza-plan-de-prevencion-y-control-del-dengue-2026/",
+   "verificado": true
+  },
+  {
+   "id": "macro",
+   "titulo": "Minsa destina presupuesto para Uviclin y unidades febriles",
+   "institucion": "Macronorte",
+   "fecha": "2026-11-20",
+   "url": "https://macronorte.pe/2026/11/20/minsa-destina-presupuesto-para-reforzar-atencion-de-pacientes-con-dengue-en-la-libertad/",
+   "verificado": true
+  },
+  {
+   "id": "wayka",
+   "titulo": "Dengue supera los 105 mil casos; informe de Contraloría en Tumbes",
+   "institucion": "Wayka",
+   "fecha": "2026-11-17",
+   "url": "https://wayka.pe/dengue-supera-los-105-mil-casos-en-peru-y-hospitales-enfrentan-deficiencias-ante-fenomeno-el-nino/",
+   "verificado": true
+  },
+  {
+   "id": "uviclin",
+   "titulo": "Dónde atenderte: unidades de vigilancia clínica",
+   "institucion": "La República (cita tablero Minsa)",
+   "fecha": "2026-12-02",
+   "url": "https://larepublica.pe/sociedad/2026/12/02/donde-atenderte-si-tienes-dengue-consulta-que-hospitales-y-centros-de-salud-cuentan-con-unidades-de-vigilancia-clinica-en-peru-170888",
+   "verificado": true
+  },
+  {
+   "id": "norte",
+   "titulo": "Piura: camas UCI según REUNIS",
+   "institucion": "Norte Sostenible",
+   "fecha": "2026-12-01",
+   "url": "https://nortesostenible.com/piura-nina-de-3-anos-fallece-por-dengue-grave-en-el-hospital-cayetano-heredia/",
+   "verificado": true
+  },
+  {
+   "id": "lr_caida",
+   "titulo": "Reportan caída de la sala situacional",
+   "institucion": "La República",
+   "fecha": "2026-11-27",
+   "url": "https://larepublica.pe/sociedad/2026/11/27/reportan-caida-de-la-sala-situacional-del-dengue-del-minsa-en-pleno-repunte-de-casos-y-lluvias-torrenciales-1554660",
+   "verificado": true
+  },
+  {
+   "id": "lr_consulta",
+   "titulo": "Dónde consultar los casos por región",
+   "institucion": "La República",
+   "fecha": "2026-12-01",
+   "url": "https://larepublica.pe/sociedad/2026/12/01/dengue-en-peru-donde-y-como-consultar-el-numero-de-casos-registrados-en-cada-region-62058",
+   "verificado": true
+  },
+  {
+   "id": "info_ago",
+   "titulo": "En ocho meses ya hay más víctimas que en 2025",
+   "institucion": "Infobae",
+   "fecha": "2026-08-28",
+   "url": "https://www.infobae.com/peru/2026/08/28/peru-rompe-su-propio-record-de-muertes-por-dengue-en-ocho-meses-del-2026-ya-hay-mas-victimas-que-en-todo-el-2025/",
+   "verificado": true
+  },
+  {
+   "id": "info_nov9",
+   "titulo": "Perú supera los 89 mil casos",
+   "institucion": "Infobae",
+   "fecha": "2026-11-09",
+   "url": "https://www.infobae.com/peru/2026/11/09/peru-supera-los-89-mil-casos-de-dengue-y-registra-101-fallecidos-en-2026-ancash-confirma-su-tercera-victima-mortal-por-la-enfermedad/",
+   "verificado": true
+  },
+  {
+   "id": "info_mapa",
+   "titulo": "Mapa de casos en distritos de Lima",
+   "institucion": "Infobae",
+   "fecha": "2026-12-03",
+   "url": "https://www.infobae.com/peru/2026/12/03/mapa-de-casos-de-dengue-en-distritos-de-lima-zonas-y-calles-donde-se-han-reportado-pacientes-en-la-capital/",
+   "verificado": true
+  },
+  {
+   "id": "sala_se46",
+   "titulo": "Sala situacional de enfermedades metaxénicas, SE 46 (captura del proyecto)",
+   "institucion": "CDC-MINSA",
+   "fecha": "2026-11-21",
+   "url": "https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/",
+   "verificado": false,
+   "nota": "Datos tomados de site/data (captura del ETL del proyecto); este agente no abrió la página."
+  }
+ ],
+ "enlaces_oficiales": [
+  {
+   "nombre": "Sala situacional diaria de dengue (CDC)",
+   "url": "https://app7.dge.gob.pe/maps2/sala_diaria_dengue.html",
+   "que_hay": "Casos, fallecidos y en investigación, por región, distrito, edad y sexo; descarga en Excel; lunes a viernes."
+  },
+  {
+   "nombre": "Sala de enfermedades metaxénicas (CDC)",
+   "url": "https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/",
+   "que_hay": "Cierre semanal y series por departamento y distrito. No abierta por este agente."
+  },
+  {
+   "nombre": "Mapa de calor de dengue (CDC)",
+   "url": "https://app7.dge.gob.pe/maps2/shiny_dengue_heatmap_web/",
+   "que_hay": "Densidad de casos autóctonos confirmados y probables por zona; ventana de 30 días según Infobae. Conocido por prensa, no abierto."
+  },
+  {
+   "nombre": "Tablero de camas UVICLIN (Minsa)",
+   "url": "https://app.powerbi.com/view?r=eyJrIjoiODhjODhjN2ItMTFlYy00M2VjLWE2ZDAtNjAzODc1MzMwMmE1IiwidCI6Ijc5MDVjMWZjLTkzM2MtNDUyYS04YjgzLWIyZTU2NDU1ZDE2YSIsImMiOjR9",
+   "que_hay": "Camas por dengue; enlazado desde la sala diaria. No abierto."
+  },
+  {
+   "nombre": "REUNIS (Minsa)",
+   "url": "https://www.minsa.gob.pe/reunis/",
+   "que_hay": "No abierto: responde 403 a clientes automáticos. Por prensa se sabe que publica ocupación de camas UCI y hospitalarias (Norte Sostenible, 1-dic). No confirmamos qué tablero de dengue o vacunación ofrece."
+  },
+  {
+   "nombre": "OPS: datos y análisis de dengue (PLISA)",
+   "url": "https://www.paho.org/en/arbo-portal/dengue-data-and-analysis",
+   "que_hay": "Casos por país y semana. Enlace citado por la OPS; no abierto."
+  },
+  {
+   "nombre": "Alertas epidemiológicas: AE-CDC 001-2026",
+   "url": "https://epipublic.dge.gob.pe/uploads/alertas/alertas_20261_09_145341.pdf",
+   "que_hay": "Texto de la alerta de enero."
+  }
+ ]
+}

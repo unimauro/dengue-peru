@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 20
       - name: Pruebas adversariales del asistente
-        run: "[ ! -f tests/adversarial.mjs ] || node tests/adversarial.mjs"
+        run: node tests/adversarial.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

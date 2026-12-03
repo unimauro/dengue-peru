@@ -1,0 +1,1187 @@
+{
+ "meta": {
+  "total": 75,
+  "nota": "Conocimiento general citado; sin cifras del brote."
+ },
+ "entradas": [
+  {
+   "id": "que-es",
+   "pregunta": "¿Qué es el dengue?",
+   "variantes": [],
+   "palabras": [
+    "dengue",
+    "que",
+    "enfermedad",
+    "virus",
+    "definicion"
+   ],
+   "respuesta": "El dengue es una enfermedad causada por un virus que transmite la picadura de mosquitos Aedes infectados. Muchas infecciones pasan sin molestias; otras dan fiebre y malestar, y una parte menor se agrava y requiere atención urgente.",
+   "fuente": "OMS/OPS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "transmision",
+   "pregunta": "¿Cómo se transmite el dengue?",
+   "variantes": [],
+   "palabras": [
+    "transmite",
+    "contagia",
+    "transmision",
+    "contagio",
+    "pega",
+    "contagiar"
+   ],
+   "respuesta": "Por la picadura de una hembra de Aedes infectada. El mosquito se infecta al picar a una persona con el virus en la sangre y luego lo pasa a otras. No se contagia por saludar, conversar, toser ni compartir cubiertos.",
+   "fuente": "OMS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "persona-persona",
+   "pregunta": "¿El dengue se contagia de persona a persona?",
+   "variantes": [],
+   "palabras": [
+    "persona",
+    "contagioso",
+    "beso",
+    "abrazo",
+    "compartir",
+    "saliva"
+   ],
+   "respuesta": "No por contacto cotidiano. Se necesita el mosquito. Hay vías poco frecuentes, como de madre a hijo durante la gestación o por transfusión. Por eso conviene que quien está enfermo use mosquitero: así el mosquito no se infecta.",
+   "fuente": "OMS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "aedes",
+   "pregunta": "¿Qué es el Aedes aegypti?",
+   "variantes": [],
+   "palabras": [
+    "aedes",
+    "aegypti",
+    "zancudo",
+    "mosquito",
+    "vector",
+    "transmisor"
+   ],
+   "respuesta": "Es el mosquito que transmite el dengue en el Perú. Es oscuro con rayas blancas en las patas, vive dentro y cerca de las casas y pone sus huevos en recipientes con agua. También puede transmitir zika y chikunguña.",
+   "fuente": "OPS, MINSA",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "hora-pica",
+   "pregunta": "¿A qué hora pica el mosquito del dengue?",
+   "variantes": [],
+   "palabras": [
+    "hora",
+    "horario",
+    "dia",
+    "noche",
+    "pica",
+    "picadura"
+   ],
+   "respuesta": "Aedes pica sobre todo de día, con más actividad temprano en la mañana y al final de la tarde. También puede picar de noche en lugares iluminados.",
+   "fuente": "OMS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "ciclo",
+   "pregunta": "¿Cuál es el ciclo de vida del zancudo?",
+   "variantes": [],
+   "palabras": [
+    "ciclo",
+    "vida",
+    "huevo",
+    "larva",
+    "pupa",
+    "adulto"
+   ],
+   "respuesta": "Pasa por huevo, larva, pupa y adulto. Las etapas de larva y pupa ocurren en agua acumulada. Con calor el ciclo puede completarse en cerca de una semana o poco más, por eso se recomienda revisar y lavar recipientes cada semana.",
+   "fuente": "OPS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "huevos",
+   "pregunta": "¿Los huevos del zancudo resisten sin agua?",
+   "variantes": [],
+   "palabras": [
+    "huevos",
+    "resisten",
+    "secos",
+    "sequia",
+    "meses"
+   ],
+   "respuesta": "Sí. Los huevos de Aedes resisten pegados a las paredes de un recipiente seco durante meses y eclosionan cuando vuelve el agua. Por eso no basta vaciar: hay que escobillar las paredes.",
+   "fuente": "OPS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "vuelo",
+   "pregunta": "¿Cuánto vuela el mosquito Aedes?",
+   "variantes": [],
+   "palabras": [
+    "vuela",
+    "vuelo",
+    "distancia",
+    "lejos",
+    "metros"
+   ],
+   "respuesta": "Suele vivir cerca de donde nació y desplazarse poco, en el orden de cientos de metros. Por eso los criaderos de tu casa y tu cuadra importan mucho.",
+   "fuente": "OMS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "sintomas",
+   "pregunta": "¿Cuáles son los síntomas del dengue?",
+   "variantes": [],
+   "palabras": [
+    "sintomas",
+    "sintoma",
+    "malestar",
+    "cuadro"
+   ],
+   "respuesta": "Los más comunes son fiebre alta de inicio brusco, dolor de cabeza, dolor detrás de los ojos, dolor de músculos y articulaciones, náuseas y ronchas. Se parecen a los de otras enfermedades: solo personal de salud puede evaluarlos.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "signos-alarma",
+   "pregunta": "¿Cuáles son los signos de alarma?",
+   "variantes": [],
+   "palabras": [
+    "signos",
+    "alarma",
+    "señales",
+    "peligro",
+    "grave",
+    "urgente",
+    "emergencia"
+   ],
+   "respuesta": "Dolor de barriga intenso y continuo, vómitos persistentes, sangrado de encías o nariz, mucho sueño o irritabilidad, desmayo, dificultad para respirar y decaimiento. Pueden aparecer cuando baja la fiebre. Ante cualquiera, acude YA a un establecimiento de salud o llama al SAMU: 106.",
+   "fuente": "OMS/OPS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "fases",
+   "pregunta": "¿Cuáles son las fases del dengue?",
+   "variantes": [],
+   "palabras": [
+    "fases",
+    "etapas",
+    "febril",
+    "critica",
+    "recuperacion"
+   ],
+   "respuesta": "Febril (los primeros días), crítica (suele coincidir con la bajada de la fiebre, entre el tercer y séptimo día) y de recuperación. La fase crítica es la más riesgosa: que baje la fiebre no significa estar fuera de peligro.",
+   "fuente": "OMS/OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "baja-fiebre",
+   "pregunta": "¿Por qué es peligroso cuando baja la fiebre?",
+   "variantes": [],
+   "palabras": [
+    "baja",
+    "fiebre",
+    "critica",
+    "peligroso",
+    "desaparece"
+   ],
+   "respuesta": "Porque la fase crítica suele empezar al bajar la fiebre: puede escapar plasma de los vasos y aparecer las complicaciones. En esas horas hay que vigilar los signos de alarma y no dejar los controles.",
+   "fuente": "OMS/OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "incubacion",
+   "pregunta": "¿Cuál es el periodo de incubación del dengue?",
+   "variantes": [],
+   "palabras": [
+    "incubacion",
+    "aparecen",
+    "despues",
+    "periodo",
+    "picadura",
+    "dias"
+   ],
+   "respuesta": "Los síntomas suelen empezar entre 4 y 10 días después de la picadura infectante.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "duracion",
+   "pregunta": "¿Cuánto dura el dengue?",
+   "variantes": [],
+   "palabras": [
+    "dura",
+    "duracion",
+    "tiempo",
+    "dias"
+   ],
+   "respuesta": "La etapa aguda suele durar entre 2 y 7 días. El cansancio puede prolongarse semanas.",
+   "fuente": "OMS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "serotipos",
+   "pregunta": "¿Qué son los serotipos del dengue?",
+   "variantes": [],
+   "palabras": [
+    "serotipos",
+    "serotipo",
+    "denv",
+    "tipos",
+    "variantes",
+    "cepas"
+   ],
+   "respuesta": "Son cuatro virus emparentados: DENV-1, DENV-2, DENV-3 y DENV-4. Infectarse con uno protege de forma duradera contra ese, pero solo por un tiempo limitado contra los otros.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "repetir",
+   "pregunta": "¿Puede dar dengue más de una vez?",
+   "variantes": [],
+   "palabras": [
+    "segunda",
+    "repetir",
+    "otra",
+    "reinfeccion",
+    "inmunidad",
+    "vez",
+    "veces"
+   ],
+   "respuesta": "Sí, hasta cuatro veces en la vida, una por serotipo. Una segunda infección por un serotipo distinto aumenta el riesgo de que sea grave.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "grave-que-es",
+   "pregunta": "¿Qué es el dengue grave?",
+   "variantes": [],
+   "palabras": [
+    "grave",
+    "severo",
+    "choque",
+    "hemorragico",
+    "complicacion"
+   ],
+   "respuesta": "Es la forma con fuga de plasma que lleva a choque o acumulación de líquido, hemorragia importante o daño de órganos. Es una emergencia que se trata en el hospital. El nombre antiguo era dengue hemorrágico.",
+   "fuente": "OMS/OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "clasificacion",
+   "pregunta": "¿Qué diferencia hay entre dengue sin signos, con signos de alarma y grave?",
+   "variantes": [],
+   "palabras": [
+    "clasificacion",
+    "sin",
+    "con",
+    "signos",
+    "categorias",
+    "formas"
+   ],
+   "respuesta": "Son las tres formas de la clasificación de la OMS. Sin signos de alarma, con signos de alarma (necesita vigilancia estrecha) y grave (fuga de plasma con choque, hemorragia importante o daño de órganos).",
+   "fuente": "OMS/OPS",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "tratamiento",
+   "pregunta": "¿Existe un tratamiento específico para el dengue?",
+   "variantes": [],
+   "palabras": [
+    "tratamiento",
+    "cura",
+    "curar",
+    "antiviral",
+    "especifico"
+   ],
+   "respuesta": "No hay un antiviral específico de uso habitual. El manejo lo define el personal de salud: hidratación, control de las molestias y vigilancia de signos de alarma. No te automediques.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "hidratacion",
+   "pregunta": "¿Por qué es importante la hidratación?",
+   "variantes": [],
+   "palabras": [
+    "hidratacion",
+    "liquidos",
+    "agua",
+    "suero",
+    "beber",
+    "hidratarse"
+   ],
+   "respuesta": "En el dengue se puede perder líquido de la circulación y por eso la hidratación es central en el manejo. Quien puede beber suele ser orientado a tomar líquidos con frecuencia; quien no puede o empeora debe acudir de inmediato a un establecimiento de salud.",
+   "fuente": "OMS/OPS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "diagnostico",
+   "pregunta": "¿Cómo se diagnostica el dengue?",
+   "variantes": [],
+   "palabras": [
+    "diagnostica",
+    "diagnostico",
+    "prueba",
+    "laboratorio",
+    "pcr",
+    "ns1",
+    "igm",
+    "confirmar"
+   ],
+   "respuesta": "Con evaluación clínica y pruebas según el día de enfermedad: detección del virus (PCR) o del antígeno NS1 en los primeros días, y anticuerpos IgM más adelante. La prueba no debe retrasar la atención.",
+   "fuente": "OMS/OPS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "plaquetas",
+   "pregunta": "¿Qué son las plaquetas y por qué bajan?",
+   "variantes": [],
+   "palabras": [
+    "plaquetas",
+    "plaqueta",
+    "hemograma",
+    "bajan"
+   ],
+   "respuesta": "Son células que ayudan a coagular. En el dengue suelen disminuir. El personal de salud valora su evolución junto con el hematocrito y los signos de alarma; una cifra aislada no define la gravedad.",
+   "fuente": "OMS/OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "riesgo-grupos",
+   "pregunta": "¿Quiénes tienen más riesgo de dengue grave?",
+   "variantes": [],
+   "palabras": [
+    "riesgo",
+    "vulnerables",
+    "grupos",
+    "cronicas",
+    "mayores"
+   ],
+   "respuesta": "Menores pequeños, personas mayores, gestantes, quienes tienen enfermedades crónicas y quienes ya tuvieron dengue antes. Deben buscar atención temprano.",
+   "fuente": "OMS/OPS, MINSA",
+   "enlace": "#quienes"
+  },
+  {
+   "id": "adonde-ir",
+   "pregunta": "¿A dónde acudo si sospecho dengue?",
+   "variantes": [],
+   "palabras": [
+    "acudo",
+    "acudir",
+    "adonde",
+    "ir",
+    "hospital",
+    "posta",
+    "centro",
+    "salud",
+    "establecimiento",
+    "sospecho"
+   ],
+   "respuesta": "Al establecimiento de salud más cercano. La línea 113 del MINSA orienta gratis; en emergencia llama al SAMU: 106.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "telefonos",
+   "pregunta": "¿A qué número llamo por dengue?",
+   "variantes": [],
+   "palabras": [
+    "telefono",
+    "numero",
+    "linea",
+    "llamar",
+    "llamo",
+    "113",
+    "106",
+    "samu"
+   ],
+   "respuesta": "Orientación: línea 113 (MINSA). Emergencia médica: SAMU 106.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "vacuna",
+   "pregunta": "¿Hay vacuna contra el dengue?",
+   "variantes": [],
+   "palabras": [
+    "vacuna",
+    "vacunas",
+    "vacunacion",
+    "qdenga",
+    "tak-003",
+    "dengvaxia",
+    "inmunizacion"
+   ],
+   "respuesta": "Existen vacunas aprobadas en varios países y la OMS recomienda una de ellas para ciertas edades en zonas de alta transmisión. Su disponibilidad en el Perú cambia: consulta la sección de recomendaciones y al MINSA. La vacuna no reemplaza eliminar criaderos.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "vacuna-quien",
+   "pregunta": "¿Quién puede vacunarse contra el dengue?",
+   "variantes": [],
+   "palabras": [
+    "vacunarse",
+    "vacunarme",
+    "vacunar",
+    "edades",
+    "quien"
+   ],
+   "respuesta": "Depende de la vacuna, la edad, la zona y el estado de salud; las de virus vivo no se usan en gestantes ni en personas con defensas muy bajas. Consulta en tu establecimiento y en la sección de recomendaciones.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "criaderos",
+   "pregunta": "¿Qué es un criadero de zancudos?",
+   "variantes": [],
+   "palabras": [
+    "criadero",
+    "criaderos",
+    "larvas",
+    "agua",
+    "estancada",
+    "recipientes"
+   ],
+   "respuesta": "Todo recipiente donde se acumula agua y el zancudo puede poner huevos: baldes, tanques, llantas, botellas, floreros, platos de macetas. Elimina lo que no uses y tapa, lava y escobilla lo demás cada semana.",
+   "fuente": "MINSA, OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "prevenir",
+   "pregunta": "¿Cómo prevenir el dengue?",
+   "variantes": [],
+   "palabras": [
+    "prevenir",
+    "prevencion",
+    "evitar",
+    "cuidarme",
+    "proteger",
+    "proteccion"
+   ],
+   "respuesta": "Elimina criaderos, tapa y escobilla depósitos de agua cada semana, usa repelente y ropa que cubra, coloca mallas o mosquiteros y deja entrar al personal de salud que visita las casas.",
+   "fuente": "MINSA, OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "tanques",
+   "pregunta": "¿Cómo guardo el agua sin criar zancudos?",
+   "variantes": [],
+   "palabras": [
+    "guardar",
+    "guardo",
+    "almacenar",
+    "tanque",
+    "tanques",
+    "balde",
+    "cilindro",
+    "deposito",
+    "agua"
+   ],
+   "respuesta": "Tapa bien los depósitos, y lávalos escobillando sus paredes al menos una vez por semana. Si el MINSA entrega larvicida, déjalo en el depósito según sus instrucciones.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "floreros",
+   "pregunta": "¿Qué hago con los floreros y macetas?",
+   "variantes": [],
+   "palabras": [
+    "floreros",
+    "florero",
+    "macetas",
+    "plantas",
+    "cementerio"
+   ],
+   "respuesta": "Cambia el agua por arena húmeda, o renuévala y lava el recipiente cada pocos días. Vacía los platos de las macetas.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "llantas",
+   "pregunta": "¿Qué hago con las llantas viejas?",
+   "variantes": [],
+   "palabras": [
+    "llantas",
+    "llanta",
+    "neumaticos",
+    "botellas",
+    "inservibles",
+    "techo"
+   ],
+   "respuesta": "Deséchalas, guárdalas bajo techo o perfóralas para que no junten agua. Haz lo mismo con botellas y otros objetos sin uso, también en el techo.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "larvicida",
+   "pregunta": "¿Es seguro el larvicida en el agua?",
+   "variantes": [],
+   "palabras": [
+    "larvicida",
+    "abate",
+    "piriproxifeno",
+    "bolsita",
+    "motita"
+   ],
+   "respuesta": "El larvicida que aplica el personal del MINSA está evaluado para ese uso en las cantidades indicadas. No lo retires ni agregues otros productos.",
+   "fuente": "MINSA, OMS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "fumigacion",
+   "pregunta": "¿Sirve la fumigación?",
+   "variantes": [],
+   "palabras": [
+    "fumigacion",
+    "fumigar",
+    "fumigan",
+    "sirve",
+    "nebulizacion",
+    "humo"
+   ],
+   "respuesta": "Reduce mosquitos adultos y ayuda a cortar un brote, pero su efecto es breve y no elimina huevos ni larvas. Sin eliminar criaderos, los zancudos vuelven.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "fumigacion-cuidado",
+   "pregunta": "¿Qué cuidados debo tener cuando fumigan mi casa?",
+   "variantes": [],
+   "palabras": [
+    "fumigan",
+    "casa",
+    "cuidados",
+    "fumigacion",
+    "salir",
+    "cubrir"
+   ],
+   "respuesta": "Sigue las indicaciones de la brigada: salir con tu familia y mascotas, cubrir alimentos y agua, y regresar y ventilar cuando lo indiquen.",
+   "fuente": "MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "repelente",
+   "pregunta": "¿Qué repelente funciona?",
+   "variantes": [],
+   "palabras": [
+    "repelente",
+    "repelentes",
+    "deet",
+    "icaridina",
+    "funciona"
+   ],
+   "respuesta": "Los que contienen DEET, icaridina (picaridina), IR3535 o aceite de eucalipto limón, usados según la etiqueta. Revisa en ella la edad mínima y cada cuánto reaplicar.",
+   "fuente": "CDC (EE. UU.), OMS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "repelente-ninos",
+   "pregunta": "¿Se puede usar repelente en niños?",
+   "variantes": [],
+   "palabras": [
+    "repelente",
+    "ninos",
+    "menores",
+    "edad",
+    "infantil"
+   ],
+   "respuesta": "Depende del producto y la edad: revisa la etiqueta y consulta en tu establecimiento, sobre todo en menores de pocos meses. En los más pequeños se prefieren mosquitero y ropa que cubra.",
+   "fuente": "CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "repelente-embarazo",
+   "pregunta": "¿Puedo usar repelente en el embarazo?",
+   "variantes": [],
+   "palabras": [
+    "repelente",
+    "embarazo",
+    "gestante"
+   ],
+   "respuesta": "Los repelentes registrados, usados según la etiqueta, se consideran seguros en la gestación. Consulta tus dudas en tu control prenatal.",
+   "fuente": "CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mosquitero",
+   "pregunta": "¿Sirve el mosquitero contra el dengue?",
+   "variantes": [],
+   "palabras": [
+    "mosquitero",
+    "mosquiteros",
+    "malla",
+    "mallas",
+    "toldo"
+   ],
+   "respuesta": "Sí, sobre todo para quien descansa de día y para la persona enferma: evita que los zancudos la piquen y lleven el virus a otras personas.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "ropa",
+   "pregunta": "¿Qué ropa ayuda a evitar picaduras?",
+   "variantes": [],
+   "palabras": [
+    "ropa",
+    "manga",
+    "larga",
+    "colores",
+    "vestir"
+   ],
+   "respuesta": "Manga y pantalón largos y de colores claros, que cubran la mayor parte de la piel.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "aislar",
+   "pregunta": "¿La persona con dengue debe usar mosquitero?",
+   "variantes": [],
+   "palabras": [
+    "aislar",
+    "aislamiento",
+    "enfermo",
+    "contagiar",
+    "familia",
+    "persona"
+   ],
+   "respuesta": "Sí, sobre todo en los primeros días de fiebre, cuando el mosquito puede tomar el virus al picarla. Así se protege a la familia y vecinos.",
+   "fuente": "OMS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "viajar",
+   "pregunta": "¿Qué cuidados tengo si viajo a una zona con dengue?",
+   "variantes": [],
+   "palabras": [
+    "viajar",
+    "viajo",
+    "viaje",
+    "turismo",
+    "zona",
+    "vacaciones"
+   ],
+   "respuesta": "Usa repelente, ropa que cubra y alojamiento con mallas o mosquitero. Si tienes malestar durante el viaje o en las dos semanas siguientes, busca atención y cuenta dónde estuviste.",
+   "fuente": "OMS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "escuela",
+   "pregunta": "¿Qué puede hacer la escuela o el barrio?",
+   "variantes": [],
+   "palabras": [
+    "escuela",
+    "colegio",
+    "barrio",
+    "vecinos",
+    "comunidad",
+    "municipalidad"
+   ],
+   "respuesta": "Organizar recojo de inservibles, revisar tanques y techos cada semana, y facilitar el ingreso de brigadas. El zancudo no respeta cercos: sirve más si participa toda la cuadra.",
+   "fuente": "MINSA, OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mito-papaya",
+   "pregunta": "¿La hoja de papaya cura el dengue?",
+   "variantes": [],
+   "palabras": [
+    "papaya",
+    "hoja",
+    "casero",
+    "remedio",
+    "hierbas",
+    "mito",
+    "natural"
+   ],
+   "respuesta": "No hay evidencia suficiente de que cure el dengue ni evite complicaciones. No reemplaza la atención de salud.",
+   "fuente": "OMS/OPS",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mito-agua-sucia",
+   "pregunta": "¿El zancudo del dengue vive en agua sucia?",
+   "variantes": [],
+   "palabras": [
+    "sucia",
+    "limpia",
+    "charco",
+    "agua",
+    "mito",
+    "desague"
+   ],
+   "respuesta": "Prefiere agua relativamente limpia y quieta en recipientes de la casa, aunque puede aprovechar otros depósitos. Una casa ordenada también puede tener criaderos.",
+   "fuente": "OPS, MINSA",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mito-vitaminas",
+   "pregunta": "¿El ajo o la vitamina B ahuyentan al zancudo?",
+   "variantes": [],
+   "palabras": [
+    "ajo",
+    "vitamina",
+    "complejo",
+    "ahuyenta",
+    "comer",
+    "mito"
+   ],
+   "respuesta": "No hay evidencia sólida de que comer ajo o tomar vitamina B evite picaduras. Usa repelente registrado, ropa y mallas.",
+   "fuente": "CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mito-aparatos",
+   "pregunta": "¿Sirven los aparatos ultrasónicos y apps contra zancudos?",
+   "variantes": [],
+   "palabras": [
+    "ultrasonido",
+    "ultrasonicos",
+    "aparatos",
+    "app",
+    "pulsera",
+    "apps"
+   ],
+   "respuesta": "No se ha demostrado que los ultrasonidos protejan de picaduras.",
+   "fuente": "CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "mito-frio",
+   "pregunta": "¿Puede haber dengue en la sierra o en zonas frías?",
+   "variantes": [],
+   "palabras": [
+    "sierra",
+    "frio",
+    "frias",
+    "altura",
+    "altitud",
+    "clima"
+   ],
+   "respuesta": "El frío y la altura limitan al Aedes, pero el calor y los viajes le permiten llegar a valles más altos. También hay casos importados: personas que se infectaron en otro lugar.",
+   "fuente": "OPS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "machos",
+   "pregunta": "¿Por qué solo pica la hembra del mosquito?",
+   "variantes": [],
+   "palabras": [
+    "hembra",
+    "macho",
+    "pica",
+    "huevos"
+   ],
+   "respuesta": "Porque necesita proteínas para madurar sus huevos. Los machos se alimentan de jugos de plantas.",
+   "fuente": "CDC (EE. UU.)",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "animales",
+   "pregunta": "¿Los perros o gatos contagian dengue?",
+   "variantes": [],
+   "palabras": [
+    "perros",
+    "gatos",
+    "mascotas",
+    "animales"
+   ],
+   "respuesta": "No. El ciclo del dengue en la ciudad ocurre entre personas y mosquitos Aedes.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "zika-chik",
+   "pregunta": "¿En qué se diferencian dengue, zika y chikunguña?",
+   "variantes": [],
+   "palabras": [
+    "zika",
+    "chikunguna",
+    "chikungunya",
+    "diferencia",
+    "diferencian"
+   ],
+   "respuesta": "Son virus distintos que transmite el mismo mosquito y con molestias parecidas. Chikunguña destaca por dolor de articulaciones; zika preocupa en la gestación; el dengue puede complicarse con fuga de plasma. Se distinguen con evaluación y laboratorio.",
+   "fuente": "OMS/OPS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "malaria",
+   "pregunta": "¿El dengue y la malaria son lo mismo?",
+   "variantes": [],
+   "palabras": [
+    "malaria",
+    "paludismo",
+    "anopheles"
+   ],
+   "respuesta": "No. La malaria la causa un parásito y la transmite Anopheles; el dengue es un virus que transmite Aedes. Ambos requieren atención de salud.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "gripe",
+   "pregunta": "¿Cómo se diferencia el dengue de la gripe?",
+   "variantes": [],
+   "palabras": [
+    "gripe",
+    "resfrio",
+    "influenza",
+    "covid",
+    "diferencia"
+   ],
+   "respuesta": "Con más frecuencia la gripe trae tos y congestión, y el dengue dolor detrás de los ojos y ronchas, pero se confunden. Solo la evaluación y las pruebas lo aclaran.",
+   "fuente": "OMS, CDC (EE. UU.)",
+   "enlace": "#recomendaciones"
+  },
+  {
+   "id": "se",
+   "pregunta": "¿Qué es una semana epidemiológica (SE)?",
+   "variantes": [],
+   "palabras": [
+    "semana",
+    "epidemiologica",
+    "se",
+    "calendario"
+   ],
+   "respuesta": "Es la forma estándar de numerar las semanas del año para la vigilancia; va de domingo a sábado. Permite comparar la misma semana entre años.",
+   "fuente": "OPS, CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "confirmado-probable",
+   "pregunta": "¿Qué diferencia hay entre caso confirmado y probable?",
+   "variantes": [],
+   "palabras": [
+    "confirmado",
+    "probable",
+    "confirmados",
+    "probables",
+    "sospechoso",
+    "diferencia",
+    "clasificacion"
+   ],
+   "respuesta": "Confirmado: cumple criterios de laboratorio o nexo epidemiológico según la norma. Probable: cumple la definición clínica y epidemiológica y espera clasificación. La página suma ambos, como la sala del CDC-MINSA.",
+   "fuente": "CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "letalidad",
+   "pregunta": "¿Qué es la letalidad?",
+   "variantes": [],
+   "palabras": [
+    "letalidad",
+    "definicion",
+    "significa",
+    "mortalidad",
+    "formula"
+   ],
+   "respuesta": "Es el porcentaje de casos que fallece: fallecidos entre casos notificados, por cien. No es lo mismo que mortalidad, que se calcula sobre toda la población. Si hay casos leves sin notificar, la letalidad real es menor.",
+   "fuente": "OPS",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "tasa",
+   "pregunta": "¿Qué significa tasa por 100 mil habitantes?",
+   "variantes": [],
+   "palabras": [
+    "tasa",
+    "incidencia",
+    "100",
+    "mil",
+    "habitantes",
+    "significa"
+   ],
+   "respuesta": "Casos divididos entre la población y multiplicados por 100 mil. Permite comparar lugares de distinto tamaño. En poblaciones pequeñas, pocos casos la elevan mucho.",
+   "fuente": "OPS",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "tasa-vs-casos",
+   "pregunta": "¿Por qué un distrito con pocos casos tiene tasa alta?",
+   "variantes": [],
+   "palabras": [
+    "pocos",
+    "casos",
+    "tasa",
+    "alta",
+    "distrito",
+    "poblacion",
+    "pequeña"
+   ],
+   "respuesta": "Porque la tasa se divide entre la población: en un lugar pequeño pocos casos pesan mucho. Conviene mirar casos y tasa juntos.",
+   "fuente": "OPS",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "retraso",
+   "pregunta": "¿Por qué las últimas semanas aparecen más bajas?",
+   "variantes": [],
+   "palabras": [
+    "retraso",
+    "notificacion",
+    "ultimas",
+    "semanas",
+    "bajas",
+    "caen",
+    "demora",
+    "incompletas"
+   ],
+   "respuesta": "Por retraso de notificación: los casos siguen registrándose semanas después. Una caída en las últimas 2 a 4 semanas no es una mejora.",
+   "fuente": "CDC-MINSA",
+   "enlace": "#tendencia"
+  },
+  {
+   "id": "fuente",
+   "pregunta": "¿De dónde salen los datos?",
+   "variantes": [],
+   "palabras": [
+    "fuente",
+    "fuentes",
+    "salen",
+    "origen",
+    "datos",
+    "obtienen"
+   ],
+   "respuesta": "De la sala situacional de dengue del CDC-MINSA y de sus datos históricos abiertos. Cada respuesta indica el corte.",
+   "fuente": "CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "actualiza",
+   "pregunta": "¿Cada cuánto se actualizan los datos?",
+   "variantes": [],
+   "palabras": [
+    "actualiza",
+    "actualizan",
+    "actualizacion",
+    "frecuencia"
+   ],
+   "respuesta": "La página sigue los cortes semanales que publica el CDC-MINSA. El corte vigente y la fecha de lectura aparecen en cada respuesta.",
+   "fuente": "CDC-MINSA, esta página",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "oficial",
+   "pregunta": "¿Esta página es oficial?",
+   "variantes": [],
+   "palabras": [
+    "oficial",
+    "gobierno",
+    "independiente",
+    "autor",
+    "quien",
+    "hace"
+   ],
+   "respuesta": "No. Es un proyecto independiente que ordena datos públicos. Para decisiones de salud y alertas, prevalecen el MINSA y el CDC-MINSA.",
+   "fuente": "Esta página",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "nivel",
+   "pregunta": "¿Qué es el nivel de los departamentos?",
+   "variantes": [],
+   "palabras": [
+    "nivel",
+    "niveles",
+    "color",
+    "colores",
+    "alerta",
+    "semaforo",
+    "calcula"
+   ],
+   "respuesta": "Es un cálculo propio: compara los casos de la última semana con el historial de esas semanas y con su tasa. NO es una alerta oficial.",
+   "fuente": "Esta página",
+   "enlace": "#alertas"
+  },
+  {
+   "id": "canal",
+   "pregunta": "¿Qué es el canal endémico?",
+   "variantes": [],
+   "palabras": [
+    "canal",
+    "endemico",
+    "percentil",
+    "historial",
+    "esperado"
+   ],
+   "respuesta": "Es el rango de casos esperable para cada época según años anteriores. Superarlo indica una situación inusual. El nivel de esta página usa un cálculo propio con percentiles.",
+   "fuente": "OPS, esta página",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "investigacion",
+   "pregunta": "¿Qué es un fallecido en investigación?",
+   "variantes": [],
+   "palabras": [
+    "investigacion",
+    "fallecido",
+    "fallecimiento",
+    "clasificar"
+   ],
+   "respuesta": "Es una muerte con sospecha de dengue cuya causa aún no se confirma o descarta. La página la muestra aparte cuando la fuente lo permite; en distritos va sumada.",
+   "fuente": "CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "subregistro",
+   "pregunta": "¿Los datos incluyen todos los casos reales?",
+   "variantes": [],
+   "palabras": [
+    "subregistro",
+    "reales",
+    "todos",
+    "incluyen",
+    "asintomaticos",
+    "faltan"
+   ],
+   "respuesta": "No. Hay infecciones sin molestias, personas que no consultan y casos aún no registrados. Los datos muestran lo notificado.",
+   "fuente": "OMS, CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "cero",
+   "pregunta": "¿Cero casos significa que no hay riesgo?",
+   "variantes": [],
+   "palabras": [
+    "cero",
+    "ninguno",
+    "riesgo",
+    "significa"
+   ],
+   "respuesta": "No. Significa que no hay casos notificados en ese lugar hasta el corte.",
+   "fuente": "Esta página",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "lugar",
+   "pregunta": "¿El caso se cuenta donde vive o donde se infectó?",
+   "variantes": [],
+   "palabras": [
+    "infeccion",
+    "lugar",
+    "reside",
+    "residencia",
+    "donde",
+    "vive"
+   ],
+   "respuesta": "La vigilancia registra el lugar probable de infección, que puede ser distinto del lugar donde se atendió. Revisa la sección de método para ver qué usa cada gráfico.",
+   "fuente": "CDC-MINSA",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "el-nino",
+   "pregunta": "¿Cómo influye El Niño en el dengue?",
+   "variantes": [],
+   "palabras": [
+    "nino",
+    "fenomeno",
+    "costero",
+    "lluvias",
+    "clima",
+    "enso",
+    "influye",
+    "relacion"
+   ],
+   "respuesta": "El calor acelera al mosquito y al virus; las lluvias crean criaderos y los cortes de agua obligan a almacenarla. Por eso El Niño puede favorecer brotes, aunque también cuentan la inmunidad, el serotipo y el control.",
+   "fuente": "OMS/OPS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "calor",
+   "pregunta": "¿Por qué el calor aumenta el dengue?",
+   "variantes": [],
+   "palabras": [
+    "calor",
+    "temperatura",
+    "verano",
+    "aumenta",
+    "calentamiento",
+    "climatico"
+   ],
+   "respuesta": "Dentro de cierto rango, el calor acorta el desarrollo del mosquito y el tiempo que el virus necesita para multiplicarse en él. Así hay más mosquitos capaces de transmitir.",
+   "fuente": "OMS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "por-que-sube",
+   "pregunta": "¿Por qué sube el dengue?",
+   "variantes": [],
+   "palabras": [
+    "porque",
+    "sube",
+    "aumenta",
+    "causas",
+    "brote",
+    "motivos"
+   ],
+   "respuesta": "Suelen combinarse calor, lluvias, agua almacenada, criaderos, crecimiento urbano, viajes y población sin defensas contra el serotipo que circula. Los datos de esta página no permiten atribuir el brote a una sola causa.",
+   "fuente": "OMS/OPS",
+   "enlace": "#contexto"
+  },
+  {
+   "id": "pronostico",
+   "pregunta": "¿Esta página predice cuántos casos habrá?",
+   "variantes": [],
+   "palabras": [
+    "predice",
+    "pronostico",
+    "futuro",
+    "proyeccion",
+    "habra"
+   ],
+   "respuesta": "El asistente no hace pronósticos: resume lo notificado hasta el corte.",
+   "fuente": "Esta página",
+   "enlace": "#metodo"
+  },
+  {
+   "id": "apoyo",
+   "pregunta": "¿Cómo puedo apoyar esta página?",
+   "variantes": [],
+   "palabras": [
+    "apoyar",
+    "apoyo",
+    "yape",
+    "donar",
+    "aporte",
+    "colaborar",
+    "plin"
+   ],
+   "respuesta": "Puedes apoyar de forma voluntaria; los datos de Yape están en la sección Apoya. Toda la información seguirá siendo gratuita.",
+   "fuente": "Esta página",
+   "enlace": "#apoya"
+  },
+  {
+   "id": "asistente",
+   "pregunta": "¿Qué puede hacer este asistente?",
+   "variantes": [],
+   "palabras": [
+    "asistente",
+    "puedes",
+    "hacer",
+    "ayuda",
+    "bot",
+    "ia"
+   ],
+   "respuesta": "Responde con los datos de la página sobre distritos, provincias y regiones, y con información general de prevención. No diagnostica ni indica medicinas.",
+   "fuente": "Esta página",
+   "enlace": "#resumen"
+  },
+  {
+   "id": "mapa",
+   "pregunta": "¿Cómo uso el mapa?",
+   "variantes": [],
+   "palabras": [
+    "mapa",
+    "uso",
+    "usar",
+    "color",
+    "distritos",
+    "ver"
+   ],
+   "respuesta": "En la sección Mapa puedes ver los distritos según los datos del corte. También puedes escribirme el nombre de tu distrito.",
+   "fuente": "Esta página",
+   "enlace": "#mapa"
+  }
+ ]
+}

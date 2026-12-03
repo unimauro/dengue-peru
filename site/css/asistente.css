@@ -1,0 +1,25 @@
+/* Asistente: mobile-first (360px). Usa --fondo --panel --borde --tinta --tenue --acento del sitio. */
+.asis-boton { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 900; min-height: 52px; min-width: 52px; padding: 12px 18px; border: 2px solid var(--acento); border-radius: 999px; background: var(--panel); color: var(--tinta); font: inherit; font-weight: 700; font-size: 0.95rem; box-shadow: 0 6px 20px #0005; cursor: pointer; }
+.asis-panel { position: fixed; inset: auto 8px calc(72px + env(safe-area-inset-bottom, 0px)) 8px; z-index: 901; height: min(600px, calc(100vh - 92px)); height: min(600px, calc(100dvh - 92px)); display: flex; flex-direction: column; background: var(--panel); color: var(--tinta); border: 1px solid var(--borde); border-radius: 14px; box-shadow: 0 12px 40px #0007; overflow: hidden; }
+.asis-panel[hidden] { display: none; }
+.asis-panel header { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 2px 14px; border-bottom: 1px solid var(--borde); }
+.asis-cerrar { min-width: 48px; min-height: 48px; font: inherit; font-size: 1.1rem; background: none; border: 0; color: var(--tinta); cursor: pointer; }
+.asis-msgs { flex: 1; min-height: 80px; overflow-y: auto; overscroll-behavior: contain; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.asis-msg { max-width: 94%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.asis-msg.yo { align-self: flex-end; border-color: var(--acento); }
+.asis-msg.bot { align-self: flex-start; }
+.asis-msg.clinica { border: 2px solid #d32f2f; font-weight: 600; }
+.asis-msg p { margin: 8px 0 0; }
+.asis-msg small { display: block; margin-top: 6px; color: var(--tenue); font-size: 0.8rem; font-weight: 400; }
+.asis-msg a { display: block; padding: 8px 0 2px; color: var(--tinta); text-decoration-color: var(--acento); font-size: 0.88rem; }
+.asis-sug { display: flex; flex-wrap: wrap; gap: 6px; max-height: 148px; overflow-y: auto; padding: 0 12px 8px; }
+.asis-sug:empty { display: none; }
+.asis-sug button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--borde); border-radius: 999px; background: transparent; color: var(--tinta); font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer; }
+.asis-form { display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--borde); }
+.asis-form input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); color: var(--tinta); font: inherit; font-size: 16px; }
+.asis-form button { min-height: 48px; padding: 8px 14px; border: 2px solid var(--acento); border-radius: 10px; background: var(--panel); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; }
+.asis-pie { margin: 0; padding: 0 12px 10px; color: var(--tenue); font-size: 0.76rem; line-height: 1.4; }
+.asis-pie a { display: inline-block; padding: 4px; color: var(--tinta); font-weight: 700; }
+.asis-boton:focus-visible, .asis-panel :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+@media (min-width: 641px) { .asis-panel { left: auto; right: 14px; width: 400px; } }
+@media print { .asis-boton, .asis-panel { display: none; } }

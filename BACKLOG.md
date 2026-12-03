@@ -4,7 +4,7 @@
 ## Pendiente
 - [ ] Activar la revisión periódica (etl/actualizar.sh) en Mac o VPS
 - [ ] Token `dengue-peru` en ai.tunky.net para respuestas con LLM (hoy responde con datos locales)
-- [ ] Curvas semanales por región de 2026 (la sala corta la sesión al minuto; se acumulan con bitacora.json)
+- [x] Curvas semanales por región (sala diaria)
 - [ ] REUNIS: devuelve 403 a lectura automática; revisar a mano
 - [ ] Alertas push/WhatsApp/correo (requieren servidor y consentimiento)
 - [ ] Guion de audio por corte

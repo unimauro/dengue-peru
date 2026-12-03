@@ -87,15 +87,77 @@ for f in geo["features"]:
 S.mkdir(exist_ok=True)
 w = lambda n, o: (S/n).write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")))
 if not (S/"geo.json").exists(): w("geo.json", g)
-edad = T("ten-tbl05b-tbl"); tipo = T("ten-tbl05a-tbl")
+
+# ================= SALA DIARIA: fuente principal de 2026 =================
+import html as _h, unicodedata
+H = (C/"diaria.html").read_text(encoding="utf8"); txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", H, flags=re.S))))
+m = re.search(r"(\d\d)-(\d\d)-(\d{4}) Fecha de corte (\d\d:\d\d) .*?([\d ]+) Casos totales ([\d ]+) Casos confirmados ([\d ]+) Casos probables ([\d ]+) Fallecidos por dengue ([\d ]+) Fallecidos en inv", txt)
+CORTE = dt.date(int(m[3]), int(m[2]), int(m[1])); HORA = m[4]; n_ = lambda x: int(x.replace(" ", "")[-7:])
+tot, TC, TP, FA, IN = int(re.sub(r"\D", "", m[5].split("(Perú)")[-1])), *(n_(m[k]) for k in (6, 7, 8, 9))
+W = [json.loads(x)["x"] for x in re.findall(r'<script type="application/json"[^>]*data-for="[^"]+"[^>]*>(.*?)</script>', H, re.S)]
+tab = [x["tag"]["attribs"]["data"] for x in W if "tag" in x]
+def con(*cols): return next([dict(zip(d, t)) for t in zip(*d.values())] for d in tab if all(c in d for c in cols))
+semT = [[dict(zip(d, t)) for t in zip(*d.values())] for d in tab if "Departamento" in d and "1" in d and "Total" in d]
+CW, FW = semT[0], semT[1]; lp = lambda x: re.sub(r"\*+", "", str(x)).strip()
+DW = {lp(r["Departamento"]): r for r in CW}; SEd = max(int(k) for k in CW[0] if k.isdigit())
+ANIO = CORTE.year; assert fin_se(ANIO, SEd) >= CORTE > fin_se(ANIO, SEd-2), "semana y fecha no cuadran"
+NIVSE = SEd-2                                            # última semana razonablemente notificada
+ser = [x["opts"]["series"] for x in W if "opts" in x and "Número de casos de dengue, Perú" in str(x["opts"].get("title"))][0]
+d26 = {q["name"]: {int(a["value"][0]): int(float(a["value"][1] or 0)) for a in q["data"]} for q in ser if q["name"].startswith("2026 ")}
+semanal = [x for x in semanal if not x["s"].startswith(str(ANIO))] + [{"s": f"{ANIO}-{k:02d}", "conf": d26["2026 Conf."][k], "prob": d26["2026 Prob."][k]} for k in range(1, SEd+1)]
+assert TC+TP == tot == DW["Total"]["Total"] == sum(x["conf"]+x["prob"] for x in semanal if x["s"].startswith(str(ANIO))), "diaria: totales no cuadran"
+assert tot >= sum(x["casos"] for x in deps)*.97, "el total diario cayó demasiado"
+dd = defaultdict(lambda: [0]*5)
+for r in con("Confirmados", "Relacionados a dengue"):
+    k = lp(r["Departamento"])
+    if k == "TOTAL": continue
+    k = "LIMA" if "LIMA" in k else k
+    for i, c_ in enumerate(("Confirmados", "Probables", "Total de casos", "Relacionados a dengue", "En investigación")): dd[k][i] += r[c_] or 0
+assert sum(x[2] for x in dd.values()) == tot and sum(x[3] for x in dd.values()) == FA, "departamentos diaria"
+fc = con("Con signos de alarma", "Grave"); ga = defaultdict(lambda: [0, 0])
+for r in fc: ga[lp(r["Departamento"])][0] += r["Grave"]; ga[lp(r["Departamento"])][1] += r["Con signos de alarma"]
+for x in deps:
+    d = x["d"]; c_ = dd.get(d, [0]*5); sw = [DW.get(d, {}).get(str(k), 0) for k in range(1, SEd+1)]
+    assert sum(sw) == c_[2], d
+    ref = [hist.get((d, str(y)), [0]*54)[k] for y in range(2015, 2026) for k in (NIVSE-1, NIVSE, NIVSE+1)]
+    q = st.quantiles(ref, n=4); p90 = st.quantiles(ref, n=10)[8]; a_ = sw[NIVSE-1]; t_ = a_/x["pob"]*1e5
+    niv = 0 if a_ == 0 else 1
+    if a_ > max(q[2], 5) and t_ >= 1: niv = 2
+    if a_ > max(p90, 10) and t_ >= 5: niv = 3
+    if a_ > max(p90, 10) and t_ >= 20: niv = 4
+    x.update(casos=c_[2], conf=c_[0], prob=c_[1], fall=c_[3], inv=c_[4], tasa=round(c_[2]/x["pob"]*1e5, 2), let=round((c_[3]+c_[4])/c_[2]*100, 2) if c_[2] else 0, grave=ga[d][0], alarma=ga[d][1],
+             sem=sw, se_ult=a_, tasa_se=round(t_, 2), p25=q[0], p50=q[1], p75=q[2], p90=p90, nivel=niv,
+             acum_misma_se=[sum(hist.get((d, str(y)), [0]*54)[1:SEd]) for y in range(2021, 2026)]+[c_[2]])
+sinT = lambda t: unicodedata.normalize("NFD", lp(t)).encode("ascii", "ignore").decode().upper()
+idx = {(sinT(x["d"]), sinT(x["p"]), sinT(x["n"])): x for x in dist}; dt_ = con("Casos*", "Fallecidos*"); perd = []
+ALIAS = {("HUANUCO", "LEONCIO PRADO", "DANIEL ALOMIAS ROBLES"): ("HUANUCO", "LEONCIO PRADO", "DANIEL ALOMIA ROBLES"), ("UCAYALI", "ATALAYA", "RAYMONDI"): ("UCAYALI", "ATALAYA", "RAIMONDI")}
+semanalC = {x["u"]: x["c"] for x in dist}
+for x in dist: x.update(c=0, t=0.0, f=0)
+for r in dt_:
+    k = (sinT(r["Departamento"]), sinT(r["Provincia"]), sinT(r["Distrito"])); k = ALIAS.get(k, (k[0], "NASCA" if k[1] == "NAZCA" else k[1], "NASCA" if k[1:] == ("NAZCA", "NAZCA") else k[2])); x = idx.get(k)
+    if x is None: perd.append((k, r["Casos*"])); continue
+    x.update(c=r["Casos*"], t=round(r["Incidencia* x100mil"] or 0, 1), f=r["Fallecidos*"])
+print("diaria", CORTE, HORA, "SE", SEd, tot, FA, IN, "| distritos", sum(x["c"] for x in dist), "sin emparejar", perd[:8])
+assert (tot-sum(x["c"] for x in dist))/tot < .02, "distritos diaria"
+et = con("Etapa de vida", "Casos total"); po = {x["variable"]: x for x in T("ten-tbl05b-tbl")}
+edad0 = []
+for r, (nom, b0) in zip(et, list(po.items())[:5]):
+    pb = b0["q_cne"]/b0["q_cne_t"]*1e5
+    edad0.append({"variable": nom, "q_cne": r["Casos total"], "porcentaje": round(r["Casos total"]/tot*100, 1), "q_cne_t": round(r["Casos total"]/pb*1e5, 2), "q_def": r["Fallecidos total"], "letalidad": round(r["Fallecidos total"]/r["Casos total"]*100, 2)})
+for r in con("Sexo", "Casos total"): edad0.append({"variable": r["Sexo"], "q_cne": r["Casos total"], "porcentaje": round(r["Casos total"]/tot*100, 1), "q_cne_t": round(r["Casos total"]/(po[r["Sexo"]]["q_cne"]/po[r["Sexo"]]["q_cne_t"]), 2), "q_def": r["Fallecidos total"], "letalidad": round(r["Fallecidos total"]/r["Casos total"]*100, 2)})
+POB = sum(x["pob"] for x in deps); ft = next(r for r in FW if lp(r["Departamento"]) == "Total"); ay = str(ANIO)
+t04 = t04[:4]; t04[0][ay] = tot; t04[1][ay] = round(tot/POB*1e5, 2); t04[2][ay] = FA+IN; t04[3][ay] = round((FA+IN)/tot*100, 2)
+ac = {str(y): sum(sum(hist.get((d, str(y)), [0]*54)[1:SEd]) for d in DEP) for y in range(2021, 2026)}; ac[ay] = tot
+t04 += [{"tipo": f"Casos acumulados hasta la (SE {SEd-1})", **ac}, {"tipo": "Tasa de incidencia x 100 mil Hab.", ay: t04[1][ay]}]
+CORTEJ = {"anio": ANIO, "se": SEd, "se_nivel": NIVSE, "fin_se": CORTE.isoformat(), "hora": HORA, "leido": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
+edad = edad0
 anuales = {str(y): sum(sum(hist.get((d, str(y)), [0])) for d in DEP) for y in range(2000, 2026)}
-w("nacional.json", {"corte": {"anio": ANIO, "se": SE, "fin_se": fin_se(ANIO, SE).isoformat(), "leido": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")},
-  "total": tot, "fallecidos": kb[0], "en_investigacion": kb[1], "indicadores": t04, "semanal": semanal, "edad_sexo": edad, "tipo": tipo, "anual_historico": anuales,
-  "fallecidos_semana": [{"se": s, "conf": x[0], "inv": x[1]} for s, x in sorted(nacw.items())],
+w("nacional.json", {"corte": CORTEJ, "total": tot, "confirmados": TC, "probables": TP, "fallecidos": FA, "en_investigacion": IN, "indicadores": t04, "semanal": semanal, "edad_sexo": edad, "tipo": [{"variable": a, "casos_ay": b, "prct_ay": round(b/tot*100, 2)} for a, b in (("CONFIRMADO", TC), ("PROBABLE", TP), ("TOTAL", tot))], "anual_historico": anuales,
+  "fallecidos_semana": [{"se": k, "total": ft[str(k)]} for k in range(1, SEd+1)],
   "nota_retraso": "Las últimas 2 a 4 semanas suben después por retraso de notificación: una caída ahí no es una mejora."})
 w("departamentos.json", deps); w("distritos.json", dist)
 w("historico_depa.json", {d: {y: hist[(d, y)][1:] for (dd, y) in sorted(hist) if dd == d and int(y) >= 2015} for d in DEP})
-# bitácora de cortes (para el ritmo de crecimiento)
-bp = S/"bitacora.json"; B = json.load(open(bp)) if bp.exists() else []
-B = [x for x in B if (x["anio"], x["se"]) != (ANIO, SE)] + [{"anio": ANIO, "se": SE, "total": tot, "fall": kb[0], "inv": kb[1], "deps": {x["d"]: x["casos"] for x in deps}}]
-w("bitacora.json", sorted(B, key=lambda x: (x["anio"], x["se"])))
+# bitácora diaria
+bp = S/"bitacora.json"; B = [x for x in (json.load(open(bp)) if bp.exists() else []) if "fecha" in x and x["fecha"] != CORTE.isoformat()]
+B.append({"fecha": CORTE.isoformat(), "anio": ANIO, "se": SEd, "total": tot, "fall": FA, "inv": IN, "deps": {x["d"]: x["casos"] for x in deps}, "sem": [x["conf"]+x["prob"] for x in semanal if x["s"].startswith(ay)][-8:]})
+w("bitacora.json", sorted(B, key=lambda x: x["fecha"]))

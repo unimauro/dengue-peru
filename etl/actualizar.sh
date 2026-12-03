@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."; P="$HOME/.venvs/dengue-peru/bin/python"
 echo "$(date -u +%FT%TZ) inicio"
 git pull -q --ff-only
 antes=$(shasum site/data/distritos.json site/data/bitacora.json)
-"$P" etl/cdc_sala.py && "$P" etl/construir.py && "$P" etl/feed.py
+"$P" etl/sala_diaria.py && "$P" etl/construir.py && "$P" etl/feed.py
 if [ "$antes" = "$(shasum site/data/distritos.json site/data/bitacora.json)" ]; then git checkout -q -- site; echo "sin cambios"; exit 0; fi
 node tests/adversarial.mjs >/dev/null
-git add site && git commit -qm "Corte $(date +%F)" && git push -q && echo "publicado"
+git add site/data site/alertas.xml site/img/og.png && git commit -qm "Corte $(date +%F)" && git push -q && echo "publicado"
