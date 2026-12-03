@@ -1,7 +1,8 @@
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const url=u=>{try{const p=new URL(u);return /^https?:$/.test(p.protocol)?p.href:"#"}catch{return"#"}};
-const f=n=>n==null?"—":Number(n).toLocaleString("es-PE").replace(/,/g," "),f1=n=>Number(n).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1});
-const T=s=>String(s).toLowerCase().replace(/(^|[\s(.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y|El) /g,m=>m.toLowerCase());
+const f=n=>n==null?"—":Number(n).toLocaleString("es-PE").replace(/,/g," "),f1=n=>Number(n).toLocaleString("es-PE",{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/,/g," ");
+const TIL={ANCASH:"ÁNCASH",APURIMAC:"APURÍMAC",HUANUCO:"HUÁNUCO",JUNIN:"JUNÍN",MARTIN:"MARTÍN",ANCON:"ANCÓN",LURIN:"LURÍN",RIMAC:"RÍMAC",JESUS:"JESÚS",MARIA:"MARÍA",PACHACAMAC:"PACHACÁMAC",PERU:"PERÚ",VICTOR:"VÍCTOR",JOSE:"JOSÉ",ANDRES:"ANDRÉS",BELEN:"BELÉN",RAMON:"RAMÓN",JERONIMO:"JERÓNIMO",SEBASTIAN:"SEBASTIÁN"};
+const T=s=>String(s).replace(/[A-ZÑ]+/g,w=>TIL[w]||w).toLowerCase().replace(/(^|[\s(.-])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/ (De|Del|La|Las|Los|Y|El) /g,m=>m.toLowerCase());
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const fecha=s=>new Date(s+"T12:00").toLocaleDateString("es-PE",{day:"numeric",month:"long",year:"numeric"});
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -16,14 +17,14 @@ const [N,D,X]=await Promise.all([J("nacional"),J("departamentos"),J("distritos")
 const A=N.corte.anio,SE=N.corte.se,S=N.semanal.map(x=>({y:+x.s.slice(0,4),w:+x.s.slice(5),c:x.conf,p:x.prob,t:x.conf+x.prob})),H=S.filter(x=>x.y===A&&x.w<=SE);
 const byU=Object.fromEntries(X.map(x=>[x.u,x])),NIV=["Sin casos en la semana","Con casos, dentro de lo habitual o pocos","Sobre lo habitual","Alto","Muy alto"],G=["·","1","2","3","4"];
 // resumen
-const dias=Math.floor((Date.now()-new Date(N.corte.fin_se+"T23:59"))/864e5);
+const dias=Math.floor((Date.now()-new Date(N.corte.fin_se+"T00:00"))/864e5);
 $("corte").textContent=`Semana epidemiológica ${SE} · datos al ${fecha(N.corte.fin_se)} (hace ${dias} días) · CDC-MINSA`;
 const pre=H.find(x=>x.w===SE-1),mx=Math.max(...S.filter(x=>x.y<A&&x.w===SE-1).map(x=>x.t)),an=N.indicadores.find(x=>x.tipo.startsWith("Casos acumulados"));
 $("titular").textContent=`${f(N.total)} casos de dengue y ${f(N.fallecidos)} fallecidos confirmados en ${A}`;
 const cuatro=H.find(x=>x.w===SE-5);
 $("bajada").innerHTML=`En la semana ${SE-1} se notificaron <b>${f(pre.t)} casos</b>, ${f1(pre.t/cuatro.t)} veces los de cuatro semanas antes. En esa misma semana, el máximo de 2021 a ${A-1} fue ${f(mx)}. En el acumulado, ${A} va por encima de 2025 (${f(an["2025"])}) y por debajo de 2023 y 2024 a la misma fecha (${f(an["2023"])} y ${f(an["2024"])}). Lo inusual es que sube fuera de temporada, antes del verano.`;
 const conf=D.reduce((a,x)=>a+x.conf,0),top=[...D].sort((a,b)=>b.casos-a.casos);
-$("kpis").innerHTML=[[f(N.total),"casos confirmados y probables"],[Math.round(conf/N.total*100)+" %","ya confirmados por laboratorio o nexo"],[f(N.fallecidos),"fallecidos confirmados"],[f(N.en_investigacion),"fallecimientos en investigación"],[Math.round(top.slice(0,3).reduce((a,x)=>a+x.casos,0)/N.total*100)+" %","de los casos en "+top.slice(0,3).map(x=>T(x.d)).join(", ")]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("");
+$("kpis").innerHTML=[[f(N.total),"casos confirmados y probables"],[Math.round(conf/N.total*100)+" %","ya figuran como confirmados"],[f(N.fallecidos),"fallecidos confirmados"],[f(N.en_investigacion),"fallecimientos en investigación"],[Math.round(top.slice(0,3).reduce((a,x)=>a+x.casos,0)/N.total*100)+" %","de los casos en "+top.slice(0,3).map(x=>T(x.d)).join(", ")]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("");
 // buscador
 function ficha(u,ir){const x=byU[u];if(!x)return;ls.set("dengue-distrito",u);const d=D.find(k=>k.d===x.d);
 const r=[...X].filter(k=>k.d===x.d).sort((a,b)=>b.t-a.t),pos=r.findIndex(k=>k.u===u)+1;
@@ -33,7 +34,7 @@ $("q").oninput=e=>{const q=norm(e.target.value.trim());$("sug").innerHTML=q.leng
 $("sug").onclick=e=>{const b=e.target.closest("[data-u]");if(b)ficha(b.dataset.u)};
 // alertas
 $("niveles").innerHTML=NIV.map((t,i)=>`<span><i class="n${i}"></i>${G[i]} ${t}</span>`).join("");
-$("alertas-lista").innerHTML=[...D].sort((a,b)=>b.nivel-a.nivel||b.tasa_se-a.tasa_se).map(x=>`<button class="al" data-d="${esc(x.d)}"><em class="n${x.nivel}">${G[x.nivel]}</em><b>${esc(T(x.d))}</b><small>${f(x.se_ult)} casos en la SE ${SE} · ${f1(x.tasa_se)} por 100 mil · habitual: hasta ${f(Math.round(x.p75))}</small></button>`).join("");
+$("alertas-lista").innerHTML=[...D].sort((a,b)=>b.nivel-a.nivel||b.tasa_se-a.tasa_se).map(x=>`<button class="al" data-d="${esc(x.d)}"><em class="n${x.nivel}">${G[x.nivel]}</em><b>${esc(T(x.d))}</b><small>${f(x.se_ult)} ${x.se_ult===1?"caso":"casos"} en la SE ${SE} · ${f1(x.tasa_se)} por 100 mil · habitual: hasta ${f(Math.round(x.p75))} por semana${x.casos===0&&x.se_ult?" · notificado aquí, sin infección local registrada":""}</small></button>`).join("");
 $("alertas-lista").onclick=e=>{const b=e.target.closest(".al");if(b){$("mapa-dep").value=b.dataset.d;dep=b.dataset.d;pinta();$("mapa").scrollIntoView()}};
 // mapa
 let V="t",dep="",sel=null,geo=null,caminos=[],cor=null;const LIM={t:[.01,25,75,150,300,500],c:[1,10,50,200,1000,3000],f:[1,2,3,5,8,12]};
@@ -56,7 +57,7 @@ const LM={"ANCON":[1,3],"SANTA ROSA":[2,2],"PUENTE PIEDRA":[2,3],"CARABAYLLO":[2
 const CORTO={"SAN MARTIN DE PORRES":"S.M. Porres","SAN JUAN DE LURIGANCHO":"SJL","LIMA":"Cercado","LURIGANCHO":"Chosica","SAN JUAN DE MIRAFLORES":"SJM","VILLA MARIA DEL TRIUNFO":"VMT","VILLA EL SALVADOR":"VES","SANTIAGO DE SURCO":"Surco","MAGDALENA DEL MAR":"Magdalena","SANTA MARIA DEL MAR":"Sta. M. Mar"};
 const L=X.filter(x=>x.u.startsWith("1501"));let puestos=0;
 $("tasas-lima").innerHTML=ley("t");
-$("tiles").innerHTML=L.map(x=>{const k=norm(x.n).toUpperCase(),p=LM[k];if(!p)return"";puestos++;const n=nivel(x.t,"t");return`<button class="tile" data-u="${x.u}" style="grid-row:${p[0]};grid-column:${p[1]};background:var(${n<0?"--panel":"--m"+n});color:${n>=4?"var(--t45)":"var(--tinta)"}" aria-label="${esc(T(x.n))}: ${f1(x.t)} por 100 mil, ${x.c} casos">${esc(CORTO[k]||T(x.n))}<b>${x.t>=100?Math.round(x.t):f1(x.t)}</b></button>`}).join("")+`<span class="mar" style="grid-row:8;grid-column:1">Océano Pacífico</span><span class="mar" style="grid-row:1;grid-column:6">↑ Norte</span>`;
+$("tiles").innerHTML=L.map(x=>{const k=norm(x.n).toUpperCase(),p=LM[k];if(!p)return"";puestos++;const n=nivel(x.t,"t");return`<button class="tile" data-u="${x.u}" style="grid-row:${p[0]};grid-column:${p[1]};background:var(${n<0?"--panel":"--m"+n});color:${n>=4?"var(--t45)":"var(--tinta)"}" aria-label="${esc(T(x.n))}: ${f1(x.t)} por 100 mil, ${x.c} casos">${esc(CORTO[k]||T(x.n))}<b>${f1(x.t)}</b></button>`}).join("")+`<span class="mar" style="grid-row:8;grid-column:1">Océano Pacífico</span><span class="mar" style="grid-row:1;grid-column:6">↑ Norte</span>`;
 const cal=X.filter(x=>x.d==="CALLAO");$("lima-nota").textContent=`Los ${puestos} distritos de Lima Metropolitana. Callao aparte: ${cal.map(x=>`${T(x.n)} ${f1(x.t)}`).join(", ")}. En distritos pequeños del sur, pocos casos mueven mucho la tasa.`;
 $("tiles").onpointermove=e=>{const b=e.target.closest(".tile");b?tipOn(tipD(byU[b.dataset.u]),e):tipOff()};$("tiles").onpointerleave=tipOff;$("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)ficha(b.dataset.u,true)};
 // regiones
