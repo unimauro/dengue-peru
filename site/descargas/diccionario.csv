@@ -17,19 +17,19 @@ regiones.csv,Regiones,con_signos_alarma,Casos con signos de alarma
 regiones.csv,Regiones,fallecidos,Fallecidos confirmados
 regiones.csv,Regiones,fallecidos_en_investigacion,Fallecimientos en investigación
 regiones.csv,Regiones,letalidad_pct,(Fallecidos + en investigación) / casos x 100
-regiones.csv,Regiones,casos_se46,"Casos de la SE 46, base del nivel"
-regiones.csv,Regiones,tasa_se46_100mil,Casos por 100 mil en la SE 46
-regiones.csv,Regiones,p25,Percentil 25 de casos semanales 2015-2025 en la SE 46 y sus vecinas
-regiones.csv,Regiones,p50,Percentil 50 de casos semanales 2015-2025 en la SE 46 y sus vecinas
-regiones.csv,Regiones,p75,Percentil 75 de casos semanales 2015-2025 en la SE 46 y sus vecinas
-regiones.csv,Regiones,p90,Percentil 90 de casos semanales 2015-2025 en la SE 46 y sus vecinas
+regiones.csv,Regiones,casos_se47,"Casos de la SE 47, base del nivel"
+regiones.csv,Regiones,tasa_se47_100mil,Casos por 100 mil en la SE 47
+regiones.csv,Regiones,p25,Percentil 25 de casos semanales 2015-2025 en la SE 47 y sus vecinas
+regiones.csv,Regiones,p50,Percentil 50 de casos semanales 2015-2025 en la SE 47 y sus vecinas
+regiones.csv,Regiones,p75,Percentil 75 de casos semanales 2015-2025 en la SE 47 y sus vecinas
+regiones.csv,Regiones,p90,Percentil 90 de casos semanales 2015-2025 en la SE 47 y sus vecinas
 regiones.csv,Regiones,nivel_no_oficial,"0 a 4. CÁLCULO PROPIO, no es un nivel oficial del MINSA"
-regiones.csv,Regiones,acumulado_2021,Acumulado de 2021 hasta la SE 47
-regiones.csv,Regiones,acumulado_2022,Acumulado de 2022 hasta la SE 47
-regiones.csv,Regiones,acumulado_2023,Acumulado de 2023 hasta la SE 47
-regiones.csv,Regiones,acumulado_2024,Acumulado de 2024 hasta la SE 47
-regiones.csv,Regiones,acumulado_2025,Acumulado de 2025 hasta la SE 47
-regiones.csv,Regiones,acumulado_2026,"Acumulado de 2026 hasta el corte (incluye la SE 48, en curso)"
+regiones.csv,Regiones,acumulado_2021,Acumulado de 2021 hasta la SE 48
+regiones.csv,Regiones,acumulado_2022,Acumulado de 2022 hasta la SE 48
+regiones.csv,Regiones,acumulado_2023,Acumulado de 2023 hasta la SE 48
+regiones.csv,Regiones,acumulado_2024,Acumulado de 2024 hasta la SE 48
+regiones.csv,Regiones,acumulado_2025,Acumulado de 2025 hasta la SE 48
+regiones.csv,Regiones,acumulado_2026,"Acumulado de 2026 hasta el corte (incluye la SE 49, en curso)"
 regiones_semana_2026.csv,Regiones por semana 2026,region,Departamento
 regiones_semana_2026.csv,Regiones por semana 2026,semana,Semana epidemiológica de 2026
 regiones_semana_2026.csv,Regiones por semana 2026,casos,Confirmados + probables
