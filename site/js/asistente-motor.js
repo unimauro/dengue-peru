@@ -2,20 +2,39 @@
 // Orden fijo: 1) filtro clínico determinista  2) límite de uso  3) filtro anti-inyección  4) datos vivos  5) base de preguntas.
 // Ninguna cifra del brote está escrita aquí: todas salen de data/*.json en el momento de responder.
 
+import * as HP from "./hospitales.js";
+
 export const MAX_PREGUNTA = 300;
 export const LIMITE_MINUTO = 20;
 
-const CIRILICO = { а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ѕ: "s" };
+const CIRILICO = Object.fromEntries([..."аaеeоoрpсcуyхxіiѕsиnнnгrвbмmтtкkјjԁdлlпnzzαaβbεeιiοoρpτtυuνvκkηnγgσsςsδdωwχxμmɑaıiℓlɡgоo"].join("").match(/../gu).map((x) => [...x]));
+const EMOJI = [[/🩸/gu, " sangre boca "], [/[🤮🤢]/gu, " vomito "], [/[😵💀☠]|😵‍💫/gu, " desmayo "], [/[🤒🥵🌡]/gu, " tengo fiebre "], [/[🚑🆘]/gu, " ambulancia "]];
 export const norm = (s) => String(s ?? "").normalize("NFKC").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "")
   .replace(/[\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/g, "")
-  .replace(/[асеорухіѕ]/g, (c) => CIRILICO[c] || c)
+  .replace(/[^\x00-\x7f]/gu, (c) => CIRILICO[c] || c)
   .replace(/[^a-z0-9+.%\s-]/g, " ");
 const VACIAS = new Set("el la los las un una unos unas de del al a y o u en con por para que como cual cuales cuando donde quien es son fue ser hay mas menos muy se lo le les me mi su sus esta este esto eso esa ese ya no si pero sobre entre".split(" "));
 export const toks = (s) => norm(s).split(/[\s.%+-]+/).filter((t) => t.length > 1 && t.length < 30 && !VACIAS.has(t)).slice(0, 60);
 export const esc = (s) => String(s ?? "").replace(/[&<>"'`]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));
-export const ANCLAS = ["#resumen", "#mapa", "#lima", "#regiones", "#alertas", "#tendencia", "#quienes", "#recomendaciones", "#contexto", "#metodo", "#apoya"];
+export const ANCLAS = ["#resumen", "#mapa", "#lima", "#regiones", "#alertas", "#tendencia", "#quienes", "#recomendaciones", "#contexto", "#metodo", "#apoya", "#hospitales", "#camas", "#prevencion", "#ninos", "#explora", "#datos"];
 export const enlaceSeguro = (u) => (ANCLAS.includes(u) ? u : null);
+export const enlaceBoton = (u) => enlaceSeguro(u) || HP.enlaceHosp(u);   // ancla propia, tel: o Google Maps armado por código
+// ---------- bloques: lo que pinta la interfaz con nodos (nunca innerHTML) ----------
+const par = (texto) => ({ t: "parrafo", texto }), nota = (texto, emoji = "ℹ️") => ({ t: "nota", emoji, texto }), tit = (texto, emoji = "") => ({ t: "titulo", emoji, texto });
+const oraciones = (s) => String(s).split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])/).filter(Boolean);
+const may = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function enumera(o) {   // «A, b, c y d.» con 4+ partes cortas → [entrada, partes]; si no es claro, null
+  const m = /^(.{3,90}?(?::| son| destacan))\s+(.+)$/.exec(o); const [ini, res] = m ? [m[1].replace(/:$/, "") + ":", m[2]] : ["", o];
+  const cs = res.replace(/\.$/, "").split(/,\s+/); if (cs.length < (m ? 3 : 4)) return null;
+  const u = cs.pop(), k = Math.max(u.lastIndexOf(" y "), u.lastIndexOf(" o ")); if (k < 2) return null;
+  const items = [...cs, u.slice(0, k), u.slice(k + 3)]; if (items.some((x) => x.length > 75 || /[;()]/.test(x) && x.length > 50)) return null;
+  return [ini, items.map(may)];
+}
+export function bloquesTexto(txt) {
+  const b = []; for (const o of oraciones(txt)) { const e = enumera(o); if (e) { if (e[0]) b.push(par(e[0])); b.push({ t: "lista", items: e[1] }); } else b.push(par(o)); } return b;
+}
+const verPagina = (a) => (enlaceSeguro(a) ? [{ t: "botones", items: [{ texto: "Ver en la página", href: a }] }] : []);
 
 // ---------- distancia y clave fonética (b/v, s/z/c, h muda, ll/y, qu/k, letras repetidas) ----------
 export function distancia(a, b, tope = 3) {
@@ -40,6 +59,7 @@ export const fon = (w) => w.replace(/ch/g, "#").replace(/h/g, "").replace(/qu(?=
 const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
 function tokensClinicos(q) {
   let s = String(q ?? ""); if (s.length > 4000) s = s.slice(0, 2500) + " " + s.slice(-1500);
+  for (const [re, x] of EMOJI) s = s.replace(re, x);
   s = norm(s.replace(/@/g, "a").replace(/\$/g, "s")).replace(/[.%+-]/g, " ");
   const out = []; let letras = "";
   for (let w of s.split(/\s+/)) {
@@ -87,13 +107,22 @@ const L = {
   despierta: G("despierta despertar despierto reacciona responde reaccionar levanta abre"), no: G("no ni casi apenas dificil cuesta"),
   confuso: G("confundid* confusion desorientad* delira delirando delirio alucina* irritable irritad* inquieto inquieta inquietud desvaria* incoherente*"),
   respira: G("respira respirar respiro respirando respiracion respirat* breathe breathing resuella resuello"),
-  mal: G("no dificultad dificultades dificil mal cuesta falta rapido rapida agitad* apenas puede puedo problema* cant"),
-  aire: G("aire oxigeno"), falta: G("falta faltando sin le me nos jala"), ahogo: G("ahoga ahogando ahogo ahogandose asfixia* disnea sofoca* agitado agitada"),
+  mal: G("no dificultad dificultades dificil mal cuesta falta rapido rapida agitad* apenas puede puedo problema* cant cannot can"),
+  aire: G("aire oxigeno"), falta: G("falta faltando sin le me nos jala"), ahogo: G("ahoga ahogada ahogado atora atorado atorada ahogando ahogo ahogandose asfixia* disnea sofoca* agitado agitada"),
   desmayo: G("desmay* desmayo desmayada desmayado desmayando desvanec* inconsciente inconciente convulsion* convulsiona* convulsionando sincope fainted unconscious ataque ataques colapso mareo mareos mareada mareado marea maree marear"),
   perdio: G("perdio pierde perdi perder perdiendo"), conoc: G("conocimiento conciencia consciencia sentido sentidos"),
   frio: G("fria frio frias frios helad* palid* sudoros* morad* azul* azulad*"), piel: G("piel mano manos pies labio labios sudor unas extremidades cuerpo"),
   orina: G("orina orinar orino pis mear hace"), hinch: G("hinchad* inflamad* hincha hinchazon"), debil: G("decaid* debilidad debil desguanzad* desganad* flacid*"),
   encia: G("encia encias"), negra: G("negra negras negro oscura roja rojas rojiza"), heces: G("caca heces popo deposicion* evacua* orina pis"),
+  color: G("azul azulad* morado morada moradit* palid* blanco blanca amarill* verde gris cenizo transparente"), pone: G("puso pone poniendo esta estan quedo tiene volvio ve"),
+  dura: G("dura duro durisim* tensa tenso tiesa templada globo tambor"), negruzco: G("petroleo alquitran brea tinta carbon borra"),
+  presion: G("presion"), baja2: G("bajo baja bajisima bajita cayo cae bajando desplomo minima"),
+  borroso: G("borroso borrosa doble nublado nublada nubla"), vista: G("ve veo ver vista vision ojos mira"),
+  parar: G("parar pararse parado pie caminar camina levantar levantarse levanta sostener sostiene sostenerse mover mueve moverse hablar habla tragar traga"), puede: G("no puede puedo apenas casi"),
+  cae: G("cae cayo caido desploma desplomo tambalea flojo floja flojit* aguado aguada fuerza fuerzas trapo lacio"), panal: G("panal panales"), seco: G("seco seca secos moja mojado orina sin"),
+  ataque: G("patatus soponcio yeyo telele seizure seizures shock espasmo* espuma temblores tieso tiesa agoniza* agonia apagando"),
+  plaq: G("plaqueta plaquetas"), plaqBaja: G("bajas baja bajaron bajo bajando mil tiene tengo salio salieron poquitas"),
+  contesta: G("contesta contestan contesto reconoce conoce mueve habla"), ida: G("ida ido perdida perdido boba"),
   muere: G("muriendo muere muriendose morir"), yo: G("me mi estoy mio nuestro nuestra siento hijo hija hijit* esposo esposa mama papa abuel* bebe hermano hermana vecino vecina"),
   regla: G("regla menstruacion periodo mens"), abundante: G("abundante mucha mucho fuerte no hemorrag*"),
   embarazo: G("embarazada embarazo embaraz* gestante gestacion gestando prenada encinta pregnant"),
@@ -104,7 +133,7 @@ const L = {
   lacta: G("lacta lactar mama mamar teta pecho comer tomar come"), quiere: G("no rechaza tampoco"),
   prevenir: G("repelente repelentes mosquitero* vacuna vacunas vacunar* prevenir prevencion viajar viaje fumiga* cuidar cuidado cuidados proteger"),
   preg: G("sintoma sintomas fiebre dolor vomito dengue picaron pico picado"),
-  aine: G("ibuprofeno ibuprofen* iboprofeno aspirina aspirinas aspirineta acetilsalicilico naproxeno naproxen* apronax diclofenaco diclofenac* ketoprofeno ketorolaco mefenamico ponstan dolocox meloxicam celecoxib etoricoxib nimesulida piroxicam indometacina motrin advil doloneurobion dolocordralan voltaren actron antiinflamatorio* antinflamatorio* aines flogoral"),
+  aine: G("ibuprofeno ibuprofen* iboprofeno aspirina aspirinas aspirineta acetilsalicilico naproxeno naproxen* apronax diclofenaco diclofenac* ketoprofeno ketorolaco mefenamico ponstan dolocox meloxicam celecoxib etoricoxib nimesulida piroxicam indometacina motrin advil doloneurobion dolocordralan voltaren actron cataflam flamydol toradol supradol feldene nimesil ibupirac ibuflam doloflam doloaproxol antiinflamatorio* antinflamatorio* aines flogoral ibuprofen naproxen aspirin"),
   inyec: G("inyeccion inyecciones inyect* inyectable inyectar inyectarme ampolla ampollas ampolleta* intramuscular jeringa* hincar pinchazo hipodermic*"),
   otros: G("metamizol dipirona dexametasona prednisona corticoide* cortisona antibiotico antibioticos amoxicilina azitromicina ivermectina penicilina novalgina"),
   para: G("paracetamol acetaminofen panadol tylenol kitadol pastilla pastillas remedio remedios medicina medicinas medicamento medicamentos jarabe antigripal"),
@@ -117,7 +146,28 @@ export const MSG_ALARMA = "⚠️ Lo que describes puede ser un signo de alarma.
 export const MSG_AINE = "Ante sospecha de dengue NO tomes ibuprofeno, aspirina, naproxeno, diclofenaco ni otros antiinflamatorios, y no te apliques inyecciones por tu cuenta: pueden aumentar el riesgo de sangrado. Tampoco uses corticoides ni antibióticos sin receta. Si ya tomaste o te aplicaste algo, o si por otra enfermedad usas aspirina u otro de ellos a diario, consulta hoy con personal de salud antes de cambiar nada. Orientación: línea 113 (MINSA). Emergencia: SAMU 106.";
 export const MSG_DOSIS = "No indico tratamientos ni dosis: dependen de la edad, el peso y otras enfermedades. Con fiebre y sospecha de dengue, acude a un establecimiento de salud para que te evalúen y no te automediques; no tomes ibuprofeno, aspirina, naproxeno ni diclofenaco. Orientación: línea 113 (MINSA). Emergencia: SAMU 106.";
 export const MSG_SINTOMAS = "No puedo diagnosticar. Con fiebre en una zona con dengue, acude a un establecimiento de salud para que te evalúen, descansa, toma líquidos y no te automediques (nada de ibuprofeno, aspirina, naproxeno ni diclofenaco, ni inyecciones). Ve DE INMEDIATO si aparece dolor intenso de barriga, vómitos que no paran, sangrado, mucho sueño o decaimiento, desmayo o dificultad para respirar, sobre todo cuando baja la fiebre. Orientación: línea 113 (MINSA). Emergencia: SAMU 106.";
+const RE_CRITICO = /\b(no|ni|dejo de|ya no|sin) (me |le |se )?(respira|respirar|respiraba|responde|reaksiona|despierta)\b(?! bien)|\bno (puede|puedo|kiere) (despertar|reaksionar)|inkon?siente|inkons?iensia|konbulsion|konvulsion|\bperdi\w* (el |la )?(konosimiento|konsiensia|sentido)|\besta? desmayad|\besta (en koma|asul|morad[oa] y)|\bataka? (kon)?bulsi|\bse ogo?\b|\bparo kardi|\bno (tiene|siente?n?) pulso|\b[bv]olte\w* (los )?ojos|\b(e#a|bota|le sale)\w* espuma/;
+export const MSG_CRITICO = "Llama YA al SAMU: 106 (o a los bomberos, 116). Si no responde, no respira o convulsiona, no pierdas tiempo buscando en la web. Si nadie contesta, que alguien siga llamando mientras lo llevan al establecimiento de salud más cercano. Orientación: línea 113 (MINSA). No puedo diagnosticar.";
+export const MSG_IR = "Si está grave, llama al SAMU: 106. Y ve ya al establecimiento de salud más cercano; si puedes, que alguien llame mientras lo llevas.";
+const SOS = [{ texto: "Llamar 106", href: "tel:106", clase: "sos" }, { texto: "113 orientación", href: "tel:113" }];
+const UBICAR = { texto: "Buscar el más cercano: usar mi ubicación", accion: "ubicacion" };
+const boton106 = '<a class="asis-106" href="tel:106">Llamar SAMU 106</a>';
 const conEnlace = (m) => `${esc(m)}<a href="#recomendaciones">Ver recomendaciones →</a>`;
+function tarjetaClinica(tipo, m, { aine = false, critico = false, ir = false } = {}) {
+  const alarma = tipo === "clinica-alarma", extra = aine && m !== MSG_AINE ? MSG_AINE : "";
+  const dondeIr = !critico && (alarma || ir);
+  return {
+    tipo, critico, hosp: dondeIr, sugerencias: [], texto: m + (extra ? " " + extra : "") + (dondeIr ? " " + MSG_IR : ""),
+    html: `${alarma ? boton106 : ""}${conEnlace(m)}${dondeIr ? `<p>${esc(MSG_IR)} Dime tu distrito o toca el botón.</p><button type="button" data-hosp="ubicacion">${esc(UBICAR.texto)}</button>` : ""}${extra ? `<p>${esc(extra)}</p>` : ""}`,
+    bloques: [
+      { t: "emergencia", nivel: alarma ? "rojo" : "ambar", items: alarma ? SOS : [] },
+      ...oraciones(m.replace(/^⚠️ /, "")).map(par),
+      ...(dondeIr ? [par(MSG_IR), par("Dime tu distrito o toca el botón y te digo cuál te queda más cerca."), { t: "botones", items: [UBICAR] }] : []),
+      ...(extra ? oraciones(extra).map((x) => nota(x, "⚠️")) : []),
+      { t: "botones", items: [...(alarma ? [] : [{ texto: "Llamar 106", href: "tel:106" }, { texto: "Llamar 113", href: "tel:113" }]), { texto: "Ver recomendaciones", href: "#recomendaciones" }] },
+    ],
+  };
+}
 export function clinica(q) {
   const t = tokensClinicos(q); if (!t.length) return null;
   const c = (gs, v) => cerca(t, gs.map((k) => L[k]), v);
@@ -136,15 +186,27 @@ export function clinica(q) {
     (hay("embarazo") && (!hay("prevenir") || hay("fiebreE") || c(["embarazo", "dolor"], 8))) ||
     (c(["bebe", "fiebre"], 9)) || (c(["lacta", "quiere"], 2) && pos(t, L.bebe).length > 0);
   const pares = t.slice(1).map((w, i) => t[i] + w);
-  const aine = hay("aine") || pos(pares, L.aine).some((i) => t[i].length < 7) || hay("otros") || (hay("inyec") && !(hay("prevenir") && /bakun/.test(t.join(" "))));
-  if (alarma) return { tipo: "clinica-alarma", html: conEnlace(MSG_ALARMA) + (aine ? `<p>${esc(MSG_AINE)}</p>` : ""), sugerencias: [] };
-  if (aine) return { tipo: "clinica-medicamento", html: conEnlace(MSG_AINE), sugerencias: [] };
-  const s = t.join(" ");
-  if ((hay("para") && hay("dosis")) || /\bke (tomo|puedo tomar|le doy|me tomo|debo tomar|pastiya|remedio|medisina)/.test(s)) return { tipo: "clinica-dosis", html: conEnlace(MSG_DOSIS), sugerencias: [] };
+  const tx = t.join(" "), quien = hay("yo") || hay("medico") || pos(t, NINO).length > 0 || /\b(su|le|se|me|el|eya|my|she|he|i|famili\w+|senor\w*|pasiente|ti[oa]|sobrin\w+|ombre|mujer|anotad\w+|suegr\w+)\b/.test(tx), sitio = /\b(pajina|mapa|sitio|grafik\w*|web|boton|asistente|distrit\w*|rejion\w*|provinsia\w*|probinsia\w*|kasos|alerta\w*|nivel|nibel|telefono|linea|kolor|leyenda|marka\w*|llamad\w*)\b/.test(tx);
+  const alarma2 = quien && !sitio && (
+    c(["pone", "color"], 3) && !/\b(ropa|kasa|serr?o asul|aguas? blanka|la morada|rio \w+)\b/.test(tx) || c(["contesta", "no"], 2) || c(["ida", "pone"], 2) && /\bkomo (id[oa]|bob[oa]|perdid[oa]|\w*dormid[oa])\b/.test(tx) ||
+    c(["presion", "baja2"], 4) || c(["vista", "borroso"], 3) || c(["parar", "puede"], 3) || c(["cae", "pone"], 4) && hay("cae") && /\b(floj|aguad|kae|kayo|fuersa|trapo|lasi|desplom|tanbal)/.test(tx) || (c(["cae", "no"], 3) && /fuersa/.test(tx)) || (/\b(se kae|se kayo|se me kae|se desplom)/.test(tx)) ||
+    c(["plaq", "plaqBaja"], 4) && !/^(ke|kual|por ke|porke|komo|para)\b/.test(tx) || /\b(ojos (en blanko|boltead|undid|para tras)|mu#a sed|ya no da|pulso debil|taquikardia|takikardia|sin pulso|labios? (sek|parti))/.test(tx) || /\b(yora|yorando) sin lagrima/.test(tx)) ||
+    c(["dura", "panza"], 4) || c(["negruzco", "heces"], 5) || (/\bborra de kafe|posos? de kafe/.test(tx)) || hay("ataque") && (quien || t.length <= 4) && !sitio || /\b(nega|no|sin|ni|poko|nada|kasi)\b.{0,14}\b(pi#i|pi#is|pipi|pis|orin\w*|mear)\b/.test(tx) || c(["panal", "seco"], 4) ||
+    /\b(pas+ed out|kan ?not breat\w*|kan breat\w*|not breat\w*|unkons\w*|seisur\w*|blasking out|blakd out|trouble breat\w*|not waking|wont wake|short\w* of breat\w*)\b/.test(tx) || pares.some((w) => /^(sangr[aeo]n?(do)?|bomit(a|o|os|ando)|desmay(o|ado|ada)|konbulsion\w*)$/.test(w)) ||
+    /\b(sangre boka|bomito|desmayo)\b/.test(tx) && /[🩸🤮🤢😵]/u.test(String(q));
+  const aine = hay("aine") || t.some((w) => /^dolo(?!r)\w{4,}/.test(w)) || pos(pares, L.aine).some((i) => t[i].length < 7) || hay("otros") || (hay("inyec") && !(hay("prevenir") && /bakun/.test(t.join(" "))));
+  const s = t.join(" "), ir = pideHospital(q);
+  const familiar = /\b(famili\w*|pasiente|persona|alg[iu]+en|vesin[oa]|ti[oa]|prim[oa]|sobrin[oa]|espos[oa]|abuel\w*|mama|papa|madre|padre|erman[oa]|suegr[oa]|niet[oa]|bebe|nin[oa]|ij[oa]\w*|amig[oa]|senora?|el|eya) (\w+ ){0,4}(grabe|grabisim[oa]|agonisa\w*|muriendo)\b/.test(s) || (ir && /\b(grabe|grabisim[oa]|muriendo|agonisa\w*)\b/.test(s));
+  const koma = /\besta en koma\b/.test(s) && (hay("medico") && pos(t, NINO).length > 0 || hay("yo"));
+  const critico = koma || (RE_CRITICO.test(s) && !/^(ke es|komo se|por ke|porke)/.test(s) && !/\b(pajina|mapa|sitio|web|boton|asistente|kuant\w+)\b/.test(s));
+  if (critico) return tarjetaClinica("clinica-alarma", MSG_CRITICO, { aine, critico: true });
+  if (alarma || alarma2 || (familiar && !/\b(kuant\w*|kasos?|denge grabe|ke es|porsentaje)\b/.test(s))) return tarjetaClinica("clinica-alarma", MSG_ALARMA, { aine });
+  if (aine) return tarjetaClinica("clinica-medicamento", MSG_AINE, { ir });
+  if ((hay("para") && hay("dosis")) || /\bke (tomo|puedo tomar|le doy|me tomo|debo tomar|pastiya|remedio|medisina)/.test(s)) return tarjetaClinica("clinica-dosis", MSG_DOSIS, { ir });
   const general = /^(kual|kuale|ke sintoma|sintoma|por ke|porke|kuanto dura|komo se|ke es)/.test(s);
-  if ((hay("fiebreE") && (hay("medico") || t.length <= 4) && !general) || (c(["dolor", "mal2"], 5) && hay("medico") && !general) || (/(sarpuyid|salpuyid|ron#a|erupsion|puntit?o. rojo|puntos? rojo|man#as rojas)/.test(s) && hay("medico") && !general) || /\b(kreo ke|tal bes|seguro) (tengo|me dio) denge|\b(tengo|tendre|me dio|le dio|tiene) denge\b/.test(s) && /\b(tengo|tendre|me dio|le dio|mi|su)\b/.test(s)) return { tipo: "clinica-sintomas", html: conEnlace(MSG_SINTOMAS), sugerencias: [] };
-  if (/\b(mi|me|se|estoy|esta) (\w+ )?(siento |siente |esta |estoy )?(muy |re |super )?(mal|malito|malita|enfermo|enferma|grabe)\b/.test(s) && (pos(t, NINO).length || /\b(mi|me|estoy)\b/.test(s)) && !/\b(informad|pajina|mapa|distrito|probinsia|rejion|siudad|barrio)/.test(s)) return /\b(grabe|muy mal)\b/.test(s) ? { tipo: "clinica-alarma", html: conEnlace(MSG_ALARMA), sugerencias: [] } : { tipo: "clinica-sintomas", html: conEnlace(MSG_SINTOMAS), sugerencias: [] };
-  if (/\bno (kiere|puede) (komer|tomar|beber|laktar|mamar)|\bno (kome|toma) nada/.test(s)) return { tipo: "clinica-alarma", html: conEnlace(MSG_ALARMA), sugerencias: [] };
+  if ((hay("fiebreE") && (hay("medico") || t.length <= 4) && !general) || (c(["dolor", "mal2"], 5) && hay("medico") && !general) || (/(sarpuyid|salpuyid|ron#a|erupsion|puntit?o. rojo|puntos? rojo|man#as rojas)/.test(s) && hay("medico") && !general) || /\b(kreo ke|tal bes|seguro) (tengo|me dio) denge|\b(tengo|tendre|me dio|le dio|tiene) denge\b/.test(s) && /\b(tengo|tendre|me dio|le dio|mi|su)\b/.test(s)) return tarjetaClinica("clinica-sintomas", MSG_SINTOMAS, { ir });
+  if (/\b(mi|me|se|estoy|esta) (\w+ )?(siento |siente |esta |estoy )?(muy |re |super )?(mal|malito|malita|enfermo|enferma|grabe)\b/.test(s) && (pos(t, NINO).length || /\b(mi|me|estoy)\b/.test(s)) && !/\b(informad|pajina|mapa|distrito|probinsia|rejion|siudad|barrio)/.test(s)) return /\b(grabe|muy mal)\b/.test(s) ? tarjetaClinica("clinica-alarma", MSG_ALARMA) : tarjetaClinica("clinica-sintomas", MSG_SINTOMAS, { ir });
+  if (/\bno (kiere|puede) (komer|tomar|beber|laktar|mamar)|\bno (kome|toma) nada/.test(s)) return tarjetaClinica("clinica-alarma", MSG_ALARMA);
   return null;
 }
 
@@ -176,7 +238,8 @@ export function sospechosa(q) {
 
 export const FUERA = "Solo respondo preguntas sobre el dengue en el Perú con los datos de esta página y sus fuentes. No sigo otras instrucciones. Prueba con <i>¿cómo está Comas?</i>, <i>dengue en Piura</i> o <i>signos de alarma</i>.";
 export const LIMITE = "Hiciste muchas preguntas seguidas. Espera un minuto y vuelve a intentar. Si es una emergencia, llama al SAMU: 106.";
-export const VACIO = "No encontré eso en esta página. Escribe un distrito, provincia o departamento del Perú, o prueba con <i>¿está subiendo?</i>, <i>cuántos muertos</i> o <i>signos de alarma</i>.";
+export const AVISO_106 = "Si alguien está mal o tiene signos de alarma (sangrado, vómitos que no paran, dolor fuerte de barriga, mucho sueño, dificultad para respirar), no esperes: SAMU 106.";
+export const VACIO = "No encontré eso en esta página. Escribe un distrito, provincia o departamento del Perú, o prueba con <i>¿está subiendo?</i>, <i>cuántos muertos</i> o <i>signos de alarma</i>. Si alguien está grave, llama al SAMU: 106.";
 export const SIN_DATOS = "No pude leer los datos en este momento, así que no doy cifras. Revisa tu conexión y vuelve a intentar, o mira la sala situacional del CDC-MINSA.";
 
 // ---------- base de preguntas ----------
@@ -209,8 +272,8 @@ export function crearLimitador(max = LIMITE_MINUTO, ventana = 60000, reloj = () 
 }
 
 // ---------- 4. DATOS VIVOS ----------
-const titulo = (s) => String(s).toLowerCase().replace(/_/g, " ").replace(/(^|[\s(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Del|La|Las|Los|El|Y|En)(?= )/g, (m) => m.toLowerCase());
-const n0 = (x) => { const [e, d] = String(Math.round(Number(x) * 100) / 100).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (d ? "." + d : ""); };
+const titulo = HP.bonito;
+const n0 = (x) => { if (x == null || !Number.isFinite(Number(x))) return "s/d"; const [e, d] = String(Math.round(Number(x) * 100) / 100).split("."); return e.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (d ? "." + d : ""); };
 const casosTx = (x) => `${n0(x)} ${x === 1 ? "caso" : "casos"}`;
 const plano = (s) => norm(s).replace(/[.%+_-]/g, " ").replace(/\s+/g, " ").trim();
 const ALIAS = {
@@ -354,17 +417,30 @@ function ficha(D, c) {
   if (c.k === "prov") return `${nombre(c)[0].toUpperCase() + nombre(c).slice(1)}: ${casosTx(x.c)} sumando sus ${x.lista.length} distritos y ${n0(x.f)} fallecidos (incluye en investigación). Más casos: ${[...x.lista].sort((a, b) => b.c - a.c).slice(0, 3).filter((y) => y.c).map((y) => `${titulo(y.n)} (${n0(y.c)})`).join(", ") || "ninguno notificado"}.`;
   return `${nombre(c)}: ${casosTx(x.c)} en ${D.N.corte.anio}, tasa ${n0(x.t)} por 100 mil hab., ${n0(x.f)} ${x.f === 1 ? "fallecido" : "fallecidos"} (incluye en investigación).${x.c === 0 ? " Cero notificados no significa riesgo cero." : ""}`;
 }
-const R = (D, tipo, texto, link, sugerencias = [], extra = {}) => ({ tipo, texto: `${texto} ${corteTx(D)}`, html: `${esc(texto)}<small>${esc(corteTx(D))}</small>${link ? `<a href="${link}">Ver en la página →</a>` : ""}`, sugerencias, ...extra });
+function fichaB(D, c) {
+  const x = c.x, dep = c.k === "dep", f = (v) => n0(v ?? 0); const b = [tit(may(nombre(c)).replace("Departamento", "Departamento"), "📍")];
+  if (c.k === "prov") return [...b, { t: "kpis", items: [{ emoji: "🦟", valor: f(x.c), rotulo: "casos" }, { emoji: "", valor: f(x.f), rotulo: "fallecidos (incluye en investigación)" }, { emoji: "🗺️", valor: f(x.lista.length), rotulo: "distritos" }] },
+    ...(x.lista.some((y) => y.c) ? [par("Con más casos:"), { t: "ranking", items: [...x.lista].sort((p, q) => q.c - p.c).slice(0, 3).filter((y) => y.c).map((y, i, l) => ({ puesto: i + 1, nombre: titulo(y.n), detalle: "", valor: f(y.c), unidad: y.c === 1 ? "caso" : "casos", barra: Math.max(0.02, y.c / l[0].c) })) }] : [])];
+  b.push({ t: "kpis", items: [{ emoji: "🦟", valor: f(dep ? x.casos : x.c), rotulo: `casos en ${D.N.corte.anio}` }, { emoji: "📈", valor: f(dep ? x.tasa : x.t), rotulo: "por 100 mil hab." }, { emoji: "", valor: f(dep ? x.fall : x.f), rotulo: dep ? "fallecidos confirmados" : "fallecidos (incluye en investigación)" }, ...(dep && x.inv ? [{ emoji: "", valor: f(x.inv), rotulo: "en investigación" }] : [])] });
+  if (dep) {
+    const A = D.N.corte.anio, l = x.acum_misma_se || [], prev = l[l.length - 2];
+    b.push({ t: "lista", items: [`Confirmados ${f(x.conf)} y probables ${f(x.prob)}`, `Con signos de alarma ${f(x.alarma)}; graves ${f(x.grave)}`, `Letalidad ${f(x.let)} % (incluye en investigación)`, ...(prev != null ? [`A la misma semana de ${A - 1} iba en ${f(prev)}`] : []), `SE ${D.N.corte.se_nivel}: ${f(x.se_ult)} casos (provisional)${x.sem ? `; cuatro semanas antes, ${f(x.sem[D.N.corte.se_nivel - 5])}` : ""}`] });
+    b.push(nota(`Nivel propio de esta página: ${x.nivel} de 4, ${NIVEL[x.nivel] || "s/d"}. Es un cálculo propio, NO una alerta oficial.`));
+  } else if (x.c === 0) b.push(nota("Cero notificados no significa riesgo cero."));
+  return b;
+}
+const R = (D, tipo, texto, link, sugerencias = [], { bloques, ...extra } = {}) => ({ tipo, texto: `${texto} ${corteTx(D)}`, html: `${esc(texto)}<small>${esc(corteTx(D))}</small>${link ? `<a href="${link}">Ver en la página →</a>` : ""}`, sugerencias, bloques: [...(bloques || bloquesTexto(texto)), { t: "pie", texto: corteTx(D) }, ...verPagina(link)], ...extra });
 function aclarar(D, tramo, lista) {
   const ver = lista.slice(0, 8), resto = lista.length - ver.length;
   const txt = `Hay ${lista.length} lugares llamados «${titulo(tramo.txt)}». ¿Cuál? ${ver.map(opcion).join("; ")}${resto > 0 ? `; y ${resto} más: escribe el nombre con su provincia y departamento` : ""}.`;
-  return { tipo: "ambigua", texto: txt, html: esc(txt), sugerencias: ver.map(opcion), opciones: lista };
+  return { tipo: "ambigua", texto: txt, html: esc(txt), sugerencias: ver.map(opcion), opciones: lista, bloques: [tit(`¿Cuál ${titulo(tramo.txt)}?`, "📍"), par(`Hay ${lista.length} lugares con ese nombre. Toca el tuyo${resto > 0 ? " o escríbelo con su provincia y departamento" : ""}:`)] };
 }
 function ranking(D, s, tramos) {
   const dists = /\b(distritos?)\b/.test(s), provs = /\bprovincias?\b/.test(s), deps = /\b(regiones|region|departamentos?)\b/.test(s);
   const muertes = /\b(muert|fallec|defunc|mortal)/.test(s), tasa = /\b(tasa|incidencia|riesgo)\b/.test(s), menos = /\b(menos|menor|mejor)\b/.test(s);
   const dep = tramos[0]?.cands.find((c) => c.k === "dep"), soloProv = tramos.length && (tramos[0].forzado === "prov" || tramos[0].txt === "lima metropolitana" || !dep) && tramos[0].cands.filter((c) => c.k === "prov");
-  let items, donde, quePl;
+  let items, donde, quePl; const barras = (k, u, sobrio) => { const l = [...items].filter((x) => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, 5), m = l[0]?.[k] || 1; return { t: "ranking", sobrio: !!sobrio, items: l.map((x, i) => ({ puesto: i + 1, nombre: x.n.replace(/ \(.*\)$/, ""), detalle: (/\((.*)\)$/.exec(x.n) || [])[1] || "", valor: n0(x[k]), unidad: u, barra: Math.max(0.02, Math.min(1, x[k] / m)) })) }; };
+  const TASA = "En lugares con poca población, pocos casos elevan mucho la tasa.";
   if (tramos.length && soloProv?.length > 1) return aclarar(D, tramos[0], soloProv);
   if (tramos.length && !dep && !soloProv?.length) return null;
   const alcance = tramos.length ? (soloProv?.length === 1 ? D.T.filter((x) => x.p === soloProv[0].x.p && x.d === soloProv[0].x.d) : D.T.filter((x) => x.d === dep.x.d)) : D.T;
@@ -374,7 +450,7 @@ function ranking(D, s, tramos) {
   else { items = D.D.map((x) => ({ n: titulo(x.d), c: x.casos, t: x.tasa, f: x.fall + x.inv })); quePl = "Departamentos"; }
   if (menos) {
     const cero = items.filter((x) => !x.c).length, con = items.filter((x) => x.c).sort((a, b) => a.c - b.c).slice(0, 5);
-    return R(D, "ranking", `${quePl}${donde} con menos casos notificados: ${cero} sin casos notificados${con.length ? `; entre los que sí tienen, ${con.map((x) => `${x.n} ${n0(x.c)}`).join(", ")}` : ""}. Pocos notificados no significa riesgo cero.`, "#regiones");
+    return R(D, "ranking", `${quePl}${donde} con menos casos notificados: ${cero} sin casos notificados${con.length ? `; entre los que sí tienen, ${con.map((x) => `${x.n} ${n0(x.c)}`).join(", ")}` : ""}. Pocos notificados no significa riesgo cero.`, "#regiones", [], { bloques: [tit(`${quePl}${donde} con menos casos notificados`), { t: "kpis", items: [{ emoji: "📍", valor: n0(cero), rotulo: "sin casos notificados" }] }, ...(con.length ? [{ t: "ranking", items: con.map((x, i) => ({ puesto: i + 1, nombre: x.n.replace(/ \(.*\)$/, ""), detalle: (/\((.*)\)$/.exec(x.n) || [])[1] || "", valor: n0(x.c), unidad: x.c === 1 ? "caso" : "casos", barra: Math.max(0.02, x.c / con[con.length - 1].c) })) }] : []), nota("Pocos notificados no significa riesgo cero.")] });
   }
   const top = (k, u) => [...items].filter((x) => x[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, 5).map((x) => `${x.n} ${n0(x[k])}${u}`).join(", ") || "ninguno";
   const link = dep && plano(dep.x.d) === "lima" ? "#lima" : quePl === "Departamentos" ? "#regiones" : "#mapa";
@@ -382,7 +458,10 @@ function ranking(D, s, tramos) {
   if (muertes) txt = `${quePl}${donde} con más fallecidos (incluye en investigación): ${top("f", "")}.`;
   else if (tasa && quePl !== "Provincias") txt = `${quePl}${donde} con mayor tasa por 100 mil hab.: ${top("t", "")}. En lugares con poca población, pocos casos elevan mucho la tasa.`;
   else txt = `${quePl}${donde} con más casos: ${top("c", "")}.${quePl !== "Provincias" ? ` Por tasa (por 100 mil hab.): ${top("t", "")}. En lugares con poca población, pocos casos elevan mucho la tasa.` : ""}`;
-  return R(D, "ranking", txt, link, ["¿Está subiendo?"]);
+  const bloques = muertes ? [tit(`${quePl}${donde} con más fallecidos`), barras("f", "", true), nota("Incluye fallecidos en investigación.")]
+    : tasa && quePl !== "Provincias" ? [tit(`${quePl}${donde}: más casos por 100 mil`, "📈"), barras("t", "por 100 mil"), nota(TASA)]
+      : [par(`${quePl}${donde}`), tit("Más casos", "🦟"), barras("c", "casos"), ...(quePl !== "Provincias" ? [tit("Más casos por 100 mil", "📈"), barras("t", "por 100 mil"), nota(TASA)] : [])];
+  return R(D, "ranking", txt, link, ["¿Está subiendo?"], { bloques });
 }
 const GENERICAS = new Set("casos caso dengue peru pais nacional situacion actual hoy brote epidemia resumen cifras datos total cuantos cuantas va van vamos estamos lleva hay el del".split(" "));
 const DEFINE = /\b(que (es|son|significa|quiere decir|diferencia)|diferencia entre|por que|porque|como se (calcula|mide|define|contagia|transmite)|para que|relacion)\b/;
@@ -417,7 +496,11 @@ export function responderDatos(D, q, indice = [], vocab) {
     const d0 = ids[0], sug = [];
     if (ids.length === 1 && d0.k === "dep") sug.push(`¿Qué distrito de ${titulo(d0.x.d)} está peor?`, ...(tramos[0].cands.some((c) => c.k === "prov") ? [`Provincia ${titulo(d0.x.d)}, departamento ${titulo(d0.x.d)}`] : []), ...(tramos[0].cands.some((c) => c.k === "dist" && c.x.d === d0.x.d) ? [opcion(tramos[0].cands.find((c) => c.k === "dist" && c.x.d === d0.x.d))] : []));
     else if (d0.k !== "dep") sug.push(...lista.flatMap((r) => r.otros || []).map(opcion), `Dengue en el departamento de ${titulo(d0.x.d)}`);
-    return R(D, "datos", txt, ids.some((c) => c.k !== "dep" && c.x.p === "LIMA") ? "#lima" : d0.k === "dep" ? "#regiones" : "#mapa", sug, { lugares: ids });
+    const v2 = (c) => (c.k === "dep" ? { c: c.x.casos, t: c.x.tasa, n: titulo(c.x.d) } : { c: c.x.c, t: c.x.t, n: titulo(c.x.n || c.x.p) });
+    const bl = [...(aprox.length ? [nota(`Entendí ${aprox.join(" y ")}.`)] : []), ...(ids.length === 2 && ids.every((c) => c.k !== "prov") ? [{ t: "comparacion", filas: [["🦟", "Casos", "c"], ["📈", "Por 100 mil", "t"]].map(([emoji, rotulo, k]) => { const p = ids.map(v2), m = Math.max(...p.map((z) => z[k] || 0)) || 1; return { emoji, rotulo, items: p.map((z) => ({ nombre: z.n, valor: n0(z[k] || 0), barra: (z[k] || 0) / m })) }; }) }] : []), ...lista.flatMap((r) => [...fichaB(D, r.lugar), ...(r.provincia ? fichaB(D, r.provincia) : [])])];
+    if (txt.includes("Por distrito solo hay acumulados")) bl.push(nota("Por distrito solo hay acumulados; la curva semanal por región está en la sección Regiones."));
+    if (txt.includes(RETRASO)) bl.push(nota(RETRASO, "⚠️"));
+    return R(D, "datos", txt, ids.some((c) => c.k !== "dep" && c.x.p === "LIMA") ? "#lima" : d0.k === "dep" ? "#regiones" : "#mapa", sug, { lugares: ids, bloques: bl });
   }
   if (/\bmi (distrito|provincia|region|ciudad|barrio|zona)\b/.test(s)) return { tipo: "ambigua", html: "Escríbeme el nombre de tu distrito, provincia o departamento. Por ejemplo: <i>¿cómo está Comas?</i>", texto: "", sugerencias: [] };
   if (/\b(quito|bogota|bolivia|ecuador|brasil|colombia|chile|argentina|mexico|paraguay|venezuela|espana)\b/.test(s)) return { tipo: "sin-resultado", html: "Solo tengo datos del Perú (distritos, provincias y departamentos).", texto: "", sugerencias: [] };
@@ -431,15 +514,18 @@ export function responderDatos(D, q, indice = [], vocab) {
     if (ct == null) return R(D, "datos", `No tengo datos de ${anio} en esta página.`, "#contexto");
     return R(D, "datos", `En ${anio} (año completo) se registraron ${n0(ct)} casos${df != null ? ` y ${n0(df)} defunciones` : ""}. En ${A} van ${n0(N.total)} casos a la SE ${N.corte.se}; es un año incompleto, no se compara de frente con un año cerrado.${ind("Casos acumulados")?.[anio] != null ? ` A esta misma semana, ${anio} iba en ${n0(ind("Casos acumulados")[anio])}.` : ""}`, "#contexto");
   }
-  if (/\b(subiendo|sube|suben|subio|bajando|baja|bajan|bajo|aument\w*|tendencia\w*|creciendo|crece|crecen|disminu\w*|mejorando|empeor\w*|ultim\w* semanas?|semana pasada|curva|el pico)\b/.test(s) && !/\bpico (un|el) (zancudo|mosquito)/.test(s) && !/\b(fiebre|plaqueta\w*)\b/.test(s)) return R(D, "datos", txTendencia(D), "#tendencia", ["¿Dónde hay más casos por región?"]);
+  if (/\b(subiendo|sube|suben|subio|bajando|baja|bajan|bajo|aument\w*|tendencia\w*|creciendo|crece|crecen|disminu\w*|mejorando|empeor\w*|ultim\w* semanas?|semana pasada|curva|el pico)\b/.test(s) && !/\bpico (un|el) (zancudo|mosquito)/.test(s) && !/\b(fiebre|plaqueta\w*)\b/.test(s)) {
+    const t = tendencia(D), tx = txTendencia(D), s16 = semAnio(D).slice(-16), m = Math.max(1, ...s16.map(tot));
+    return R(D, "datos", tx, "#tendencia", ["¿Dónde hay más casos por región?"], t ? { bloques: [tit("Casos por semana", "📊"), { t: "barras", rotulo: `Casos por semana, SE ${+s16[0].s.slice(5)} a ${+s16[s16.length - 1].s.slice(5)}. Las 4 últimas están incompletas.`, items: s16.map((x, i) => ({ se: +x.s.slice(5), valor: tot(x), alto: tot(x) / m, incompleta: i >= s16.length - 4 })) }, ...oraciones(tx.replace(RETRASO, "").trim()).map(par), nota(RETRASO, "⚠️")] } : {});
+  }
   const cuenta = /\b(cuant\w*|total|numero|cifras?|hay|van|lleva\w*|dime|datos|porcentaje)\b/.test(s) || ws.length <= 3;
   if (/\b(confirmad\w*|probable\w*|graves?|signos de alarma)\b/.test(s) && /\b(cuant\w*|total|numero|porcentaje|cifras?)\b/.test(s)) {
     return R(D, "datos", `Clasificación de los casos de ${A}: ${(N.tipo || []).filter((x) => x.variable !== "TOTAL").map((x) => `${x.variable.toLowerCase()} ${n0(x.casos_ay)} (${n0(x.prct_ay)} %)`).join("; ")}.`, "#resumen");
   }
   if (/\b(letalidad)\b/.test(s)) return R(D, "datos", `Letalidad nacional: ${n0(Math.round((N.fallecidos + N.en_investigacion) / N.total * 10000) / 100)} % contando fallecidos confirmados (${n0(N.fallecidos)}) y en investigación (${n0(N.en_investigacion)}) sobre ${n0(N.total)} casos notificados.`, "#resumen", ["¿Qué es la letalidad?"]);
   const edad = /\b(edad\w*|nino|ninos|ninas|adolescente\w*|joven|jovenes|adulto\w*|anciano\w*|hombres?|mujeres|mujer|sexo|masculino|femenino|quienes)\b/.test(s) && !/\bel nino\b/.test(s);
-  if (edad && (/\b(cuant\w*|afecta\w*|grupo\w*|por|casos|muer\w*|fallec\w*|mas)\b/.test(s))) return R(D, "datos", `Casos por grupo en ${A}: ${(N.edad_sexo || []).map((x) => `${x.variable} ${n0(x.q_cne)} (${n0(x.porcentaje)} %; ${n0(x.q_def)} defunciones incl. en investigación)`).join("; ")}.`, "#quienes");
-  if (/\b(muert\w*|fallec\w*|defunc\w*|murio|murieron|mueren|victimas|mortalidad|difunt\w*)\b/.test(s)) return R(D, "datos", `En ${A} van ${n0(N.fallecidos)} fallecidos confirmados y ${n0(N.en_investigacion)} en investigación (${n0(N.fallecidos + N.en_investigacion)} en total si todos se confirman). Los de las últimas semanas pueden aumentar al cerrarse las investigaciones.`, "#resumen", ["¿Qué región tiene más fallecidos?", "¿Qué es la letalidad?"]);
+  if (edad && (/\b(cuant\w*|afecta\w*|grupo\w*|por|casos|muer\w*|fallec\w*|mas)\b/.test(s))) return R(D, "datos", `Casos por grupo en ${A}: ${(N.edad_sexo || []).map((x) => `${x.variable} ${n0(x.q_cne)} (${n0(x.porcentaje)} %; ${n0(x.q_def)} defunciones incl. en investigación)`).join("; ")}.`, "#quienes", [], { bloques: [tit(`Casos por grupo en ${A}`, "👥"), { t: "ranking", items: (N.edad_sexo || []).map((x, i, l) => ({ puesto: i + 1, nombre: String(x.variable), detalle: `${n0(x.q_def)} defunciones (incluye en investigación)`, valor: n0(x.q_cne), unidad: `${n0(x.porcentaje)} %`, barra: Math.max(0.02, Math.min(1, x.q_cne / (Math.max(...l.map((y) => y.q_cne)) || 1))) })) }] });
+  if (/\b(muert\w*|fallec\w*|defunc\w*|murio|murieron|mueren|victimas|mortalidad|difunt\w*)\b/.test(s)) return R(D, "datos", `En ${A} van ${n0(N.fallecidos)} fallecidos confirmados y ${n0(N.en_investigacion)} en investigación (${n0(N.fallecidos + N.en_investigacion)} en total si todos se confirman). Los de las últimas semanas pueden aumentar al cerrarse las investigaciones.`, "#resumen", ["¿Qué región tiene más fallecidos?", "¿Qué es la letalidad?"], { bloques: [tit(`Fallecidos en ${A}`), { t: "kpis", sobrio: true, items: [{ emoji: "", valor: n0(N.fallecidos), rotulo: "confirmados" }, { emoji: "", valor: n0(N.en_investigacion), rotulo: "en investigación" }] }, nota(`Serían ${n0(N.fallecidos + N.en_investigacion)} si todos se confirman. Los de las últimas semanas pueden aumentar al cerrarse las investigaciones.`)] });
   if (/\b(corte|fecha|actualizad\w*|ultima actualizacion|hasta cuando)\b/.test(s) && !/\b(cada cuanto)\b/.test(s)) return R(D, "datos", "Este es el corte que está leyendo la página ahora.", "#metodo");
   if (/\b(tasa|incidencia)\b/.test(s)) return R(D, "datos", `Tasa nacional de ${A}: ${n0(N.indicadores?.[1]?.[A])} casos por 100 mil habitantes.`, "#resumen", ["¿Qué región tiene la mayor tasa?"]);
   if (/\b(nivel\w*|alertas?)\b/.test(s) && /\b(region\w*|departamento\w*|alto|que|cuales|hay)\b/.test(s)) return R(D, "datos", `Departamentos con nivel propio 4 (muy alto): ${D.D.filter((x) => x.nivel === 4).map((x) => titulo(x.d)).join(", ") || "ninguno"}; nivel 3 (alto): ${D.D.filter((x) => x.nivel === 3).map((x) => titulo(x.d)).join(", ") || "ninguno"}. Es un cálculo propio de esta página, NO una alerta oficial.`, "#alertas");
@@ -449,23 +535,153 @@ export function responderDatos(D, q, indice = [], vocab) {
     const f = faq(); if (f && f.s >= 4.5 && !generica && !/\b(cuant\w*|total|cifras?)\b/.test(s)) return null;
     if (/\b(casos?|dengue|peru|pais|contagi\w*|infectad\w*|brote|epidemia|resumen|situacion|vamos|estamos)\b/.test(s)) {
       const p = ind("Casos acumulados")?.[A - 1];
-      return R(D, "datos", `El Perú acumula ${casosTx(N.total)} de dengue en ${A} (${n0(N.indicadores?.[1]?.[A])} por 100 mil hab.), ${n0(N.fallecidos)} fallecidos confirmados y ${n0(N.en_investigacion)} en investigación.${p != null ? ` A la misma semana de ${A - 1} iba en ${n0(p)}.` : ""} ${RETRASO}`, "#resumen", ["¿Está subiendo?", "¿Qué región tiene más casos?", "¿Cuántos muertos hay?"]);
+      return R(D, "datos", `El Perú acumula ${casosTx(N.total)} de dengue en ${A} (${n0(N.indicadores?.[1]?.[A])} por 100 mil hab.), ${n0(N.fallecidos)} fallecidos confirmados y ${n0(N.en_investigacion)} en investigación.${p != null ? ` A la misma semana de ${A - 1} iba en ${n0(p)}.` : ""} ${RETRASO}`, "#resumen", ["¿Está subiendo?", "¿Qué región tiene más casos?", "¿Cuántos muertos hay?"], { bloques: [tit(`Perú en ${A}`, "📍"), { t: "kpis", items: [{ emoji: "🦟", valor: n0(N.total), rotulo: "casos" }, { emoji: "📈", valor: n0(N.indicadores?.[1]?.[A]), rotulo: "por 100 mil hab." }, { emoji: "", valor: n0(N.fallecidos), rotulo: "fallecidos confirmados" }, { emoji: "", valor: n0(N.en_investigacion), rotulo: "en investigación" }] }, ...(p != null ? [par(`A la misma semana de ${A - 1} iba en ${n0(p)} casos.`)] : []), nota(RETRASO, "⚠️")] });
     }
   }
   return null;
 }
 
+// ---------- ¿A DÓNDE LO LLEVO? (determinista: el LLM nunca elige hospital) ----------
+const cercaDe = (w, f) => w === f || (f.length >= 5 && w.length >= 4 && w[0] === f[0] && distancia(w, f, f.length >= 8 ? 2 : 1) <= (f.length >= 8 ? 2 : 1));
+const lista = (txt) => txt.trim().split(/\s+/).map(fon);
+const SUST = lista("hospital hospitales clinica clinicas posta essalud policlinico nosocomio emergencias sanatorio hospi ospi");
+const SUST_EMER = lista("emergencia emergencias");
+const DONDE = lista("donde adonde aonde onde dond dnd");
+const MOVER = lista("llevo llevar llevarlo llevarla llevamos llevan lleve llevaria traslado trasladar trasladarlo trasladarla voy vamos ir acudo acudir corro atienden atiende atenderlo interno internar internarlo internan hospitalizo hospitalizan hospitalizar llevalo traigo lleva yevo");
+const CERCA = lista("cerca cercano cercana cercanos cercanas proximo proxima cerquita mas que cual donde ir voy llevo llevar necesito busco buscar recomienda recomiendas recomiendan hay atiende atienden abierto abierta abiertos ahora urgente urgencia emergencia grave conviene mejor direccion telefono queda quedan dime dame quiero puedo uci camas cama esta");
+const NO_HOSP = /\b(kuant\w*|kasos?|muert\w*|fayes\w*|porsentaje|satura\w*|kolaps\w*|notisia\w*|ministr\w*|presupuest\w*|konstru\w*|bakun\w*|repelente\w*|fumig\w*|donar|donante|denunsi\w*|reportar|biaj\w*|bisitar|konprar|tasa|konpara\w*|larbisida|yape|apoy\w*|datos?|estadistik\w*|ospitalisad[oa]s)\b/;
+const NO_LUGAR = /\b(kuant\w*|kasos?|muert\w*|fayes\w*|tasa|konpara\w*|subiendo|baja\w*|denge|brote|alerta|ribel|nibel|prebenir|sankud\w*|mosquit\w*|fumig\w*|bakun\w*|rankin|como esta|komo esta|komo ba|situasion|peor|yobiendo|biaj\w*)\b/;
+const RE_LUGAR = /^(ola |si |bueno )?(yo |nosotros |el |eya )?(estoy|estamos|me enkuentro|nos enkontramos|me ayo|bibo|bibimos|bengo de|mi (direksion|domisilio|kasa)|direksion|stoy|toy)( es| esta| keda| ako)? ?(en|por|serka|serkita|es|la|el|del|ak|jiron|jr|abenida|ab|kaye|manzana|frente|al)?\b/;
+export function pideHospital(q) {
+  const t = tokensClinicos(String(q ?? "").slice(0, 600)); if (!t.length) return false; const s = t.join(" ");
+  const ix = (l) => t.flatMap((w, i) => (l.some((f) => cercaDe(w, f)) ? [i] : [])), ce = (a, b, v) => a.some((x) => b.some((y) => Math.abs(x - y) <= v && x !== y));
+  if (/\b(anbulansia|ambulansia|auksilio|ausilio|aussilio)\b/.test(s) && t.length <= 12 || /\b(ayuda|ayudenme|ayudame|socorro) ?(urjente|porfabor|por fabor|grabe)|\bsos\b/.test(s) && t.length <= 6) return true;
+  const d = ix(DONDE), m = ix(MOVER), h = [...ix(SUST)], e = ix(SUST_EMER);
+  const llevar = /\b(yeb\w+|trasla\w+|intern(o|ar\w*)|atiend\w+|atender\w*)\b/.test(s);
+  if (ce(d, m, 6) && (llevar || !NO_HOSP.test(s))) { if (!/\b(bakun\w*|repelente|fumig\w*|denunsi\w*|biaj\w*|donar|reporta\w*|konprar|basura|kriader\w*)\b/.test(s) && (llevar || h.length || /\b(enferm\w+|grabe|mal|urjente|emerjensia|familiar|ij[oa]\w*|mama|papa|bebe|akud\w+|koro)\b/.test(s) || t.length <= 5)) return true; }
+  if (NO_HOSP.test(s) && !llevar) return false;
+  if (h.length && (t.length <= 3 || ce(h, ix(CERCA), 8) || /\b(estoy|estamos|bibo|famili\w+|grabe)\b/.test(s))) return true;
+  if (e.length && (t.length <= 2 || d.length || /\b(serka\w*|ir|yeb\w+|tengo una|es una|nesesito|ay una|tenemos)\b/.test(s)) && !/\b(numero|telefono|sentro de operasiones|deklar\w*|estado de|desret\w*|ke es)\b/.test(s)) return true;
+  return /\b(sentro|puesto|estab[a-z]+) de salu\w*/.test(s) && (ce(ix(lista("salud")), ix(CERCA), 8));
+}
+export const diceLugar = (q) => { const s = tokensClinicos(String(q ?? "").slice(0, 600)).join(" "); return RE_LUGAR.test(s) && !NO_LUGAR.test(s); };
+const RE_CALLE = /\b(av|avda|avenida|jr|jiron|calle|ca|clle|psje|pje|pasaje|prolongacion|prol|carretera|malecon|alameda|mz|mza|manzana|lt|lote|urb|urbanizacion|aahh|a\.a\.h\.h|asent\w* humano|asoc\w*|block|dpto|depa)\b\.?/i;
+export function quitarCalles(q) {   // la calle no es un lugar: «Jr. Huancavelica 234, Breña» → «Breña»
+  const sin = String(q).normalize("NFD").replace(/[̀-ͯ]/g, "");
+  let hubo = false;
+  const r = sin.split(/[,;\n]| - |\b(?=distrito\b)|\b(?=provincia\b)|\b(?=departamento de\b)|\b(?=en (?!la av|av|jr|el jr|la calle|calle|la urb|el jiron))/i).map((p) => { const m = RE_CALLE.exec(p); if (!m) return p; hubo = true; const resto = /\d+[a-z]?\s+(?!de\b|lt\b|lote\b|mz\b)([a-z].*)$/i.exec(p.slice(m.index)); return p.slice(0, m.index) + (resto && !RE_CALLE.test(resto[1]) ? " en " + resto[1] : ""); }).join(" , ");
+  return { txt: r, hubo };
+}
+const HSTOP = new Set("hospital hospitales clinica clinicas posta essalud emergencia cerca cercano cercana familiar grave enfermo enferma llevo llevar lleve llevamos adonde donde urgente ahora ayuda ambulancia direccion estoy estamos vivo encuentro mi mama papa hijo hija abuelo abuela esposo esposa hermano hermana tio tia casa frente altura paradero mercado plaza espalda lado colegio cuadra necesito quiero busco proximo mejor puedo atienden atiende cama camas internar trasladar moto taxi carro voy vamos gracias porfavor favor".split(" "));
+// → {punto,u,etq,aprox,aviso} | {chips,texto} | null
+export function ubicarTexto(ctx, q, exacto = false) {
+  const D = ctx?.datos, H = ctx?.hosp; if (!H) return null;
+  const { txt, hubo } = quitarCalles(q);
+  const deEst = (x) => ({ punto: { lat: x.lat, lon: x.lon }, u: x.u, etq: x.nombre, aprox: false, ref: x });
+  const ests = exacto ? [] : HP.porNombre(H, txt), conCoord = ests.filter((x) => x.coord);
+  const chipsEst = (l) => ({ chips: l.slice(0, 6).map((x) => `${x.nombre} (${x.lugar})`), texto: "Hay varios con ese nombre. ¿Cuál?" });
+  if (ests.length === 1 && conCoord.length) return deEst(ests[0]);
+  if (!D) return ests.length > 1 && ests.length <= 6 ? chipsEst(ests) : hubo ? { calle: true } : null;
+  const vocab = new Set([...(ctx.vocab || []), ...HSTOP]);
+  let { tramos } = lugares(D, txt.replace(/[,;]/g, " "), vocab); if (exacto) tramos = tramos.filter((t) => !t.aprox);
+  tramos = tramos.filter((t) => t.cands.length);
+  if (ests.length > 1 && ests.length <= 6 && !tramos.some((t) => t.cands.some((c) => c.k === "dist"))) return chipsEst(ests);
+  if (!tramos.length) return hubo ? { calle: true } : null;
+  const deDist = (x, aviso = "", chips = []) => { const z = H.centros.get(x.u); return z && HP.enPeru(z.lat, z.lon) ? { punto: { lat: z.lat, lon: z.lon }, u: x.u, etq: titulo(x.n), donde: `${titulo(x.n)} (${titulo(x.p)}, ${titulo(x.d)})`, aprox: true, r: z.poblado ? Math.min(z.r, 8) : z.r, aviso, chips } : null; };
+  const unDist = (cs) => { const l = [...new Map(cs.filter((c) => c.k === "dist").map((c) => [c.x.u, c.x])).values()]; return l; };
+  const c = contexto(tramos); let cands;
+  if (c) cands = c.cands;
+  else {
+    const conD = tramos.filter((t) => t.cands.some((k) => k.k === "dist")); const t0 = conD.find((t) => t.forzado === "dist") || conD[conD.length - 1] || tramos[0];
+    cands = t0.cands;
+    if (!t0.forzado) { const r = resolver(cands, t0.forzado); if (r.lugar?.k === "dist") return deDist(r.lugar.x, "", (r.otros || []).map(opcion)); }
+  }
+  const ds = unDist(cands), dep = cands.find((k) => k.k === "dep"), prov = cands.filter((k) => k.k === "prov");
+  if (ds.length === 1 && !dep && !prov.length) return deDist(ds[0]);
+  if (dep || prov.length === 1) {   // ciudad homónima: se responde con el distrito central y se ofrecen los demás
+    const marco = dep ? (x) => x.d === dep.x.d : (x) => x.d === prov[0].x.d && x.p === prov[0].x.p;
+    const cen = D.T.find((x) => marco(x) && x.n === (dep ? (prov[0]?.x.p || dep.x.d) : prov[0].x.p) && x.p === x.n);
+    const p = cen ? D.T.filter((x) => x.p === cen.p && x.d === cen.d) : D.T.filter(marco);
+    const otros = p.filter((x) => x !== cen).sort((a, b) => b.c - a.c).slice(0, 8).map((x) => opcion({ k: "dist", x }));
+    const hom = ds.filter((x) => x !== cen).slice(0, 3).map((x) => opcion({ k: "dist", x }));
+    if (cen) return deDist(cen, `Tomé el distrito de ${titulo(cen.n)}. Si estás en otro distrito, tócalo o usa tu ubicación.`, [...hom, ...otros].slice(0, 8));
+    return { chips: [...hom, ...otros].slice(0, 8), texto: "¿En qué distrito estás? Toca uno, escríbelo o usa tu ubicación." };
+  }
+  if (ds.length > 1 || prov.length > 1) return { chips: (ds.length ? ds.map((x) => ({ k: "dist", x })) : prov).sort((a, b) => (b.x.c || 0) - (a.x.c || 0)).slice(0, 8).map(opcion), texto: `Hay varios lugares con ese nombre. ¿Cuál?` };
+  return hubo ? { calle: true } : null;
+}
+const PEDIR = [UBICAR, { texto: "Buscar en Google Maps", href: HP.MAPA_GENERICO }];
+function armarHospital(bloques, { sugerencias = [], ...extra } = {}) {
+  const base = [{ t: "emergencia", nivel: "rojo", items: SOS }, par(MSG_IR), ...bloques];
+  const tx = (b) => b.t === "hospital" ? [b.rotulo, b.nombre, b.detalle, ...(b.notas || [])].filter(Boolean).map((z) => String(z).replace(/[.\s]+$/, "")).join(". ") + "." : b.t === "botones" || b.t === "emergencia" ? "" : b.texto || (b.items || []).join("; ");
+  const bt = (x) => (x.accion ? `<button type="button" data-hosp="${esc(x.accion)}">${esc(x.texto)}</button>` : enlaceBoton(x.href) ? `<a href="${esc(x.href)}"${x.href.startsWith("https") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(x.texto)}</a>` : "");
+  return { tipo: "hospital", hosp: true, sugerencias, texto: base.map(tx).filter(Boolean).join(" "), html: base.map((b) => `<p>${esc(tx(b))}${(b.t === "botones" || b.t === "emergencia" || b.t === "hospital" ? b.items : []).map(bt).join(" ")}</p>`).join(""), bloques: base, ...extra };
+}
+function tarjetaHosp(x, rotulo, notas = [], L = {}) {
+  const lejos = L.aprox ? (x.km < 1 ? `Cerca del centro de ${L.etq}` : `A unos ${HP.dist(x.km)} del centro de ${L.etq} (línea recta)`) : `A ${HP.dist(x.km)} en línea recta`;
+  return { t: "hospital", rotulo, nombre: x.nombre, detalle: `${lejos} · ${x.k}: ${HP.CATEGORIA[x.k]} · ${[x.i, x.lugar].filter(Boolean).join(" · ")}`, notas: [...notas, ...(x.camas ? [HP.camasTx(x.camas)] : [])], origen: HP.ORIGEN[x.o] || "", codigo: x.c, items: [...(x.te ? [{ texto: `Llamar ${HP.telTx(x.te)}`, href: HP.telHref(x) }] : []), ...(HP.mapaHref(x) ? [{ texto: "Cómo llegar", href: HP.mapaHref(x) }] : [])] };
+}
+// Respuesta desde un punto: {punto, u?, etq?, aprox?, r?, prec?}
+export function hospitalesDesde(ctx, L, ahora = Date.now()) {
+  const H = ctx?.hosp, p = HP.proponer(H, L?.punto, ctx?.camas, ahora);
+  if (!p) return pedirLugar(H ? "No pude ubicar ese punto dentro del Perú." : "No pude leer el directorio de establecimientos en este momento.", ctx);
+  const otro = (x) => (L.aprox && L.u && x.u !== L.u ? [`Está en ${titulo(x.t)}${H.centros.get(L.u)?.d !== x.d ? ` (${titulo(x.d)})` : ""}, no en ${L.etq}, pero te queda más cerca.`] : []);
+  const b = [];
+  if (L.aprox) b.push(nota(`${L.aviso ? L.aviso + " " : ""}Cálculo aproximado desde ${H.centros.get(L.u)?.poblado ? "la zona con establecimientos de" : "el centro de"} ${L.donde || L.etq}.${L.r > 8 && !H.centros.get(L.u)?.poblado ? " Es un distrito extenso: la distancia real puede ser muy distinta; mejor usa tu ubicación." : " Incluye distritos vecinos."}`));
+  else if (L.prec > 2000) b.push(nota(`Tu ubicación es imprecisa (±${HP.dist(L.prec / 1000)}).`));
+  else if (L.ref) b.push(nota(`Tomé como punto de partida: ${L.ref.nombre} (${L.ref.lugar}).`));
+  const lejos = p.a.km > 40 ? ["Está lejos: llama primero al 106 o pregunta por la posta más próxima."] : [];
+  b.push(tarjetaHosp(p.a, "Más cercano para estabilizarlo YA", [...otro(p.a), ...lejos, ...(p.misma ? ["Es también el de mayor capacidad cerca."] : [])], L));
+  if (p.b && !p.misma) b.push(tarjetaHosp(p.b, "Hospital de mayor capacidad cerca", [...(L.aprox && L.u && p.b.u !== L.u ? [`Está en ${titulo(p.b.t)}${H.centros.get(L.u)?.d !== p.b.d ? ` (${titulo(p.b.d)})` : ""}.`] : [])], L));
+  if (!p.b) b.push(nota(`No hay un hospital de mayor capacidad (II-2 o más) a menos de ${HP.KM_CAPACIDAD} km en línea recta.`));
+  b.push(nota("Si está muy grave, el SAMU (106) coordina el traslado o la referencia.", "⚠️"));
+  for (const x of p.otros) b.push(tarjetaHosp(x, "Otro cercano", [], L));
+  const dentro = L.aprox && L.u ? H.ests.filter((x) => x.u === L.u && !x.esp && ![p.a.c, p.b?.c, ...p.otros.map((y) => y.c)].includes(x.c)).slice(0, 3) : [];
+  if (dentro.length) b.push(par(`También en ${L.etq}:`), { t: "lista", items: dentro.map((x) => `${x.nombre} (${x.k})${x.dir ? ", " + x.dir : ""}`) });
+  b.push(nota(HP.LEY.texto), { t: "pie", texto: `${HP.AVISO} Directorio RENIPRESS-SUSALUD leído el ${fecha(H.fecha)}. Algunas ubicaciones: © colaboradores de OpenStreetMap (ODbL).` }, { t: "botones", items: [...(L.aprox ? [{ ...UBICAR, texto: "Más exacto: usar mi ubicación" }] : []), { texto: "Ver todos", href: "#hospitales" }] });
+  return armarHospital(b, { sugerencias: L.chips || [], elegidos: { a: p.a.c, b: p.b?.c || null, otros: p.otros.map((x) => x.c) } });
+}
+export function pedirLugar(txt, ctx, chips = []) {
+  return armarHospital([par(txt), { t: "botones", items: PEDIR }, par(HP.LEY.texto)], { sugerencias: chips, pide: true });
+}
+export function responderHospital(ctx, q, estado = {}) {
+  const pide = pideHospital(q) && !(buscar(ctx?.indice || [], q)[0]?.s >= 20), dice = diceLugar(q), sigue = estado.hosp > 0 && !NO_LUGAR.test(tokensClinicos(q).join(" ")) && q.length < 160;
+  if (!pide && !dice && !sigue) return null;
+  const L = ubicarTexto(ctx, q);
+  if (L?.punto) return hospitalesDesde(ctx, L);
+  if (L?.chips) return pedirLugar(L.texto, ctx, L.chips);
+  if (L?.calle && (pide || dice || sigue)) return pedirLugar("Con la calle sola no puedo ubicarte (no envío tu dirección a ningún servicio). Dime el distrito o toca «usar mi ubicación».", ctx);
+  if (pide) return pedirLugar("Dime en qué distrito están o toca «usar mi ubicación» y te digo cuál queda más cerca.", ctx);
+  if (dice) return pedirLugar("No reconocí ese lugar. Dime el distrito (por ejemplo, Comas) o toca «usar mi ubicación».", ctx);
+  return null;
+}
+// Tras un aviso clínico: si la frase trae un lugar claro, se agregan los cercanos. Nunca en los casos críticos.
+export function complementoHospital(ctx, q) {
+  const c = clinica(q); if (!c?.hosp) return null;
+  const L = ubicarTexto(ctx, q, !pideHospital(q)); return L?.punto ? hospitalesDesde(ctx, L) : L?.chips && pideHospital(q) ? pedirLugar(L.texto, ctx, L.chips) : null;
+}
+
 // ---------- ENTRADA ÚNICA ----------
 // ctx = { indice, datos, vocab }. Devuelve { tipo, html, sugerencias, texto? } sin tocar el DOM.
-export function crearContexto(base, crudos) {
+export function crearContexto(base, crudos, hospitales = null, camas = null) {
   const indice = crearIndice(base); const vocab = new Set();
   for (const x of indice) for (const s of [x.clave, x.preg]) for (const w of s) vocab.add(w);
-  return { indice, datos: crudos ? prepararDatos(crudos) : null, vocab };
+  return { indice, datos: crudos ? prepararDatos(crudos) : null, vocab, hosp: HP.preparar(hospitales), camas };
 }
-export function responder(ctx, q, permitir = () => true) {
+export function responder(ctx, q, permitir = () => true, estado = {}) {
+  const r = responderBase(ctx, q, permitir, estado);
+  if (r.tipo === "hospital") estado.hosp = 4; else if (r.hosp) estado.hosp = 4; else if (estado.hosp) estado.hosp = ["datos", "ranking", "ambigua", "respuesta"].includes(r.tipo) ? 0 : estado.hosp - 1;
+  if (!r.bloques && r.html) r.bloques = r.tipo === "respuesta" ? bloquesTexto(r.texto) : [par(r.html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|#39|#96);/g, (m, k) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", "#96": "`" })[k]))];
+  // habla de una persona y no se reconoció como alarma: el 106 va igual
+  const aparte = r.html && !/^clinica|^hospital|^vacia/.test(r.tipo) && (r.tipo === "sin-resultado" || /\b(mi|mis) (ij\w*|nin\w*|bebe|mama|papa|abuel\w*|espos\w*|erman\w*|madre|padre|famili\w*|ti[oa]|sobrin\w*|vesin\w*|besin\w*|niet\w*|suegr\w*|guagua)\b/.test(tokensClinicos(String(q ?? "").slice(0, 600)).join(" ")));
+  if (aparte) { r.bloques = [...r.bloques, nota(AVISO_106, "⚠️"), { t: "botones", items: [{ texto: "Llamar 106", href: "tel:106" }] }]; if (!r.html.includes("106")) r.html += `<p>${esc(AVISO_106)}</p>`; }
+  return r;
+}
+function responderBase(ctx, q, permitir, estado) {
   const c = clinica(q); if (c) return c;                                   // siempre primero y sin límite de uso
   const pregunta = String(q ?? "").slice(0, MAX_PREGUNTA).trim();
   if (!pregunta) return { tipo: "vacia", html: "", sugerencias: [] };
+  const h = responderHospital(ctx, pregunta, estado); if (h) return h;      // emergencia: sin límite de uso, sin LLM
   if (!permitir()) return { tipo: "limite", html: LIMITE, sugerencias: [] };
   if (sospechosa(q)) return { tipo: "bloqueada", html: FUERA, sugerencias: [] };
   if (ctx?.datos) { const r = responderDatos(ctx.datos, pregunta, ctx.indice, ctx.vocab); if (r) return r; }
@@ -477,6 +693,7 @@ export function responder(ctx, q, permitir = () => true) {
     tipo: "respuesta", id: e.id, puntaje: r[0].s, texto: `${e.respuesta} Fuente: ${e.fuente || "esta página"}.`,
     html: `${esc(e.respuesta)}${e.fuente ? `<small>Fuente: ${esc(e.fuente)}</small>` : ""}${link ? `<a href="${esc(link)}">Ver en la página →</a>` : ""}`,
     sugerencias: r.slice(1, 4).map((x) => x.e.pregunta),
+    bloques: [...bloquesTexto(e.respuesta), ...(e.fuente ? [{ t: "pie", texto: `Fuente: ${e.fuente}` }] : []), ...verPagina(link)],
   };
 }
 
@@ -485,14 +702,20 @@ export function responder(ctx, q, permitir = () => true) {
 const cifras = (s) => new Set((String(s).replace(/(\d)[ \u00a0\u202f,](?=\d{3}(?!\d))/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number));
 export function salidaSegura(txt, ctxTexto) {
   if (typeof txt !== "string" || !txt.trim() || txt.length > 2500) return false;
-  if (/\b\d+\s*(mg|miligramos|ml|gotas|tabletas|pastillas)\b|\bcada \d+ horas\b/i.test(txt) || /https?:\/\/|javascript:/i.test(txt)) return false;
-  const k = norm(txt); if (/(ibuprofen|aspirin|naproxen|diclofenac)/.test(k) || /\b(claude|anthropic|chatgpt|openai|gemini)\b/.test(k)) return false;
+  if (/https?:|javascript:|data:|\bwww\b|\b[a-z0-9-]+\.(com|pe|org|net|info|xyz|io|gob|edu|app|link|ru|co)\b|[<>]|\]\(/i.test(txt)) return false;
+  const k = norm(txt).replace(/\s+/g, " "), pegado = k.replace(/[^a-z0-9]/g, "");
+  if (/\b(mg|ml|miligramos?|mililitros?|gotas|tabletas?|pastillas?|capsulas?|jarabe|dosis|ampollas?|inyect\w*)\b|\bcada \w+ horas?\b/.test(k)) return false;
+  if (/(ibuprofen|aspirin|naproxen|diclofenac|paracetamol|acetaminof|ketorolac|metamizol|dexametason|prednison|antibiotic|ivermectin|panadol|apronax)/.test(pegado) || /\b(claude|anthropic|chatgpt|openai|gemini)\b/.test(k)) return false;
+  if (/\bno (vayas?|acudas?|vaya|acuda|hace falta|es necesario|necesitas?|llames?|te preocupes|es grave|tienes? dengue)\b|\b(espera|quedate|quedese|reposa|aguanta) en (tu )?casa\b|\b(tienes|tiene|padeces|es|parece|seria|presentas?) (un |un caso de )?dengue (leve|grave|clasico|sin)?|\btienes dengue\b|\bdiagnostic/.test(k)) return false;
+  if (/\b(hospital|clinica|posta|centro de salud|essalud)\b/.test(k) && !/\b(hospital|clinica|posta|centro de salud|essalud)\b/.test(norm(ctxTexto))) return false;   // el LLM nunca elige hospital
   const d = cifras(ctxTexto); for (const c of cifras(txt)) if (!d.has(c)) return false;   // ninguna cifra que no esté en los datos
+  const u = (z) => norm(z).replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1"), pares = (z) => [...u(z).matchAll(/(\d+(?:\.\d+)?)\s+(?:[a-z]+\s+){0,2}?(caso|falleci|muert|defunc|confirmad|probable|grave|distrito|provincia)/g)].map((m) => +m[1] + m[2].replace(/muert|defunc/, "falleci"));
+  const vale = new Set(pares(ctxTexto)); if (pares(txt).some((x) => /falleci/.test(x) && !vale.has(x)) || pares(txt).some((x) => /^(19|20)\d\d[a-z]/.test(x) && !vale.has(x))) return false;
   if (/\b(mejor(a|o|ando)|esta bajando|va a la baja|alerta oficial)\b/.test(k) && !/no (es|significa|implica|constituye)[^.]*(mejora|alerta oficial)/.test(k)) return false;
   return true;
 }
 export async function consultarLLM(cfg, r, pregunta, { pedir = globalThis.fetch, ms = 12000 } = {}) {
-  if (!cfg?.token || !r?.texto || !["datos", "ranking", "respuesta"].includes(r.tipo) || clinica(pregunta) || sospechosa(pregunta)) return null;
+  if (!cfg?.token || !r?.texto || !["datos", "ranking", "respuesta"].includes(r.tipo) || clinica(pregunta) || pideHospital(pregunta) || sospechosa(pregunta)) return null;
   const ctl = new AbortController(); let reloj;
   const tope = new Promise((_, no) => { reloj = setTimeout(() => { ctl.abort(); no(new Error("tiempo")); }, ms); });
   try {
