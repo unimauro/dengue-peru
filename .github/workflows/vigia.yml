@@ -1,0 +1,31 @@
+name: Vigía de datos
+# Revisa el sitio publicado (no el CDC). Si el corte tiene más de 4 días o falta el archivo, abre un issue: avisa por correo.
+on:
+  schedule:
+    - cron: "30 23 * * 1-5"   # 18:30 hora de Lima, lunes a viernes
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Revisar el corte publicado
+        id: r
+        run: |
+          set -u
+          j=$(curl -fsS --retry 3 -m 30 "https://unimauro.github.io/dengue-peru/data/nacional.json?$(date +%s)") || { echo "estado=sin acceso a nacional.json" >> "$GITHUB_OUTPUT"; exit 0; }
+          f=$(printf '%s' "$j" | python3 -c 'import json,sys;print(json.load(sys.stdin)["corte"]["fin_se"])')
+          d=$(( ( $(date -u +%s) - $(date -u -d "$f" +%s) ) / 86400 ))
+          echo "corte $f, $d días"
+          if [ "$d" -gt 4 ]; then echo "estado=el corte publicado es del $f ($d días)" >> "$GITHUB_OUTPUT"; fi
+      - name: Abrir aviso
+        if: steps.r.outputs.estado != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESTADO: ${{ steps.r.outputs.estado }}
+        run: |
+          t="Datos del dengue desactualizados"
+          if gh issue list -R "$GITHUB_REPOSITORY" --state open --search "$t in:title" --json number -q '.[0].number' | grep -q .; then echo "ya hay aviso abierto"; exit 0; fi
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "Vigía: $ESTADO. Revisa la Mac (launchd pe.unimauro.dengue, log ~/Library/Logs/dengue-peru.log) o si el CDC dejó de publicar (feriado o cambio de la sala)."
