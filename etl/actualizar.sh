@@ -12,7 +12,7 @@ git push -q                                  # reintenta un commit que quedó si
 mkdir -p data/crudo
 cp site/data/bitacora.json data/crudo/bitacora_previa.json
 antes=$(shasum site/data/distritos.json site/data/bitacora.json)
-"$P" etl/sala_diaria.py
+"$P" -I etl/sala_shiny.py
 "$P" etl/construir.py
 "$P" -I etl/validar.py data/crudo/bitacora_previa.json
 "$P" etl/feed.py
@@ -23,4 +23,12 @@ node tests/seguridad.mjs >/dev/null
 git add site/descargas site/data site/alertas.xml site/img/og.png
 git commit -qm "Corte $(date +%F)"
 git push -q
-echo "publicado"
+# GitHub Pages a veces falla con «No artifacts named github-pages»: verificar y reintentar hasta 2 veces
+git remote get-url origin | grep -q "github.com" || { echo "publicado"; exit 0; }
+H=$(git rev-parse HEAD); sleep 25
+for i in 1 2 3; do
+  R=$(gh run list -c "$H" -L1 --json databaseId -q '.[0].databaseId'); [ -n "$R" ] || { sleep 20; continue; }
+  if gh run watch "$R" --exit-status >/dev/null 2>&1; then echo "publicado y desplegado"; exit 0; fi
+  [ $i -lt 3 ] && { echo "despliegue falló; reintento $i"; gh run rerun "$R"; sleep 15; }
+done
+echo "ERROR: commit subido pero el despliegue falló 3 veces" >&2; exit 3

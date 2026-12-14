@@ -87,7 +87,7 @@ console.log("3. Datos publicados");
   abierta("S04", /bitacora|ULT|ultim|anterior|previo/i.test(solo), "construir.py rechaza cortes anteriores al último publicado");
   abierta("S04", /isfinite|entero\(|type\([^)]*\) is int|isinstance\([^)]*\bint\b/.test(c), "construir.py comprueba tipo y rango por distrito");
   ok(!/pickle|\beval\(|\bexec\(|shell\s*=\s*True|os\.system|yaml\.load|_create_unverified|verify\s*=\s*False|CERT_NONE/.test(readdirSync(new URL("etl/", RAIZ)).filter((f) => f.endsWith(".py")).map((f) => lee("etl/" + f)).join("\n")), "ETL sin eval/pickle/shell ni TLS desactivado");
-  abierta("S16", /\.read\(\s*\w/.test(lee("etl/sala_diaria.py")), "sala_diaria.py limita el tamaño leído");
+  abierta("S16", /\.read\(\s*\w/.test(lee("etl/sala_diaria.py")) && /len\(b\) < 30_000_000/.test(lee("etl/sala_shiny.py")), "sala_diaria.py limita el tamaño leído");
   abierta("S09", !/"2026 (Conf|Prob)/.test(c), "construir.py sin el año 2026 escrito a mano");
   const xml = lee("site/alertas.xml"); ok(!/<!DOCTYPE|<!ENTITY|<script/i.test(xml) && /^<\?xml/.test(xml), "alertas.xml sin DTD ni scripts");
 }
@@ -109,7 +109,7 @@ console.log("4. actualizar.sh (repo y remoto de juguete)");
   usa((m) => { const r = m.corre("ninguna", "nuevo"); ok(r.status === 0 && m.remoto() === "nuevo", "corrida normal publica", r.stderr); });
   usa((m) => { const r = m.corre("exportar", "malo"); ok(r.status !== 0 && m.remoto() === "viejo", "si falla exportar.py no publica"); });
   usa((m) => { m.corre("feed", "malo"); abierta("S01", m.remoto() === "viejo", "si falla feed.py no publica datos sin pasar por exportar.py"); });
-  for (const e of ["sala_diaria", "construir"]) usa((m) => { const r = m.corre(e, "malo"); ok(m.remoto() === "viejo", `si falla ${e}.py no publica`); abierta("S03", r.status !== 0, `si falla ${e}.py termina con error (hoy dice «sin cambios»)`); });
+  for (const e of ["sala_shiny", "construir"]) usa((m) => { const r = m.corre(e, "malo"); ok(m.remoto() === "viejo", `si falla ${e}.py no publica`); abierta("S03", r.status !== 0, `si falla ${e}.py termina con error (hoy dice «sin cambios»)`); });
   usa((m) => {
     m.sh("printf '#!/bin/bash\\nexit 1\\n' > ../r.git/hooks/pre-receive; chmod +x ../r.git/hooks/pre-receive"); m.corre("ninguna", "nuevo"); m.sh("rm ../r.git/hooks/pre-receive"); m.corre("ninguna", "nuevo");
     abierta("S05", m.remoto() === "nuevo", "un push fallido se reintenta en la corrida siguiente");

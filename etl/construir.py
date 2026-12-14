@@ -90,20 +90,65 @@ if not (S/"geo.json").exists(): w("geo.json", g)
 
 # ================= SALA DIARIA: fuente principal de 2026 =================
 import html as _h, unicodedata
-H = (C/"diaria.html").read_text(encoding="utf8"); txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", H, flags=re.S))))
-m = re.search(r"(\d\d)-(\d\d)-(\d{4}) Fecha de corte (\d\d:\d\d) .*?([\d ]+) Casos totales ([\d ]+) Casos confirmados ([\d ]+) Casos probables ([\d ]+) Fallecidos por dengue ([\d ]+) Fallecidos en inv", txt)
-CORTE = dt.date(int(m[3]), int(m[2]), int(m[1])); HORA = m[4]; n_ = lambda x: int(x.replace(" ", "")[-7:])
-tot, TC, TP, FA, IN = int(re.sub(r"\D", "", m[5].split("(Perú)")[-1])), *(n_(m[k]) for k in (6, 7, 8, 9))
-W = [json.loads(x)["x"] for x in re.findall(r'<script type="application/json"[^>]*data-for="[^"]+"[^>]*>(.*?)</script>', H, re.S)]
-tab = [x["tag"]["attribs"]["data"] for x in W if "tag" in x]
-def con(*cols): return next([dict(zip(d, t)) for t in zip(*d.values())] for d in tab if all(c in d for c in cols))
-semT = [[dict(zip(d, t)) for t in zip(*d.values())] for d in tab if "Departamento" in d and "1" in d and "Total" in d]
-CW, FW = semT[0], semT[1]; lp = lambda x: re.sub(r"\*+", "", str(x)).strip()
-DW = {lp(r["Departamento"]): r for r in CW}; SEd = max(int(k) for k in CW[0] if k.isdigit())
-ANIO = CORTE.year; assert fin_se(ANIO, SEd) >= CORTE > fin_se(ANIO, SEd-2), "semana y fecha no cuadran"
-NIVSE = SEd-2                                            # última semana razonablemente notificada
-ser = [x["opts"]["series"] for x in W if "opts" in x and "Número de casos de dengue, Perú" in str(x["opts"].get("title"))][0]
-d26 = {q["name"]: {int(a["value"][0]): int(float(a["value"][1] or 0)) for a in q["data"]} for q in ser if q["name"].startswith(f"{ANIO} ")}
+SH = C/"shiny"
+if SH.exists() and (not (C/"diaria.html").exists() or SH.stat().st_mtime > (C/"diaria.html").stat().st_mtime):
+    # --- desde 13-dic-2026: app Shiny; archivos de sus botones de descarga (etl/sala_shiny.py)
+    import openpyxl
+    def X_(n):
+        R = list(openpyxl.load_workbook(SH/f"{n}.xlsx", read_only=True).active.iter_rows(values_only=True))
+        return [dict(zip([str(c).strip() for c in R[0]], r)) for r in R[1:] if any(c is not None for c in r)]
+    TX = json.load(open(SH/"__textos.json")); GR = json.load(open(SH/"__graficos.json"))
+    lp = lambda x: re.sub(r"\*+", "", str(x)).strip()
+    m = re.search(r"Hasta el (\d+) de (\w+) del (\d{4})\s+Hora de corte: (\d\d:\d\d)", TX["tab-foot_tbl_dep"])
+    MES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    CORTE = dt.date(int(m[3]), MES.index(m[2].lower())+1, int(m[1])); HORA = m[4]
+    KL = [l.strip() for l in TX["tab-kpi_row"].split("\n") if l.strip()]
+    sig = lambda et, d=1: int(KL[KL.index(et)+d].replace(" ", "")); ant = lambda et: int(KL[KL.index(et)-1].replace(" ", ""))
+    tot, TC, TP, FA, IN = ant("CASOS TOTALES"), sig("Confirmados"), sig("Probables"), sig("Fallecido por dengue"), sig("En investigación")
+    ent = lambda x: int(x or 0)
+    CW = [{**{str(k): ent(v) for k, v in r.items() if str(k).isdigit()}, "Departamento": r["Departamento"], "Total": ent(r["Total"])} for r in X_("dl_casos_sem")]
+    SEd = max(int(k) for k in CW[0] if k.isdigit())
+    FW = [{**{str(k): 0 for k in range(1, SEd+1)}, **{str(k): ent(v) for k, v in r.items() if str(k).isdigit()}, "Departamento": r["Departamento"]} for r in X_("dl_def_sem")]
+    DW = {lp(r["Departamento"]): r for r in CW}
+    DIS = X_("dl_tbl_dis"); DEP_ = X_("dl_tbl_dep"); ED = X_("dl_tbl_edad_sexo"); EF = X_("dl_tbl_edad_def")
+    tabs = {"dep": [{"Departamento": r["DIRIS/GERESA/DIRESA"], "Confirmados": ent(r["Confirmados"]), "Probables": ent(r["Probables"]), "Total de casos": ent(r["Total de casos"]), "Relacionados a dengue": ent(r["Relacionados a dengue"]), "En investigación": ent(r["En investigación"])} for r in DEP_],
+            "fc": [{"Departamento": r["Departamento"], "Grave": ent(r["Grave"]), "Con signos de alarma": ent(r["Con signos de alarma"])} for r in DIS],
+            "dis": [{"Departamento": r["Departamento"], "Provincia": r["Provincia"], "Distrito": r["Distrito"], "Casos*": ent(r["Casos**"]), "Incidencia* x100mil": float(r["Incidencia** x100mil"] or 0), "Fallecidos*": ent(r["Fallecidos***"])} for r in DIS]}
+    fe = {r["Categoría"]: ent(r["Total"]) for r in EF}
+    tabs["et"] = [{"Casos total": ent(r["Total"]), "Fallecidos total": fe[r["Categoría"]]} for r in ED if r["Dimensión"] == "Curso de vida"]
+    tabs["sx"] = [{"Sexo": r["Categoría"], "Casos total": ent(r["Total"]), "Fallecidos total": fe[r["Categoría"]]} for r in ED if r["Dimensión"] == "Sexo"]
+    assert len(tabs["et"]) == 5 and sum(x["Fallecidos total"] for x in tabs["et"]) == FA+IN, "edad: fallecidos no cuadran"
+    def con(*cols):
+        c = set(cols)
+        if "Relacionados a dengue" in c: return tabs["dep"]
+        if "Con signos de alarma" in c: return tabs["fc"]
+        if "Casos*" in c: return tabs["dis"]
+        if "Etapa de vida" in c: return tabs["et"]
+        if "Sexo" in c: return tabs["sx"]
+        raise KeyError(cols)
+    ANIO = CORTE.year
+    gt = next(g for g in GR if "Número de casos de dengue" in g["titulo"])
+    d26 = {q["name"]: {int(a): int(float(str(b).strip())) if b is not None and str(b).strip() not in ("", "None", "-") else 0 for a, b in q["data"]} for q in gt["series"] if q["name"].startswith(f"{ANIO} ")}
+    assert sum(d26[f"{ANIO} Conf."].values()) == TC and sum(d26[f"{ANIO} Prob."].values()) == TP, "gráfico conf/prob no cuadra"
+    assert fin_se(ANIO, SEd) >= CORTE > fin_se(ANIO, SEd-2), "semana y fecha no cuadran"
+    NIVSE = SEd-2
+    FUENTE_DIARIA = "app Shiny (descargas oficiales)"
+else:
+    H = (C/"diaria.html").read_text(encoding="utf8"); txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", " ", H, flags=re.S))))
+    m = re.search(r"(\d\d)-(\d\d)-(\d{4}) Fecha de corte (\d\d:\d\d) .*?([\d ]+) Casos totales ([\d ]+) Casos confirmados ([\d ]+) Casos probables ([\d ]+) Fallecidos por dengue ([\d ]+) Fallecidos en inv", txt)
+    CORTE = dt.date(int(m[3]), int(m[2]), int(m[1])); HORA = m[4]; n_ = lambda x: int(x.replace(" ", "")[-7:])
+    tot, TC, TP, FA, IN = int(re.sub(r"\D", "", m[5].split("(Perú)")[-1])), *(n_(m[k]) for k in (6, 7, 8, 9))
+    W = [json.loads(x)["x"] for x in re.findall(r'<script type="application/json"[^>]*data-for="[^"]+"[^>]*>(.*?)</script>', H, re.S)]
+    tab = [x["tag"]["attribs"]["data"] for x in W if "tag" in x]
+    def con(*cols): return next([dict(zip(d, t)) for t in zip(*d.values())] for d in tab if all(c in d for c in cols))
+    semT = [[dict(zip(d, t)) for t in zip(*d.values())] for d in tab if "Departamento" in d and "1" in d and "Total" in d]
+    CW, FW = semT[0], semT[1]; lp = lambda x: re.sub(r"\*+", "", str(x)).strip()
+    DW = {lp(r["Departamento"]): r for r in CW}; SEd = max(int(k) for k in CW[0] if k.isdigit())
+    ANIO = CORTE.year; assert fin_se(ANIO, SEd) >= CORTE > fin_se(ANIO, SEd-2), "semana y fecha no cuadran"
+    NIVSE = SEd-2                                            # última semana razonablemente notificada
+    ser = [x["opts"]["series"] for x in W if "opts" in x and "Número de casos de dengue, Perú" in str(x["opts"].get("title"))][0]
+    d26 = {q["name"]: {int(a["value"][0]): int(float(a["value"][1] or 0)) for a in q["data"]} for q in ser if q["name"].startswith(f"{ANIO} ")}
+    FUENTE_DIARIA = "página estática"
 semanal = [x for x in semanal if not x["s"].startswith(str(ANIO))] + [{"s": f"{ANIO}-{k:02d}", "conf": d26[f"{ANIO} Conf."][k], "prob": d26[f"{ANIO} Prob."][k]} for k in range(1, SEd+1)]
 assert TC+TP == tot == DW["Total"]["Total"] == sum(x["conf"]+x["prob"] for x in semanal if x["s"].startswith(str(ANIO))), "diaria: totales no cuadran"
 assert tot >= sum(x["casos"] for x in deps)*.97, "el total diario cayó demasiado"
@@ -144,7 +189,7 @@ edad0 = []
 for r, (nom, b0) in zip(et, list(po.items())[:5]):
     pb = b0["q_cne"]/b0["q_cne_t"]*1e5
     edad0.append({"variable": nom, "q_cne": r["Casos total"], "porcentaje": round(r["Casos total"]/tot*100, 1), "q_cne_t": round(r["Casos total"]/pb*1e5, 2), "q_def": r["Fallecidos total"], "letalidad": round(r["Fallecidos total"]/r["Casos total"]*100, 2)})
-for r in con("Sexo", "Casos total"): edad0.append({"variable": r["Sexo"], "q_cne": r["Casos total"], "porcentaje": round(r["Casos total"]/tot*100, 1), "q_cne_t": round(r["Casos total"]/(po[r["Sexo"]]["q_cne"]/po[r["Sexo"]]["q_cne_t"]), 2), "q_def": r["Fallecidos total"], "letalidad": round(r["Fallecidos total"]/r["Casos total"]*100, 2)})
+for r in con("Sexo", "Casos total"): edad0.append({"variable": r["Sexo"].capitalize(), "q_cne": r["Casos total"], "porcentaje": round(r["Casos total"]/tot*100, 1), "q_cne_t": round(r["Casos total"]/(po[r["Sexo"].capitalize()]["q_cne"]/po[r["Sexo"].capitalize()]["q_cne_t"]), 2), "q_def": r["Fallecidos total"], "letalidad": round(r["Fallecidos total"]/r["Casos total"]*100, 2)})
 POB = sum(x["pob"] for x in deps); ft = next(r for r in FW if lp(r["Departamento"]) == "Total"); ay = str(ANIO)
 t04 = t04[:4]; t04[0][ay] = tot; t04[1][ay] = round(tot/POB*1e5, 2); t04[2][ay] = FA+IN; t04[3][ay] = round((FA+IN)/tot*100, 2)
 ac = {str(y): sum(sum(hist.get((d, str(y)), [0]*54)[1:SEd]) for d in DEP) for y in range(2021, 2026)}; ac[ay] = tot

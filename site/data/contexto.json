@@ -417,7 +417,7 @@
    "titulo": "Sala Situacional Diaria de Dengue (corte 3-dic-2026, 08:00)",
    "institucion": "CDC-MINSA",
    "fecha": "2026-12-03",
-   "url": "https://app7.dge.gob.pe/maps2/sala_diaria_dengue.html",
+   "url": "https://app7.dge.gob.pe/maps2/shiny_sala_diaria_web/?enf=dengue",
    "verificado": true
   },
   {
@@ -761,7 +761,7 @@
  "enlaces_oficiales": [
   {
    "nombre": "Sala situacional diaria de dengue (CDC)",
-   "url": "https://app7.dge.gob.pe/maps2/sala_diaria_dengue.html",
+   "url": "https://app7.dge.gob.pe/maps2/shiny_sala_diaria_web/?enf=dengue",
    "que_hay": "Casos, fallecidos y en investigación, por región, distrito, edad y sexo; descarga en Excel; lunes a viernes."
   },
   {

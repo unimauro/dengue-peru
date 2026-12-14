@@ -1,37 +1,37 @@
 {
- "corte": "2026-12-10",
+ "corte": "2026-12-11",
  "hora": "08:00",
  "se": 49,
- "total": 154415,
+ "total": 159624,
  "archivos": [
   {
    "f": "dengue-peru.xlsx",
    "n": "Libro de Excel con todas las hojas",
-   "b": 119402,
+   "b": 119456,
    "filas": null
   },
   {
    "f": "nacional_semanal.csv",
    "n": "Nacional por semana",
-   "b": 7966,
+   "b": 7972,
    "filas": 310
   },
   {
    "f": "regiones.csv",
    "n": "Regiones",
-   "b": 2928,
+   "b": 2920,
    "filas": 25
   },
   {
    "f": "regiones_semana_2026.csv",
    "n": "Regiones por semana 2026",
-   "b": 21955,
+   "b": 21964,
    "filas": 1225
   },
   {
    "f": "distritos.csv",
    "n": "Distritos",
-   "b": 89900,
+   "b": 89927,
    "filas": 1891
   },
   {
@@ -43,7 +43,7 @@
   {
    "f": "edad_sexo.csv",
    "n": "Edad y sexo",
-   "b": 454,
+   "b": 456,
    "filas": 7
   },
   {
@@ -55,8 +55,8 @@
   {
    "f": "cortes.csv",
    "n": "Cortes leídos",
-   "b": 167,
-   "filas": 4
+   "b": 196,
+   "filas": 5
   },
   {
    "f": "diccionario.csv",
