@@ -1,8 +1,8 @@
 ﻿corte,grupo,casos,porcentaje,tasa_100mil,fallecidos_incl_investigacion,letalidad_pct
-Edad,Niño (0 a 11 años),33486,19.0,547.67,55,0.16
-Edad,Adolescente (12 a 17 años),25556,14.5,762.59,20,0.08
-Edad,Joven (18 a 29 años),37873,21.5,599.97,45,0.12
-Edad,Adulto (30 a 59 años),63900,36.2,463.27,67,0.1
-Edad,Adulto mayor (60 años a más),15749,8.9,310.46,116,0.74
-Sexo,Femenino,95613,54.2,546.66,176,0.18
-Sexo,Masculino,80951,45.8,471.92,127,0.16
+Edad,Niño (0 a 11 años),34172,18.9,558.89,57,0.17
+Edad,Adolescente (12 a 17 años),26008,14.4,776.08,20,0.08
+Edad,Joven (18 a 29 años),38851,21.5,615.46,48,0.12
+Edad,Adulto (30 a 59 años),65477,36.2,474.7,71,0.11
+Edad,Adulto mayor (60 años a más),16158,8.9,318.52,125,0.77
+Sexo,Femenino,97812,54.1,559.23,185,0.19
+Sexo,Masculino,82854,45.9,483.01,136,0.16
